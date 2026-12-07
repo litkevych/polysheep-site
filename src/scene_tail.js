@@ -532,4 +532,4 @@ async function warmUp() {
 }
 warmUp().then(() => requestAnimationFrame(n => { draw(n); window.__polyOk = true; window.__preload && window.__preload(100); }));
 if (reduce) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
-window.__ps = { renderer, get dpr() { return dpr; } };
+window.__ps = { renderer, bloom, composer, worldRT, mirror, lampLight, scene, deskScene, steam: steamP, get dpr() { return dpr; } };
