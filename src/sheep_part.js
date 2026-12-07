@@ -1,3 +1,4 @@
+performance.mark('ps:head-end');
 // ---------- sheep v8: felt toy (reference photos): round puffs, cream face, bead eyes, pink ears, grey legs ----------
 const ROLE_WOOL = [0xb8a6e3, 0xd9a441, 0x2f3d6b, 0x7d2a43, 0x9fb88a, 0xe9dcc2];
 const felt = (c, sheen = 1) => new T.MeshPhysicalMaterial({ color: c, roughness: .92, sheen, sheenRoughness: .45, sheenColor: new T.Color(c).lerp(new T.Color(0xffffff), .55) });
@@ -186,3 +187,5 @@ function makeProp(role) {
   }
   return { g, update };
 }
+
+performance.mark('ps:sheep-end');

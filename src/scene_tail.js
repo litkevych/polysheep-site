@@ -507,6 +507,29 @@ function draw(now) {
   if (!reduce) requestAnimationFrame(draw);
 }
 window.__preload && window.__preload(90);
-requestAnimationFrame(n => { draw(n); window.__polyOk = true; window.__preload && window.__preload(100); });
+// warm-up: compile every shader while the preloader is still on screen (in parallel where the GPU allows),
+// render each pipeline once, and only then start the loop — so nothing hitches when it first appears
+async function warmUp() {
+  performance.mark('ps:warm-start');
+  const hidden = [];
+  [scene, deskScene].forEach(sc => sc.traverse(o => { if (o.visible === false) { hidden.push(o); o.visible = true; } }));
+  try {
+    if (renderer.compileAsync) { await renderer.compileAsync(deskScene, deskCam); window.__preload && window.__preload(94); await renderer.compileAsync(scene, camera); }
+    else { renderer.compile(deskScene, deskCam); renderer.compile(scene, camera); }
+  } catch (e) { console.warn('warm', e); }
+  hidden.forEach(o => { o.visible = false; });
+  performance.mark('ps:compiled');
+  // one pass through each real pipeline: world -> laptop texture, desk -> composer (bloom/output), world -> composer
+  try {
+    lampLight.shadow.needsUpdate = true;
+    renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null);
+    renderPass.scene = scene; renderPass.camera = camera; composer.render();
+    renderPass.scene = deskScene; renderPass.camera = deskCam; composer.render();
+  } catch (e) { console.warn('warm render', e); }
+  window.__preload && window.__preload(98);
+  await new Promise(r => setTimeout(r, 60));
+  performance.mark('ps:warm-end');
+}
+warmUp().then(() => requestAnimationFrame(n => { draw(n); window.__polyOk = true; window.__preload && window.__preload(100); }));
 if (reduce) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
 window.__ps = { renderer, get dpr() { return dpr; } };
