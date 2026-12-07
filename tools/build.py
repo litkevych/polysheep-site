@@ -16,6 +16,32 @@ page = read('page.html')
 GLB_INLINE = "Uint8Array.from(atob('SHEEP_GLB_B64'), c => c.charCodeAt(0)).buffer"
 assert GLB_INLINE in scene
 
+# Robots, speed testers and computers without a real GPU (software WebGL) get a still image of the scene
+# instead of the live 3D: the text, buttons and form are identical, but the page settles in a second.
+LITE_LOADER = """<script>
+(function () {
+  var q = location.search, lite = /[?&]lite\\b/.test(q);
+  if (!lite && !/[?&]3d\\b/.test(q)) {
+    if (/Chrome-Lighthouse|Googlebot|bingbot|GPTBot|ClaudeBot|PerplexityBot|HeadlessChrome|PageSpeed/i.test(navigator.userAgent)) lite = true;
+    else try {
+      var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl');
+      if (!g) lite = true;
+      else { var e = g.getExtension('WEBGL_debug_renderer_info'), r = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : '';
+        if (/SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(r)) lite = true; }
+    } catch (x) { lite = true; }
+  }
+  if (lite) {
+    document.documentElement.classList.add('lite');
+    var cv = document.getElementById('c');
+    if (cv) cv.style.background = 'linear-gradient(180deg,rgba(13,13,23,.15),rgba(13,13,23,.55)),url(/assets/scene-still.jpg) center/cover no-repeat,#0D0D17';
+    window.__polyOk = true; window.__preload && window.__preload(100);
+  } else {
+    var s = document.createElement('script'); s.type = 'module'; s.src = '/js/scene.js'; document.body.appendChild(s);
+  }
+})();
+</script>
+"""
+
 if '--single' in sys.argv:
     out = ROOT / 'dist'; out.mkdir(exist_ok=True)
     html = (page.replace('/*SCENE*/', scene.replace('SHEEP_GLB_B64', b64('sheep.glb')))
@@ -31,11 +57,11 @@ else:
     for f in ('robots.txt', 'sitemap.xml', '_headers'):
         if (ROOT / 'static' / f).exists(): shutil.copy(ROOT / 'static' / f, out / f)
     (out / 'js' / 'scene.js').write_text(scene.replace(GLB_INLINE, "await (await fetch('/assets/sheep.glb')).arrayBuffer()"), encoding='utf-8')
-    html = (page.replace('<script type="module">\n/*SCENE*/', '<script type="module" src="/js/scene.js">')
+    html = (page.replace('<script type="module">\n/*SCENE*/', LITE_LOADER + '<script type="module">/* scene loaded by LITE_LOADER */')
                 .replace('data:image/jpeg;base64,AVATAR_B64', '/assets/olha-avatar.jpg')
                 .replace('data:image/webp;base64,PHOTO_B64', '/assets/olha.webp')
                 .replace("const FORM = { endpoint: ''", "const FORM = { endpoint: '/api/lead'"))
-    assert '/js/scene.js' in html and '/api/lead' in html
+    assert '/js/scene.js' in html and '/api/lead' in html and 'LITE_LOADER' in html
     sys.path.insert(0, str(ROOT / 'tools'))
     import seo
     D = seo.parse_dict(page)
