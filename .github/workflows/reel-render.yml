@@ -1,0 +1,90 @@
+# content/reels/<slug>/spec.json added or changed -> voice-over + render (1080x1920) ->
+# video draft in Telegram with the approval buttons. Nothing is published until Olha presses "Опубликовать".
+# Voice: ElevenLabs if ELEVENLABS_API_KEY works (paid plan), otherwise free Microsoft neural voice (ru-RU-SvetlanaNeural).
+name: reel-render
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/reels/**/spec.json', 'content/reels/**/voice.json']
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: 'Reel folder, e.g. content/reels/2026-12-08-night-shift'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reel-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Pick reels
+        id: pick
+        env:
+          INPUT_FOLDER: ${{ github.event.inputs.folder }}
+        run: |
+          if [ -n "$INPUT_FOLDER" ]; then dirs="$INPUT_FOLDER"
+          else dirs=$(git diff --name-only HEAD~1 HEAD -- 'content/reels/*/spec.json' 'content/reels/*/voice.json' | xargs -r -n1 dirname | sort -u); fi
+          echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"; echo "reels: $dirs"
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.dirs != ''
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        if: steps.pick.outputs.dirs != ''
+        with: { node-version: 20 }
+      - name: Install tools
+        if: steps.pick.outputs.dirs != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy playwright edge-tts
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: Render + draft
+        if: steps.pick.outputs.dirs != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          DIRS: ${{ steps.pick.outputs.dirs }}
+        run: |
+          mkdir -p content/telegram/media content/telegram/drafts
+          : > /tmp/drafts.txt
+          for d in $DIRS; do
+            [ -f "$d/spec.json" ] || continue
+            slug=$(basename "$d")
+            python tools/reel/build.py "$d/spec.json" "content/telegram/media/$slug.mp4"
+            rm -f "content/telegram/media/$slug.timeline.json"
+            draft="content/telegram/drafts/$slug-video.md"
+            python - "$d/spec.json" "$slug" "$draft" <<'PY'
+          import json, sys
+          spec, slug, draft = sys.argv[1:]
+          s = json.load(open(spec))
+          cap = s.get('caption', s.get('title', ''))
+          lines = cap.split('\n'); lines[0] = f'**{lines[0]}**'
+          src = s.get('sources') or []
+          body = '\n'.join(lines) + ('\n\nИсточник: ' + ', '.join(src) if src else '')
+          open(draft, 'w').write(f"---\nrubric: Видео\nmedia: content/telegram/media/{slug}.mp4\n---\n{body}\n")
+          PY
+            echo "$draft" >> /tmp/drafts.txt
+          done
+      - name: Commit
+        if: steps.pick.outputs.dirs != ''
+        run: |
+          git config user.name "polysheep-bot"; git config user.email "actions@users.noreply.github.com"
+          git add content/telegram/media/*.mp4 content/telegram/drafts/*.md
+          git commit -m "content: reel rendered" && git pull --rebase -q && git push || echo "nothing to commit"
+      - name: Send to Telegram for approval
+        if: steps.pick.outputs.dirs != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+        run: |
+          # commits made with GITHUB_TOKEN do not trigger telegram-draft.yml, so send here
+          while read -r f; do [ -n "$f" ] && node tools/tg-send-draft.mjs "$f"; done < /tmp/drafts.txt

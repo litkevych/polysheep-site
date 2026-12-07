@@ -38,6 +38,12 @@ const keyboard = JSON.stringify({ inline_keyboard: [
 ] });
 
 const media = fm.media && fm.media !== '-' ? fm.media : '';
+// kind: idea -> information only (video idea / script for approval in Claude Code), no publish buttons
+if (fm.kind === 'idea') {
+  const f = new FormData(); f.append('chat_id', chat); f.append('parse_mode', 'HTML'); f.append('disable_web_page_preview', 'true');
+  f.append('text', `🎬 <b>Идея видео</b> · ${esc(basename(file, '.md'))}\n\n${html}\n\n<i>Одобрить: открой Claude Code в polysheep-site и напиши «добро ${esc(basename(file, '.md'))}»</i>`.slice(0, 4096));
+  await api('sendMessage', f); console.log('sent idea', file); process.exit(0);
+}
 const limit = media ? 1024 : 4096;
 
 // a short header so Olha knows what this is; the header itself is never copied to the channel

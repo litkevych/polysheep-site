@@ -5,7 +5,7 @@ name: telegram-draft
 on:
   push:
     branches: [main]
-    paths: ['content/telegram/drafts/**.md']
+    paths: ['content/telegram/drafts/**.md', 'content/telegram/ideas/**.md']
   workflow_dispatch:
     inputs:
       file:
@@ -31,10 +31,10 @@ jobs:
         run: |
           if [ -n "$INPUT_FILE" ]; then files="$INPUT_FILE"
           elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
-            files=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'content/telegram/drafts/*.md' || true)
-            [ -z "$files" ] && files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/telegram/drafts/*.md' || true)
+            files=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'content/telegram/drafts/*.md' 'content/telegram/ideas/*.md' || true)
+            [ -z "$files" ] && files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/telegram/drafts/*.md' 'content/telegram/ideas/*.md' || true)
           else
-            files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/telegram/drafts/*.md' || true)
+            files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/telegram/drafts/*.md' 'content/telegram/ideas/*.md' || true)
           fi
           [ -z "$files" ] && { echo "no new drafts"; exit 0; }
           for f in $files; do node tools/tg-send-draft.mjs "$f"; done

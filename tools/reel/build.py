@@ -1,10 +1,14 @@
 """Build a vertical reel (1080x1920, RU female voice, karaoke captions) from a spec.json.
 
 usage: python3 tools/reel/build.py content/reels/<slug>/spec.json out.mp4
-env:   PIPER_MODEL  path to a Piper .onnx voice (default: tools/reel/voice/ru-irinia-medium.onnx)
+env:   TTS=auto|eleven|edge|piper (default auto: ElevenLabs if ELEVENLABS_API_KEY works, else Edge neural voice)
+       ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID   - paid ElevenLabs voice (best quality)
+       EDGE_VOICE (default ru-RU-SvetlanaNeural), EDGE_RATE (default +8%) - free Microsoft neural voice
+       PIPER_MODEL - offline fallback (tools/reel/voice/ru-irinia-medium.onnx)
+Spoken text: voice.json next to spec.json ("segments":[{"say":...}]) if present, else segment "say"/"text".
 
-Pipeline: Piper TTS per segment -> timeline -> tools/reel/template.html frames (Playwright) ->
-ffmpeg (voice + generated music bed). No network needed once the voice model is present.
+Pipeline: TTS per segment -> timeline -> tools/reel/template.html frames (Playwright) ->
+ffmpeg (voice + generated music bed).
 """
 import asyncio, json, os, subprocess, sys, tempfile, wave
 from pathlib import Path
@@ -15,13 +19,50 @@ FPS, LEAD, GAP, TAIL = 30, 0.25, 0.10, 1.0
 SR_OUT = 44100
 
 
+_eleven_ok = None
+
+
+def to_wav(src, out):
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-ar', str(SR_OUT), out], check=True)
+
+
+def tts_eleven(text, out):
+    import urllib.request
+    vid = os.environ.get('ELEVENLABS_VOICE_ID', '')
+    req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128',
+        data=json.dumps({'text': text, 'model_id': 'eleven_multilingual_v2',
+                         'voice_settings': {'stability': .45, 'similarity_boost': .8, 'style': .2}}).encode(),
+        headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': 'application/json'})
+    mp3 = out + '.mp3'
+    with urllib.request.urlopen(req, timeout=120) as r: Path(mp3).write_bytes(r.read())
+    to_wav(mp3, out)
+
+
+def tts_edge(text, out):
+    mp3 = out + '.mp3'
+    subprocess.run(['edge-tts', '--voice', os.environ.get('EDGE_VOICE', 'ru-RU-SvetlanaNeural'),
+                    f"--rate={os.environ.get('EDGE_RATE', '+8%')}", '--text', text, '--write-media', mp3],
+                   check=True, stdout=subprocess.DEVNULL)
+    to_wav(mp3, out)
+
+
 def tts(text, out, model, length_scale):
+    global _eleven_ok
+    mode = os.environ.get('TTS', 'auto')
+    if mode in ('auto', 'eleven') and os.environ.get('ELEVENLABS_API_KEY') and _eleven_ok is not False:
+        try:
+            tts_eleven(text, out); _eleven_ok = True; return
+        except Exception as e:
+            if mode == 'eleven': raise
+            _eleven_ok = False; print(f'ElevenLabs unavailable ({e}); using Edge voice', file=sys.stderr)
+    if mode in ('auto', 'edge', 'eleven'):
+        tts_edge(text, out); return
     subprocess.run(['piper', '-m', model, '-f', out, '--length_scale', str(length_scale), '--sentence_silence', '0.05'],
                    input=text.encode(), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def read_wav(p):
-    with wave.open(p) as w:
+    with wave.open(p) as w:  # 16-bit PCM
         sr, n = w.getframerate(), w.getnframes()
         a = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768
     return a, sr
@@ -64,17 +105,17 @@ def music(dur):
     return out / (np.max(np.abs(out)) + 1e-9) * fade
 
 
-async def frames(timeline, outdir, total):
+async def frames(timeline, outdir, total, only=None):
     from playwright.async_api import async_playwright
     html = (HERE / 'template.html').read_text().replace('window.__TIMELINE__', json.dumps(timeline, ensure_ascii=False))
     page_path = HERE / '_render.html'; page_path.write_text(html)
     try:
         async with async_playwright() as p:
-            b = await p.chromium.launch()
+            b = await p.chromium.launch(args=['--allow-file-access-from-files'])
             pg = await b.new_page(viewport={'width': 540, 'height': 960}, device_scale_factor=2)
             await pg.goto(page_path.as_uri()); await pg.wait_for_function('window.__ready === true'); await pg.wait_for_timeout(400)
-            for i in range(int(total * FPS)):
-                await pg.evaluate(f'__t({i / FPS})')
+            for i, tt in enumerate(only or [j / FPS for j in range(int(total * FPS))]):
+                await pg.evaluate(f'__t({tt})')
                 await pg.screenshot(path=f'{outdir}/f{i:05d}.jpg', type='jpeg', quality=92)
             await b.close()
     finally:
@@ -85,12 +126,21 @@ def main(spec_path, out_mp4):
     spec = json.loads(Path(spec_path).read_text())
     model = os.environ.get('PIPER_MODEL', str(HERE / 'voice' / 'ru-irinia-medium.onnx'))
     ls = spec.get('voice', {}).get('length_scale', 0.9)
+    vj = Path(spec_path).with_name('voice.json')
+    says = [x.get('say') for x in json.loads(vj.read_text())['segments']] if vj.exists() else []
     tmp = Path(tempfile.mkdtemp())
     voice, segs, t = [np.zeros(int(LEAD * SR_OUT))], [], LEAD
     for i, s in enumerate(spec['segments']):
-        p = str(tmp / f'v{i}.wav'); tts(s.get('say', s['text']), p, model, ls)
+        p = str(tmp / f'v{i}.wav'); tts((says[i] if i < len(says) and says[i] else s.get('say', s['text'])), p, model, ls)
         a, sr = read_wav(p); a = resample(trim(a, sr), sr); d = len(a) / SR_OUT
-        segs.append({'text': s['text'], 'start': round(t, 3), 'dur': round(d, 3), 'scene': s['scene']})
+        sc = dict(s['scene'])
+        if sc.get('img'):  # screenshots live next to spec.json
+            ip = (Path(spec_path).parent / sc['img']).resolve(); sc['img'] = ip.as_uri()
+            try:
+                from PIL import Image
+                sc['w'], sc['h'] = Image.open(ip).size
+            except Exception: pass
+        segs.append({'text': s['text'], 'start': round(t, 3), 'dur': round(d, 3), 'scene': sc})
         voice += [a, np.zeros(int(GAP * SR_OUT))]; t += d + GAP
     total = t + TAIL
     v = np.concatenate(voice); v = np.pad(v, (0, int(total * SR_OUT) - len(v)))
@@ -101,7 +151,12 @@ def main(spec_path, out_mp4):
     with wave.open(str(wav), 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR_OUT); w.writeframes((mix * 32767).astype(np.int16).tobytes())
     fdir = tmp / 'frames'; fdir.mkdir()
-    timeline = {'segments': segs, 'total': total}
+    timeline = {'hook': spec.get('hook'), 'segments': segs, 'total': total}
+    prev = os.environ.get('PREVIEW')  # "1.5,6,12" -> only stills <out>_<t>.jpg, no video
+    if prev:
+        asyncio.run(frames(timeline, fdir, total, [float(x) for x in prev.split(',')]))
+        for f in sorted(fdir.glob('*.jpg')): f.rename(Path(out_mp4).with_name(f'{Path(out_mp4).stem}_{f.stem}.jpg'))
+        print('preview stills written'); return
     asyncio.run(frames(timeline, fdir, total))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', f'{fdir}/f%05d.jpg', '-i', str(wav),
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k',
