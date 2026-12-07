@@ -271,6 +271,7 @@ scOver.position.set(0, (SH + .16) / 2 + .01, .008); lid.add(scOver);
 let scSig = '';
 const rr = (x, X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
 function drawScreen(t) {
+  t = Math.max(0, t);
   const L = curLang(), ph = SC_TXT[L], cyc = 4.2, i = Math.floor(t / cyc) % ph.length, el = t % cyc;
   const full = ph[i], n = Math.min(full.length, Math.floor(el / .045)), caret = Math.floor(t * 2.2) % 2;
   const sig = L + i + ':' + n + ':' + caret; if (sig === scSig) return; scSig = sig;
