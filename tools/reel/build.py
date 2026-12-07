@@ -39,11 +39,18 @@ def tts_eleven(text, out):
 
 
 def tts_edge(text, out):
+    # the free Edge endpoint sometimes drops connections from cloud IPs -> retry with backoff
+    import time
     mp3 = out + '.mp3'
-    subprocess.run(['edge-tts', '--voice', os.environ.get('EDGE_VOICE', 'ru-RU-SvetlanaNeural'),
-                    f"--rate={os.environ.get('EDGE_RATE', '+8%')}", '--text', text, '--write-media', mp3],
-                   check=True, stdout=subprocess.DEVNULL)
-    to_wav(mp3, out)
+    for attempt in range(8):
+        r = subprocess.run(['edge-tts', '--voice', os.environ.get('EDGE_VOICE', 'ru-RU-SvetlanaNeural'),
+                            f"--rate={os.environ.get('EDGE_RATE', '+8%')}", '--text', text, '--write-media', mp3],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        if r.returncode == 0 and Path(mp3).exists() and Path(mp3).stat().st_size > 1000:
+            to_wav(mp3, out); time.sleep(1.5); return
+        print(f'edge-tts attempt {attempt + 1} failed: {r.stderr.strip().splitlines()[-1:]}', file=sys.stderr)
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError('edge-tts failed 8 times')
 
 
 def tts(text, out, model, length_scale):
