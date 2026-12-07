@@ -440,11 +440,16 @@ function adaptQuality(d) {
 }
 document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now() / 1000; requestAnimationFrame(draw); } });
 const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 0, 1), -2.6), hit = new T.Vector3(), m2 = new T.Vector2();
-let lastDraw = 0;
+let lastDraw = 0, focused = document.hasFocus();
+addEventListener('focus', () => { focused = true; }); addEventListener('blur', () => { focused = false; });
+addEventListener('pointermove', () => { focused = true; }, { passive: true });
 function draw(now) {
   if (!running) return;
   // 60 fps is plenty for this scene; on 120 Hz screens rendering every frame doubles the GPU load
-  if (!reduce && now - lastDraw < 1000 / 64) { requestAnimationFrame(draw); return; }
+  // 60 fps while the window is in use; 12 fps when it is in the background (another app or window is focused),
+  // so an open-but-unattended tab doesn't steal the GPU from everything else on the computer
+  const fpsCap = focused ? 64 : 12;
+  if (!reduce && now - lastDraw < 1000 / fpsCap) { requestAnimationFrame(draw); return; }
   lastDraw = now;
   const t = now / 1000, dt = Math.min(.05, t - last || .016); last = t; clock = t;
   adaptQuality(now / 1000 - (lastRaw || now / 1000)); lastRaw = now / 1000;
