@@ -146,7 +146,7 @@ scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.dit
 // ---------- the desk: a cozy evening desk with a laptop whose screen shows the world ----------
 const deskScene = new T.Scene(); deskScene.background = new T.Color(0x0a0915); deskScene.fog = new T.Fog(0x0a0915, 9, 22);
 const deskCam = new T.PerspectiveCamera(34, innerWidth / innerHeight, .05, 60);
-const worldRT = new T.WebGLRenderTarget(1280, 800, { samples: 2 });
+const worldRT = new T.WebGLRenderTarget(innerWidth < 700 ? 960 : 1280, innerWidth < 700 ? 600 : 800, { samples: innerWidth < 700 ? 0 : 2, type: T.HalfFloatType });
 const DM = {
   wood: new T.MeshStandardMaterial({ color: 0x3a281f, roughness: .62, metalness: .05 }),
   wall: new T.MeshStandardMaterial({ color: 0x17132b, roughness: .95 }),
@@ -258,7 +258,7 @@ const lid = new T.Group(); lid.position.set(0, H, -D / 2); laptop.add(lid);
 const SW = 2.86, SH = SW / 1.6;
 { const back = new T.Mesh(new T.BoxGeometry(W, SH + .16, .06), DM.alu); back.position.set(0, (SH + .16) / 2, -.03); back.castShadow = true; lid.add(back);
   const bez = new T.Mesh(new T.PlaneGeometry(W - .02, SH + .14), new T.MeshStandardMaterial({ color: 0x050407, roughness: .2 })); bez.position.set(0, (SH + .16) / 2, .001); lid.add(bez); }
-const screen = new T.Mesh(new T.PlaneGeometry(SW, SH), new T.MeshBasicMaterial({ map: worldRT.texture, color: new T.Color(1.25, 1.25, 1.25) })); screen.position.set(0, (SH + .16) / 2 + .01, .004); lid.add(screen);
+const screen = new T.Mesh(new T.PlaneGeometry(SW, SH), new T.MeshBasicMaterial({ map: worldRT.texture })); screen.position.set(0, (SH + .16) / 2 + .01, .004); lid.add(screen);
 // screen overlay: browser bar + the sheep's speech bubble typing on top of the live world
 const SC_TXT = {
   en: ['Hi! I’m the Polysheep sheep', 'I build sites while you rest', 'Scroll down — I’ll show you inside'],
@@ -299,7 +299,7 @@ let lidOpenAt = Infinity; const LID_OPEN = -.26, LID_SHUT = Math.PI / 2 - .02;
 lid.rotation.x = reduce ? LID_OPEN : LID_SHUT;
 // camera path: start (laptop on the right, text on the left) -> straight into the screen
 const _sc = new T.Vector3(), _sn = new T.Vector3(), _dcp = new T.Vector3(), _dcl = new T.Vector3(), dStartP = new T.Vector3(), dStartL = new T.Vector3();
-const deskCamP = new T.Vector3(), deskCamL = new T.Vector3();
+const deskCamP = new T.Vector3(), deskCamL = new T.Vector3(), par = { x: 0, y: 0 }; let deskP = 0;
 function deskLayout() { const nw = innerWidth < 700; deskCam.aspect = innerWidth / innerHeight; deskCam.fov = nw ? 52 : 34; deskCam.updateProjectionMatrix();
   if (nw) { dStartP.set(.2, 4.6, 9.6); dStartL.set(.2, -.9, .6); } else { dStartP.set(1.2, 2.5, 6.6); dStartL.set(-1.7, 1.05, -.4); } }
 deskLayout(); addEventListener('resize', deskLayout); deskCamP.copy(dStartP); deskCamL.copy(dStartL);
@@ -310,18 +310,20 @@ function updateDesk(t, dt, p) {
   lid.rotation.x = reduce ? LID_OPEN : LID_SHUT + (LID_OPEN - LID_SHUT) * (1 - Math.pow(1 - k, 3));
   laptop.updateMatrixWorld(true);
   screen.getWorldPosition(_sc); _sn.set(0, 0, 1).transformDirection(screen.matrixWorld);
-  const fitD = (SH / 2) / Math.tan(T.MathUtils.degToRad(deskCam.fov / 2)) / Math.max(1, (deskCam.aspect / 1.6)) * .9;
+  // final pose: the screen exactly covers the viewport, so the last desk frame == the first world frame
+  const tf = Math.tan(T.MathUtils.degToRad(deskCam.fov / 2));
+  const fitD = Math.min(SH / (2 * tf), SW / (2 * tf * deskCam.aspect)) * .985;
   const e = easeIO(Math.min(1, p));
   _dcp.copy(_sc).addScaledVector(_sn, fitD); _dcl.copy(_sc);
-  const tp = dStartP.clone().lerp(_dcp, e), tl = dStartL.clone().lerp(_dcl, e);
-  tp.x += mouse.x * .25 * (1 - e); tp.y -= mouse.y * .12 * (1 - e);
-  const kk = reduce ? 1 : 1 - Math.pow(.0008, dt); deskCamP.lerp(tp, kk); deskCamL.lerp(tl, kk);
-  deskCam.position.copy(deskCamP); deskCam.lookAt(deskCamL);
+  deskCamP.copy(dStartP).lerp(_dcp, e); deskCamL.copy(dStartL).lerp(_dcl, e);
+  // gentle mouse parallax, smoothed separately so it never fights the scroll
+  par.x += ((mouse.x * .25) - par.x) * Math.min(1, dt * 4); par.y += ((-mouse.y * .12) - par.y) * Math.min(1, dt * 4);
+  deskCam.position.copy(deskCamP); deskCam.position.x += par.x * (1 - e); deskCam.position.y += par.y * (1 - e); deskCam.lookAt(deskCamL);
   lampLight.intensity = 24 + Math.sin(t * 3.1) * .6;
   updateCocoa(t);
   if (lidOpenAt !== Infinity) { drawScreen(t - lidOpenAt); drawNotebook(t); }
   scOver.material.opacity = (k * (1 - ss(.45, .72, p)));
-  if (diveEl) diveEl.style.opacity = (ss(.78, .96, p) * (1 - ss(.985, 1.12, p))).toFixed(3);
+  if (diveEl) diveEl.style.opacity = (ss(.7, .92, p) * .55).toFixed(3);
 }
 
 // ---------- camera: one key per section ----------
@@ -478,9 +480,15 @@ function draw(now) {
   shards.forEach(o => { const d = o.userData; o.rotation.x += d.sp * dt; o.rotation.y += d.sp * dt * 1.3; o.position.y = d.y + Math.sin(t * .7 + d.ph) * .35; });
   flies.forEach(f => { const d = f.userData; f.position.set(d.cx + Math.cos(t * d.sp + d.ph) * d.r, d.y + Math.sin(t * d.sp * 1.7 + d.ph) * .4, d.cz + Math.sin(t * d.sp + d.ph) * d.r); f.material.opacity = .4 + Math.max(0, Math.sin(t * 2.2 + d.ph)) * .55; });
   burst.forEach(o => { const d = o.userData; if (!o.visible) return; d.life -= dt; d.v.y -= 9 * dt; o.position.addScaledVector(d.v, dt); o.rotation.x += dt * 6; o.rotation.z += dt * 5; if (d.life <= 0 || o.position.y < -.1) o.visible = false; });
-  const dp = scrollY / innerHeight, inDesk = dp < .985;
-  if (inDesk) { updateDesk(t, dt, dp); const was = renderer.toneMapping; const ca = camera.aspect, cf = camera.fov; camera.aspect = 1.6; camera.fov = 34; camera.updateProjectionMatrix(); renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null); camera.aspect = ca; camera.fov = cf; camera.updateProjectionMatrix(); renderPass.scene = deskScene; renderPass.camera = deskCam; }
-  else { renderPass.scene = scene; renderPass.camera = camera; if (diveEl) diveEl.style.opacity = (1 - ss(.985, 1.12, dp)).toFixed(3); }
+  // one smoothed progress value drives the desk camera, the flash AND the switch, so they can never disagree
+  const dpRaw = scrollY / innerHeight;
+  deskP = reduce || Math.abs(dpRaw - deskP) > .6 ? dpRaw : deskP + (dpRaw - deskP) * (1 - Math.pow(.002, dt));
+  const dp = deskP, inDesk = dp < .93;
+  if (inDesk) { updateDesk(t, dt, dp); const ca = camera.aspect, cf = camera.fov;
+    // the laptop shows the world through a 16:10 window; near the end its projection morphs into the real camera's
+    const tFinal = Math.tan(T.MathUtils.degToRad(cf / 2)) * Math.max(1, ca / 1.6), tNear = Math.tan(T.MathUtils.degToRad(17));
+    const m = ss(.4, .9, dp); camera.aspect = 1.6; camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(tNear + (tFinal - tNear) * m)); camera.updateProjectionMatrix(); renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null); camera.aspect = ca; camera.fov = cf; camera.updateProjectionMatrix(); renderPass.scene = deskScene; renderPass.camera = deskCam; }
+  else { renderPass.scene = scene; renderPass.camera = camera; if (diveEl) diveEl.style.opacity = ((1 - ss(.93, 1.1, dp)) * .55).toFixed(3); }
   composer.render();
   if (!reduce) requestAnimationFrame(draw);
 }
