@@ -546,3 +546,13 @@ async function warmUp() {
 Promise.race([warmUp(), new Promise(r => setTimeout(r, 4500))]).then(() => requestAnimationFrame(n => { adaptAfter = performance.now() + 5000; draw(n); window.__polyOk = true; window.__preload && window.__preload(100); }));
 if (reduce) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
 window.__ps = { renderer, bloom, composer, worldRT, mirror, lampLight, scene, deskScene, steam: steamP, get dpr() { return dpr; } };
+// ?fps — a small on-screen meter: frames per second, slowest frame and render scale
+if (/[?&]fps\b/.test(location.search)) {
+  const el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99;font:600 12px/1.4 ui-monospace,monospace;color:#d9ff5a;background:rgba(0,0,0,.72);padding:6px 10px;border-radius:8px;pointer-events:none;white-space:pre';
+  document.body.appendChild(el);
+  let n = 0, worst = 0, prev = performance.now(), t0 = prev;
+  (function tick(t) { const d = t - prev; prev = t; n++; worst = Math.max(worst, d);
+    if (t - t0 >= 1000) { el.textContent = 'fps ' + Math.round(n * 1000 / (t - t0)) + '  worst ' + Math.round(worst) + 'ms  scale ' + dpr.toFixed(2) + '  scroll ' + (scrollY / innerHeight).toFixed(1); n = 0; worst = 0; t0 = t; }
+    requestAnimationFrame(tick); })(prev);
+}
