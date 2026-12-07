@@ -438,8 +438,12 @@ function adaptQuality(d) {
 }
 document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now() / 1000; requestAnimationFrame(draw); } });
 const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 0, 1), -2.6), hit = new T.Vector3(), m2 = new T.Vector2();
+let lastDraw = 0;
 function draw(now) {
   if (!running) return;
+  // 60 fps is plenty for this scene; on 120 Hz screens rendering every frame doubles the GPU load
+  if (!reduce && now - lastDraw < 1000 / 64) { requestAnimationFrame(draw); return; }
+  lastDraw = now;
   const t = now / 1000, dt = Math.min(.05, t - last || .016); last = t; clock = t;
   adaptQuality(now / 1000 - (lastRaw || now / 1000)); lastRaw = now / 1000;
   target();
@@ -530,6 +534,6 @@ async function warmUp() {
   await new Promise(r => setTimeout(r, 60));
   performance.mark('ps:warm-end');
 }
-warmUp().then(() => requestAnimationFrame(n => { draw(n); window.__polyOk = true; window.__preload && window.__preload(100); }));
+Promise.race([warmUp(), new Promise(r => setTimeout(r, 4500))]).then(() => requestAnimationFrame(n => { draw(n); window.__polyOk = true; window.__preload && window.__preload(100); }));
 if (reduce) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
 window.__ps = { renderer, bloom, composer, worldRT, mirror, lampLight, scene, deskScene, steam: steamP, get dpr() { return dpr; } };
