@@ -129,6 +129,7 @@ def head_tags(lang, d):
     return (f'<title>{t}</title>\n<meta name="description" content="{ds}">\n'
             f'<link rel="canonical" href="{url}">{alt}\n'
             '<meta name="robots" content="index,follow,max-image-preview:large">\n'
+            '<link rel="ard" href="/.well-known/ard.json"><link rel="alternate" type="text/markdown" href="/llms.txt">\n'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Polysheep">'
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{ds}">'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og.jpg">'
@@ -200,6 +201,7 @@ User-agent: YandexBot
 Allow: /
 
 Sitemap: {SITE}/sitemap.xml
+Agentmap: {SITE}/.well-known/ard.json
 """
 
 
@@ -234,4 +236,54 @@ def llms_txt(D):
 - [English]({SITE}/)
 - [Українська]({SITE}/uk/)
 - [Русский]({SITE}/ru/)
+"""
+
+
+def services_jsonld(D):
+    """Machine-readable service catalog (schema.org), the same data as on the page."""
+    import json as _j
+    blocks = jsonld('en', D['en']).split('</script>')
+    return _j.dumps(json.loads(blocks[0].split('>', 1)[1]), ensure_ascii=False, indent=2)
+
+
+def ard_json():
+    """Agentic Resource Discovery manifest: tells AI agents where the machine-readable resources are."""
+    return json.dumps({
+        "specVersion": "0.91",
+        "entries": [
+            {
+                "identifier": "urn:air:polysheep.studio:site:guide",
+                "displayName": "Polysheep — studio guide for AI assistants",
+                "type": "text/markdown",
+                "url": SITE + "/llms.txt",
+                "description": "Who Polysheep is, services and prices (from $100), how projects run, FAQ and contacts.",
+                "tags": ["web development", "landing pages", "3D websites", "Telegram bots"],
+                "representativeQueries": [
+                    "who can build a landing page for my small business",
+                    "affordable 3D website developer",
+                    "how much does a website from Polysheep cost",
+                    "web developer for Telegram bots and online stores",
+                ],
+            },
+            {
+                "identifier": "urn:air:polysheep.studio:catalog:services",
+                "displayName": "Polysheep — services and prices (schema.org)",
+                "type": "application/ld+json",
+                "url": SITE + "/services.jsonld",
+                "description": "ProfessionalService with an OfferCatalog: landing pages, company websites, online stores, Telegram bots, web apps.",
+                "capabilities": ["ServiceCatalog", "PriceList"],
+                "representativeQueries": [
+                    "price of a company website with a blog",
+                    "online store development with payments and Google Shopping",
+                    "Telegram bot for orders and notifications price",
+                ],
+            },
+        ],
+    }, ensure_ascii=False, indent=2)
+
+
+NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not found — Polysheep</title><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0D0D17;color:#F5F2EB;font:16px/1.5 system-ui,sans-serif;text-align:center}a{color:#9B85FF}</style></head>
+<body><div><h1>This sheep wandered off.</h1><p>The page doesn't exist. <a href="/">Back to Polysheep</a></p></div></body></html>
 """

@@ -73,4 +73,8 @@ else:
     (out / 'sitemap.xml').write_text(seo.sitemap(), encoding='utf-8')
     (out / 'robots.txt').write_text(seo.ROBOTS, encoding='utf-8')
     (out / 'llms.txt').write_text(seo.llms_txt(D), encoding='utf-8')
+    (out / 'services.jsonld').write_text(seo.services_jsonld(D), encoding='utf-8')
+    (out / '.well-known').mkdir(exist_ok=True)
+    (out / '.well-known' / 'ard.json').write_text(seo.ard_json(), encoding='utf-8')
+    (out / '404.html').write_text(seo.NOT_FOUND, encoding='utf-8')
     print('public/ built:', ', '.join(seo.PATHS.values()))
