@@ -1,5 +1,5 @@
 {
-  "model": "eleven_multilingual_v2",
+  "model": "eleven_multilingual_v2", "note": "spoken text for TTS; numbers in words",
   "segments": [
     { "say": "Моя овечка работает, пока я сплю. Сейчас покажу как." },
     { "say": "Первого декабря в Клод Код появились задачи по расписанию." },

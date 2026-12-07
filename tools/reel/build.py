@@ -2,7 +2,7 @@
 
 usage: python3 tools/reel/build.py content/reels/<slug>/spec.json out.mp4
 env:   TTS=auto|eleven|edge|piper (default auto: ElevenLabs if ELEVENLABS_API_KEY works, else Edge neural voice)
-       ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID   - paid ElevenLabs voice (best quality)
+       ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID   - ElevenLabs (library voice needs a paid plan; falls back to premade Sarah)
        EDGE_VOICE (default ru-RU-SvetlanaNeural), EDGE_RATE (default +8%) - free Microsoft neural voice
        PIPER_MODEL - offline fallback (tools/reel/voice/ru-irinia-medium.onnx)
 Spoken text: voice.json next to spec.json ("segments":[{"say":...}]) if present, else segment "say"/"text".
@@ -26,9 +26,13 @@ def to_wav(src, out):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-ar', str(SR_OUT), out], check=True)
 
 
-def tts_eleven(text, out):
+# premade ElevenLabs voices work on the free plan too (library voices need a paid plan); Sarah — calm female
+ELEVEN_PREMADE = os.environ.get('ELEVENLABS_FALLBACK_VOICE', 'EXAVITQu4vr4xnSDxMaL')
+_eleven_voice = None
+
+
+def tts_eleven(text, out, vid):
     import urllib.request
-    vid = os.environ.get('ELEVENLABS_VOICE_ID', '')
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128',
         data=json.dumps({'text': text, 'model_id': 'eleven_multilingual_v2',
                          'voice_settings': {'stability': .45, 'similarity_boost': .8, 'style': .2}}).encode(),
@@ -54,14 +58,18 @@ def tts_edge(text, out):
 
 
 def tts(text, out, model, length_scale):
-    global _eleven_ok
+    global _eleven_ok, _eleven_voice
     mode = os.environ.get('TTS', 'auto')
     if mode in ('auto', 'eleven') and os.environ.get('ELEVENLABS_API_KEY') and _eleven_ok is not False:
-        try:
-            tts_eleven(text, out); _eleven_ok = True; return
-        except Exception as e:
-            if mode == 'eleven': raise
-            _eleven_ok = False; print(f'ElevenLabs unavailable ({e}); using Edge voice', file=sys.stderr)
+        cands = [_eleven_voice] if _eleven_voice else [v for v in (os.environ.get('ELEVENLABS_VOICE_ID'), ELEVEN_PREMADE) if v]
+        for vid in cands:
+            try:
+                tts_eleven(text, out, vid); _eleven_ok, _eleven_voice = True, vid; return
+            except Exception as e:
+                body = getattr(e, 'read', lambda: b'')()[:300]
+                print(f'ElevenLabs voice {vid} failed: {e} {body}', file=sys.stderr)
+        if mode == 'eleven': raise RuntimeError('ElevenLabs failed')
+        _eleven_ok = False; print('ElevenLabs unavailable; using Edge voice', file=sys.stderr)
     if mode in ('auto', 'edge', 'eleven'):
         tts_edge(text, out); return
     subprocess.run(['piper', '-m', model, '-f', out, '--length_scale', str(length_scale), '--sentence_silence', '0.05'],
