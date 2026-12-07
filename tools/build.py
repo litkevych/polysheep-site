@@ -36,5 +36,15 @@ else:
                 .replace('data:image/webp;base64,PHOTO_B64', '/assets/olha.webp')
                 .replace("const FORM = { endpoint: ''", "const FORM = { endpoint: '/api/lead'"))
     assert '/js/scene.js' in html and '/api/lead' in html
-    (out / 'index.html').write_text(html, encoding='utf-8')
-    print('public/ built')
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import seo
+    D = seo.parse_dict(page)
+    assert all(l in D and len(D[l]) > 50 for l in seo.LANGS), {l: len(D.get(l, {})) for l in seo.LANGS}
+    for l in seo.LANGS:
+        dst = out / seo.PATHS[l].strip('/') / 'index.html' if l != 'en' else out / 'index.html'
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(seo.localize(html, l, D), encoding='utf-8')
+    (out / 'sitemap.xml').write_text(seo.sitemap(), encoding='utf-8')
+    (out / 'robots.txt').write_text(seo.ROBOTS, encoding='utf-8')
+    (out / 'llms.txt').write_text(seo.llms_txt(D), encoding='utf-8')
+    print('public/ built:', ', '.join(seo.PATHS.values()))

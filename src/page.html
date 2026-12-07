@@ -492,8 +492,9 @@ function words(el) {
   el.dataset.wd = el.innerHTML; el.classList.add('words');
 }
 document.querySelectorAll('[data-stg]').forEach(c => [...c.children].forEach((ch, k) => ch.style.setProperty('--k', k)));
-let lang = 'en';
-try { const s = localStorage.getItem('ps-lang'); if (s && D[s]) lang = s; } catch (e) {}
+const ROUTES = window.__routes || null; // set on the real site: each language has its own URL
+let lang = (ROUTES && document.documentElement.dataset.page) || 'en';
+if (!ROUTES) try { const s = localStorage.getItem('ps-lang'); if (s && D[s]) lang = s; } catch (e) {}
 function setLang(l, anim) {
   lang = l; document.documentElement.lang = htmlLang[l];
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = D[l][el.dataset.i18n]; if (v != null) el.innerHTML = v; });
@@ -502,7 +503,7 @@ function setLang(l, anim) {
   document.querySelectorAll('.lead').forEach(el => { const was = el.classList.contains('on'); words(el); if (anim && was && !reduce) { el.classList.remove('on'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('on')); } });
   document.querySelectorAll('[data-split]').forEach(el => { const was = el.classList.contains('on'); split(el); if (anim && was && !reduce) { el.classList.remove('on'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('on')); } });
 }
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l, true)));
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { if (ROUTES && b.dataset.l !== lang) { try { localStorage.setItem('ps-lang', b.dataset.l); } catch (e) {} location.href = ROUTES[b.dataset.l] + location.hash; } else setLang(b.dataset.l, true); }));
 setLang(lang, false);
 
 // reveal on scroll
