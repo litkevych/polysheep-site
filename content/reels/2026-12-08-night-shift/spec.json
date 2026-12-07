@@ -1,0 +1,17 @@
+{
+  "title": "Моя овечка работает, пока я сплю",
+  "hook": { "text": "Моя овечка работает,", "plate": "пока я сплю" },
+  "segments": [
+    { "text": "Моя овечка работает, пока я сплю. Сейчас покажу как.", "scene": { "kind": "sheep", "pose": "idle", "bg": "night" } },
+    { "text": "Первого декабря в Claude Code появились задачи по расписанию.", "scene": { "kind": "mockup", "img": "screens/changelog-crop.jpg", "pose": "point-right", "highlight": "Added One-time and Custom" } },
+    { "text": "Агента можно запустить один раз — или каждый день в нужное время.", "scene": { "kind": "cards", "pose": "thinking", "cards": [ { "icon": "1×", "title": "Один раз" }, { "icon": "⏰", "title": "Каждый день · 8:23" } ] } },
+    { "text": "Я поставила свою овечку на 8:23 утра. Пока я сплю, она ищет новости про AI", "scene": { "kind": "mockup", "img": "screens/scheduled-task.png", "pose": "idle" } },
+    { "text": "и пишет черновик поста для моего канала.", "scene": { "kind": "mockup", "img": "screens/github-crop.jpg", "pose": "thinking" } },
+    { "text": "Утром бот присылает его мне — с кнопками.", "scene": { "kind": "mockup", "img": "screens/telegram-draft.jpg", "tall": true, "pose": "surprised" } },
+    { "text": "Без моего «ок» ничего не публикуется. Последнее слово — моё.", "scene": { "kind": "mockup", "img": "screens/telegram-draft.jpg", "tall": true, "focus": "bottom", "badge": "✅ Опубликовано", "pose": "happy-jump" } },
+    { "text": "Это первая овечка в моём стаде. Весь 2027 год покажу, сколько заработает вся команда.", "scene": { "kind": "counter", "title": "Путь с агентами", "value": "$0", "flock": true } },
+    { "text": "Как это настроить — в Telegram, ссылка в профиле.", "scene": { "kind": "end", "pose": "idle" } }
+  ],
+  "caption": "Поставила AI-агенту ночную смену 🐑\nС 1 декабря в Claude Code можно запускать задачи по расписанию — один раз или каждый день. Моя овечка каждое утро в 8:23 ищет новости про AI и пишет черновик поста. Утром бот присылает его мне с кнопками — публикую я сама.\nЭто первая овечка в стаде. Путь с агентами: от $0 — весь 2027 год в открытую.\nКак настроить — в Telegram @polysheep_studio\n\n#claudecode #нейросети #aiагенты #автоматизация #polysheep",
+  "sources": [ "https://code.claude.com/docs/en/changelog (2.1.334, 1 декабря 2026)" ]
+}
