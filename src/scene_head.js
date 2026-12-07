@@ -70,11 +70,11 @@ const moonGlow = sprite(0x9b85ff, 130, .5); moonGlow.position.copy(moon.position
 // ---------- the felt sheep model (Blender, meshopt) ----------
 const SHEEP = await (async () => { try { const bin = Uint8Array.from(atob('SHEEP_GLB_B64'), c => c.charCodeAt(0)).buffer; const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); const g = await l.parseAsync(bin, ''); return g.scene; } catch (e) { console.warn('sheep glb', e); return null; } })();
 // ---------- terrain with a lake at the hero ----------
-const HERO = new T.Vector3(0, 0, 0), FLOCK = new T.Vector3(-11, 0, -34), LAKE = 10;
+const HERO = new T.Vector3(0, 0, 0), FLOCK = new T.Vector3(-11, 0, -34), PRICE = new T.Vector3(-5.9, 0, -86.6), LAKE = 10;
 const height = (x, z) => {
   let h = Math.sin(x * .16) * 1.7 + Math.cos(z * .11 + x * .05) * 2.1 + Math.sin((x + z) * .31) * .6 + Math.max(0, Math.abs(x) - 9) * .42;
   const dl = Math.hypot(x, z * 1.15);
-  h = h * ss(4, 9.5, Math.hypot(x - FLOCK.x, z - FLOCK.z));
+  h = h * ss(4, 9.5, Math.hypot(x - FLOCK.x, z - FLOCK.z)) * ss(3.5, 8.5, Math.hypot(x - PRICE.x, z - PRICE.z));
   const shore = ss(LAKE - 1, LAKE + 5, dl);
   return -.6 * (1 - shore) + (h + .4) * shore - .02;
 };
@@ -128,7 +128,7 @@ const ripples = [0, 1, 2].map(i => { const r = new T.Mesh(new T.RingGeometry(1, 
 function jitG(g, a) { const p = g.attributes.position, m = new Map(); for (let i = 0; i < p.count; i++) { const k = `${p.getX(i).toFixed(2)},${p.getY(i).toFixed(2)},${p.getZ(i).toFixed(2)}`; if (!m.has(k)) m.set(k, [(rnd() - .5) * a, (rnd() - .5) * a * .5, (rnd() - .5) * a]); const d = m.get(k); p.setXYZ(i, p.getX(i) + d[0], p.getY(i) + d[1], p.getZ(i) + d[2]); } g.computeVertexNormals(); return g; }
 // trees and flowers away from the lake
 const camPath = [[-4, -46], [3, -58], [6, -74], [-3, -32], [-1, -22], [-1, -30]];
-const okSpot = (x, z) => camPath.every(([cx, cz]) => Math.hypot(x - cx, z - cz) > 8) && Math.hypot(x, z) > LAKE + 3 && Math.hypot(x - FLOCK.x, z - FLOCK.z) > 7 && !(x > -20 && x < 6 && z > -32 && z < 16 && Math.abs(x + 3) < 8);
+const okSpot = (x, z) => camPath.every(([cx, cz]) => Math.hypot(x - cx, z - cz) > 8) && Math.hypot(x, z) > LAKE + 3 && Math.hypot(x - FLOCK.x, z - FLOCK.z) > 7 && Math.hypot(x - PRICE.x, z - PRICE.z) > 7 && !(x > -20 && x < 6 && z > -32 && z < 16 && Math.abs(x + 3) < 8);
 {
   const spots = [];
   for (let i = 0; i < 900 && spots.length < 130; i++) { const x = (rnd() - .5) * 78, z = 14 - rnd() * 134; if (okSpot(x, z)) spots.push([x, z, .7 + rnd() * 1.2]); }

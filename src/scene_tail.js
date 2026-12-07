@@ -10,19 +10,21 @@ const haloGlow = sprite(0x5b3ff0, 11, .4); haloGlow.position.set(0, 1.8, -2.4); 
 
 const flock = [], props = [];
 const flockCam = new T.Vector3(-1.2, 5.4, -22.2);
-{
-  const u = new T.Vector3(flockCam.x - FLOCK.x, 0, flockCam.z - FLOCK.z).normalize(), v = new T.Vector3(-u.z, 0, u.x);
-  for (let i = 0; i < 6; i++) {
+// the flock lives in two places: designer, frontend and 3D up the valley (the "flock" chapter),
+// backend, SEO writer and QA beside the price list — each group faces its own camera
+const priceCam = new T.Vector3(6, 10, -74);
+[[FLOCK.clone().add(new T.Vector3(.2, 0, -.3)), flockCam, [0, 1, 2], 0x5b3ff0], [PRICE, priceCam, [3, 4, 5], 0x7b61ff]].forEach(([C, cam, ids, glow]) => {
+  const u = new T.Vector3(cam.x - C.x, 0, cam.z - C.z).normalize(), v = new T.Vector3(-u.z, 0, u.x);
+  ids.forEach((i, col) => {
     const s = makeSheep(i); s.scale.setScalar(.62);
-    const row = i < 3 ? 0 : 1, col = i % 3;
-    s.position.copy(FLOCK).addScaledVector(v, (col - 1) * 2.7 + (row ? 1.35 : 0) - .7).addScaledVector(u, row ? -2.4 : .4);
-    const d = new T.Vector3().subVectors(flockCam, s.position);
+    s.position.copy(C).addScaledVector(v, (col - 1) * 2.45).addScaledVector(u, col === 1 ? -.6 : .3);
+    const d = new T.Vector3().subVectors(cam, s.position);
     s.rotation.y = Math.atan2(-d.z, d.x) + .35;
-    scene.add(s); flock.push(s);
-    const pr = makeProp(i); pr.g.position.set(.9, 0, 1.75); pr.g.scale.setScalar(1.05); s.userData.workYaw = -.75; s.add(pr.g); s.updateMatrixWorld(true); pr.g.lookAt(flockCam.x, pr.g.getWorldPosition(new T.Vector3()).y, flockCam.z); props.push(pr);
-  }
-  const fg = sprite(0x5b3ff0, 16, .25); fg.position.set(FLOCK.x, 2, FLOCK.z - 2); scene.add(fg);
-}
+    scene.add(s); flock[i] = s;
+    const pr = makeProp(i); pr.g.position.set(.9, 0, 1.75); pr.g.scale.setScalar(1.05); s.userData.workYaw = -.75; s.add(pr.g); s.updateMatrixWorld(true); pr.g.lookAt(cam.x, pr.g.getWorldPosition(new T.Vector3()).y, cam.z); props[i] = pr;
+  });
+  const fg = sprite(glow, 16, .25); fg.position.set(C.x, 2, C.z - 2); scene.add(fg);
+});
 // dust + fireflies
 let dust;
 {
@@ -488,10 +490,10 @@ function draw(now) {
   // snow drifts down around the camera
   if (false) { snowPts.position.set(camPos.x, camPos.y - 9, camPos.z - 14); for (let i = 0; i < snowN; i++) { let y = snowP[i * 3 + 1] - snowV[i] * dt; if (y < 0) y += 18; snowP[i * 3 + 1] = y; snowP[i * 3] += Math.sin(t * .6 + i) * .004; } snowG.attributes.position.needsUpdate = true; }
   // the flock at work + role tags
-  const atFlock = camera.position.distanceTo(FLOCK) < 26;
-  if (atFlock) props.forEach(p => p.update(t));
+  const nearS = flock.map(s => camera.position.distanceTo(s.position) < 26), atFlock = nearS.some(Boolean);
+  props.forEach((p, i) => { if (nearS[i]) p.update(t); });
   if (tagEls.length) flock.forEach((s, i) => { const el = tagEls[i]; if (!el) return; _tv.copy(s.position); _tv.y += 1.95; _tv.project(camera);
-    const vis = atFlock && _tv.z < 1 && Math.abs(_tv.x) < 1.05 && Math.abs(_tv.y) < 1.05;
+    const vis = nearS[i] && _tv.z < 1 && Math.abs(_tv.x) < 1.05 && Math.abs(_tv.y) < 1.05;
     el.style.opacity = vis ? 1 : 0; if (vis) el.style.transform = 'translate(' + ((_tv.x + 1) / 2 * innerWidth) + 'px,' + ((1 - _tv.y) / 2 * innerHeight) + 'px) translate(-50%,-100%)'; });
   flowStreams(reduce ? 0 : dt);
   cubes.forEach(g => { g.position.y = g.userData.y + Math.sin(t * .6 + g.userData.ph) * .12; g.rotation.y += dt * .05; });
