@@ -45,7 +45,7 @@ jobs:
         if: steps.pick.outputs.dirs != ''
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q numpy playwright edge-tts
+          pip install -q numpy pillow playwright edge-tts
           python -m playwright install --with-deps chromium > /dev/null
       - name: Render + draft
         if: steps.pick.outputs.dirs != ''

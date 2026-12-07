@@ -80,7 +80,7 @@ function build(sc) {
     if (sc.tall) { H = 500; W = Math.min(480, H * r + 20); } else { H = Math.min(sc.tall ? 500 : 400, (W - 20) / r + 20); }
     const crop = sc.focus === 'bottom' ? 'object-position:50% 100%' : 'object-position:50% 0%';
     const m = add(`<div class="mock" style="width:${W}px;height:${H}px;margin-left:${-W / 2}px"><div class="win" style="height:${H - 20}px"><img src="${esc(sc.img)}" style="${crop}"></div></div>`, { type: 'zoom', at: 0 });
-    if (sc.highlight) add(`<div class="hl" style="top:${Math.min(H + 26, 470)}px">${esc(sc.highlight)}</div>`, { type: 'pop', at: .35 });
+    if (sc.highlight) add(`<div class="hl" style="top:0px">${esc(sc.highlight)}</div>`, { type: 'pop', at: .35 });
     if (sc.badge) add(`<div class="badge" style="top:${H - 40}px;transform:translateX(-50%)">${esc(sc.badge)}</div>`, { type: 'pop', at: .45, x: -50 });
     if (sc.pose) corner(sc.pose, 160, Math.min(H - 60, 400));
   }
