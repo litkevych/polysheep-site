@@ -17,7 +17,7 @@ const small = innerWidth < 700;
 let lowEnd = ((navigator.hardwareConcurrency || 8) <= 4 && small) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
 
 const renderer = new T.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' });
-let dpr = Math.min(devicePixelRatio, lowEnd ? 1 : small ? 1.5 : 1.6);
+let dpr = Math.min(devicePixelRatio, lowEnd ? 1 : small ? 1.5 : 1.25);
 renderer.setPixelRatio(dpr);
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = .95;
@@ -98,7 +98,7 @@ const height = (x, z) => {
 // mirror lake
 let mirror;
 if (!lowEnd) {
-  mirror = new Reflector(new T.CircleGeometry(LAKE + 3, 64), { clipBias: .003, textureWidth: Math.round(innerWidth * dpr * .5), textureHeight: Math.round(innerHeight * dpr * .5), color: 0x6f6a94 });
+  mirror = new Reflector(new T.CircleGeometry(LAKE + 3, 64), { clipBias: .003, textureWidth: Math.round(innerWidth * dpr * .38), textureHeight: Math.round(innerHeight * dpr * .38), color: 0x6f6a94 });
 } else {
   mirror = new T.Mesh(new T.CircleGeometry(LAKE + 3, 48), new T.MeshStandardMaterial({ color: 0x12102a, metalness: .9, roughness: .25 }));
 }

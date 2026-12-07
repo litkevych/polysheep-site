@@ -146,7 +146,7 @@ scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.dit
 // ---------- the desk: a cozy evening desk with a laptop whose screen shows the world ----------
 const deskScene = new T.Scene(); deskScene.background = new T.Color(0x0a0915); deskScene.fog = new T.Fog(0x0a0915, 9, 22);
 const deskCam = new T.PerspectiveCamera(34, innerWidth / innerHeight, .05, 60);
-const worldRT = new T.WebGLRenderTarget(innerWidth < 700 ? 960 : 1280, innerWidth < 700 ? 600 : 800, { samples: innerWidth < 700 ? 0 : 2, type: T.HalfFloatType });
+const worldRT = new T.WebGLRenderTarget(900, 562, { samples: innerWidth < 700 ? 0 : 2, type: T.HalfFloatType });
 const DM = {
   wood: new T.MeshStandardMaterial({ color: 0x3a281f, roughness: .62, metalness: .05 }),
   wall: new T.MeshStandardMaterial({ color: 0x17132b, roughness: .95 }),
@@ -243,7 +243,7 @@ const steamP = [];
   gr.addColorStop(0, 'rgba(255,240,225,.55)'); gr.addColorStop(.5, 'rgba(255,230,210,.18)'); gr.addColorStop(1, 'rgba(255,230,210,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 64, 64);
   const stTex = new T.CanvasTexture(sc);
   for (let i = 0; i < 14; i++) { const sp = new T.Sprite(new T.SpriteMaterial({ map: stTex, transparent: true, depthWrite: false, opacity: 0 })); sp.userData = { off: i / 14, sw: rnd() * 6.28 }; cocoa.add(sp); steamP.push(sp); } }
-function updateCocoa(t) { const sm = innerWidth < 700 ? .3 : 1; steamP.forEach(sp => { const u = (t * .22 + sp.userData.off) % 1, w = sp.userData.sw;
+function updateCocoa(t, p = 0) { const sm = (innerWidth < 700 ? .3 : 1) * (1 - ss(.05, .3, p)); steamP.forEach(sp => { const u = (t * .22 + sp.userData.off) % 1, w = sp.userData.sw;
   sp.position.set(Math.sin(t * .9 + w + u * 5) * .08 * (.3 + u), .5 + u * 1.15, Math.cos(t * .7 + w) * .05 * u); const s = .16 + u * .5; sp.scale.set(s, s * 1.3, 1);
   sp.material.opacity = Math.sin(u * Math.PI) * .55 * sm; }); }
 // laptop
@@ -300,13 +300,14 @@ let lidOpenAt = Infinity; const LID_OPEN = -.26, LID_SHUT = Math.PI / 2 - .02;
 lid.rotation.x = reduce ? LID_OPEN : LID_SHUT;
 // camera path: start (laptop on the right, text on the left) -> straight into the screen
 const _sc = new T.Vector3(), _sn = new T.Vector3(), _dcp = new T.Vector3(), _dcl = new T.Vector3(), dStartP = new T.Vector3(), dStartL = new T.Vector3();
-const deskCamP = new T.Vector3(), deskCamL = new T.Vector3(), par = { x: 0, y: 0 }; let deskP = 0, deskFrames = 0, rtTick = 0;
+const deskCamP = new T.Vector3(), deskCamL = new T.Vector3(), par = { x: 0, y: 0 }; let deskP = 0, deskFrames = 0, rtTick = 0, rtBig = false;
 function deskLayout() { const nw = innerWidth < 700; deskCam.aspect = innerWidth / innerHeight; deskCam.fov = nw ? 52 : 34; deskCam.updateProjectionMatrix();
   if (nw) { dStartP.set(.2, 4.6, 9.6); dStartL.set(.2, -.9, .6); } else { dStartP.set(1.2, 2.5, 6.6); dStartL.set(-1.7, 1.05, -.4); } }
 deskLayout(); addEventListener('resize', deskLayout); deskCamP.copy(dStartP); deskCamL.copy(dStartL);
 const easeIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-const diveEl = document.querySelector('.dive');
+const diveEl = document.querySelector('.dive'), deskCopy = document.querySelector('#desk .copy');
 function updateDesk(t, dt, p) {
+  if (deskCopy) { const o = 1 - ss(.06, .32, p); deskCopy.style.opacity = o.toFixed(3); deskCopy.style.visibility = o < .01 ? 'hidden' : 'visible'; }
   const k = lidOpenAt === Infinity ? 0 : Math.min(1, (t - lidOpenAt) / 1.6);
   lid.rotation.x = reduce ? LID_OPEN : LID_SHUT + (LID_OPEN - LID_SHUT) * (1 - Math.pow(1 - k, 3));
   if (k < 1 || deskFrames++ < 3) lampLight.shadow.needsUpdate = true;
@@ -322,7 +323,7 @@ function updateDesk(t, dt, p) {
   par.x += ((mouse.x * .25) - par.x) * Math.min(1, dt * 4); par.y += ((-mouse.y * .12) - par.y) * Math.min(1, dt * 4);
   deskCam.position.copy(deskCamP); deskCam.position.x += par.x * (1 - e); deskCam.position.y += par.y * (1 - e); deskCam.lookAt(deskCamL);
   lampLight.intensity = 24 + Math.sin(t * 3.1) * .6;
-  updateCocoa(t);
+  updateCocoa(t, p);
   if (lidOpenAt !== Infinity) { drawScreen(t - lidOpenAt); drawNotebook(t); }
   scOver.material.opacity = (k * (1 - ss(.45, .72, p)));
   if (diveEl) diveEl.style.opacity = (ss(.7, .92, p) * .55).toFixed(3);
@@ -426,15 +427,14 @@ function animSheep(s, t, dt, isHero) {
 // adaptive quality + pause when hidden
 let frames = 0, acc = 0, adapted = false, last = 0, running = true, lastRaw = 0;
 // adaptive resolution: measure real frame time every second and trade pixels for smoothness
-let qT = 0, qN = 0, qGood = 0; const DPR_MAX = dpr, DPR_MIN = .6;
+let qT = 0, qN = 0, qGood = 0; const DPR_MAX = Math.min(devicePixelRatio, small ? 1.5 : 1.5), DPR_MIN = .65;
 function adaptQuality(d) {
-  if (!(d > 0) || d > .5) return; qT += d; qN++; if (qT < 1) return;
+  if (!(d > 0) || d > .25) return; qT += d; qN++; if (qT < .6) return;
   const avg = qT / qN; qT = 0; qN = 0; let nd = dpr;
-  if (avg > 1 / 48 && dpr > DPR_MIN) { nd = Math.max(DPR_MIN, dpr * .8); qGood = 0; }
-  else if (avg < 1 / 58) { if (++qGood >= 4 && dpr < DPR_MAX) { nd = Math.min(DPR_MAX, dpr * 1.1); qGood = 0; } }
+  if (avg > 1 / 50 && dpr > DPR_MIN) { nd = Math.max(DPR_MIN, dpr * .85); qGood = 0; }
+  else if (avg < 1 / 58) { if (++qGood >= 5 && dpr < DPR_MAX) { nd = Math.min(DPR_MAX, dpr * 1.08); qGood = 0; } }
   else qGood = 0;
   if (Math.abs(nd - dpr) > .01) { dpr = nd; renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr); }
-  bloom.enabled = !(avg > 1 / 28 && dpr <= DPR_MIN + .01);
 }
 document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now() / 1000; requestAnimationFrame(draw); } });
 const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 0, 1), -2.6), hit = new T.Vector3(), m2 = new T.Vector2();
@@ -500,7 +500,8 @@ function draw(now) {
   if (inDesk) { updateDesk(t, dt, dp); const ca = camera.aspect, cf = camera.fov;
     // the laptop shows the world through a 16:10 window; near the end its projection morphs into the real camera's
     const tFinal = Math.tan(T.MathUtils.degToRad(cf / 2)) * Math.max(1, ca / 1.6), tNear = Math.tan(T.MathUtils.degToRad(17));
-    const m = ss(.4, .9, dp); camera.aspect = 1.6; camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(tNear + (tFinal - tNear) * m)); camera.updateProjectionMatrix(); if (dp > .5 || (rtTick++ & 1) === 0) { const mv = mirror.visible; mirror.visible = dp > .5; renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null); mirror.visible = mv; } camera.aspect = ca; camera.fov = cf; camera.updateProjectionMatrix(); renderPass.scene = deskScene; renderPass.camera = deskCam; }
+    const m = ss(.4, .9, dp); camera.aspect = 1.6; camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(tNear + (tFinal - tNear) * m)); camera.updateProjectionMatrix(); const wantBig = dp > .5 && innerWidth >= 700; if (wantBig !== rtBig) { rtBig = wantBig; worldRT.setSize(rtBig ? 1280 : 900, rtBig ? 800 : 562); }
+    if (dp > .5 || (rtTick++ & 1) === 0) { const mv = mirror.visible; mirror.visible = dp > .5; renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null); mirror.visible = mv; } camera.aspect = ca; camera.fov = cf; camera.updateProjectionMatrix(); renderPass.scene = deskScene; renderPass.camera = deskCam; }
   else { renderPass.scene = scene; renderPass.camera = camera; if (diveEl) diveEl.style.opacity = ((1 - ss(.93, 1.1, dp)) * .55).toFixed(3); }
   composer.render();
   if (!reduce) requestAnimationFrame(draw);
@@ -508,3 +509,4 @@ function draw(now) {
 window.__preload && window.__preload(90);
 requestAnimationFrame(n => { draw(n); window.__polyOk = true; window.__preload && window.__preload(100); });
 if (reduce) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+window.__ps = { renderer, get dpr() { return dpr; } };
