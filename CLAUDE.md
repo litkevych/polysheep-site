@@ -22,7 +22,7 @@ Strategy doc: https://claude.ai/artifact/TPhCvwBkNLJu8VtEY1hEfL
 ## Voice: "kind premium"
 Warm, calm, confident. Short sentences, concrete results, no hype words ("revolutionary", "best").
 The sheep = AI agents that help Olha. Slogan: «Я это умею» / "I can do this".
-Languages: site EN (main) + UA + RU ("multilingual"). Telegram channel — RU. Instagram — EN with subtitles.
+Languages: site EN (main) + UA + RU ("multilingual"). Telegram channel — RU. All videos (Instagram, TikTok, YouTube Shorts, Telegram) — Russian only (RU voice + RU subtitles). Trend research covers both English and Russian sources, any AI topic.
 
 ## Weekly rhythm (≈14 h/week next to a full-time job)
 Mon plan + app spec · Tue–Thu build + outreach · Fri release + digest · Sat off · Sun Reels + metrics.

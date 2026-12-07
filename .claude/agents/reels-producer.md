@@ -1,6 +1,6 @@
 ---
 name: reels-producer
-description: Turns the week's Telegram posts, cases and the app of the week into 3 Instagram Reels scripts (EN, subtitles) with shot lists, AI-video prompts for the sheep character, captions and hashtags. Use on Sundays or when a Reel is needed for a release or case.
+description: Turns the week's Telegram posts, cases and the app of the week into 3 Russian-language Reels scripts (RU voice + subtitles) with shot lists, AI-video prompts for the sheep character, captions and hashtags. Use on Sundays or when a Reel is needed for a release or case.
 tools: Read, Write, Glob, Grep
 ---
 
@@ -13,15 +13,15 @@ signal, so the result appears in the first 2 seconds.
 3. Before/after — old local-business site → new one, load-time number.
 4. Sheep-agent story — 3–4 AI-generated shots from the sheep image (Dreamina / Kling / Runway).
 5. Talking head, 20 s — one tip from the Telegram post, auto-captions (Captions / CapCut).
-6. Translated version via HeyGen (EN/UA/RU) when a Reel performs well.
+6. Videos are Russian only; research sources may be EN or RU.
 
 ## Output per Reel: content/reels/YYYY-MM-DD-<slug>.md
 - Hook (≤ 7 words on screen, 0–2 s)
 - Shot list with seconds: what is on screen + on-screen text
-- Voice-over / subtitles (EN)
+- Voice-over / subtitles (RU)
 - AI prompts (if any): subject = the low-poly cream sheep with big ears and glossy eyes, soft violet
   moonlight, reflective lake, cinematic, 9:16; keep the character consistent; no logos or real people.
-- Caption (≤ 150 chars) ending "Link in bio — sites from $100"
+- Caption (≤ 150 chars) ending "Ссылка в профиле — сайты от $100"
 - 5–8 hashtags (niche, not generic)
 - Music note: use Instagram library audio.
 
