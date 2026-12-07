@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;font-family:Inter,'DejaVu Sans',sans-serif;color:#1d1830}
+#stage{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fbf7f0 0%,#f2eadf 60%,#e6d8c4 100%);overflow:hidden}
+#thread{position:absolute;inset:0;pointer-events:none}
+#cap{position:absolute;left:26px;right:26px;top:58px;min-height:150px;font-family:'Inter Display',Inter,sans-serif;font-weight:800;font-size:33px;line-height:1.16;letter-spacing:-.02em;text-align:center;z-index:5}
+#cap span{color:rgba(29,24,48,.22);transition:none}
+#cap span.on{color:#1d1830}
+#cap span.now{color:#5b3ff0;background:#e7e0ff;border-radius:8px;box-shadow:0 0 0 3px #e7e0ff}
+.scene{position:absolute;left:0;right:0;top:230px;bottom:0}
+.desk{position:absolute;left:24px;right:24px;top:0;height:470px;border-radius:26px;background:url(assets/scene-still.jpg) 74% 50%/auto 100% no-repeat;box-shadow:0 18px 50px rgba(30,15,70,.25)}
+.glow{position:absolute;left:50%;top:300px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(123,97,255,.38) 0%,rgba(123,97,255,.12) 42%,rgba(123,97,255,0) 70%)}
+.tag{position:absolute;left:36px;top:6px;font-weight:800;font-size:13px;letter-spacing:.14em;color:#fff;background:#5b3ff0;padding:7px 12px;border-radius:9px;z-index:3}
+.card{position:absolute;left:28px;right:28px;background:#fff;border-radius:22px;padding:20px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 38px rgba(30,15,70,.18);z-index:2}
+.card i{font-style:normal;font-size:32px;width:60px;height:60px;border-radius:14px;background:#efeaff;display:grid;place-items:center;flex:none}
+.card .t{font-weight:800;font-size:22px;line-height:1.2}
+.card .s{font-size:16px;color:#5d5770;margin-top:3px;font-weight:500}
+.chip{position:absolute;font-weight:800;font-size:18px;background:#fff;border-radius:999px;padding:10px 16px;box-shadow:0 10px 26px rgba(40,20,90,.16);white-space:nowrap}
+.big{position:absolute;left:0;right:0;text-align:center;font-family:'Inter Display',Inter,sans-serif;font-weight:800;letter-spacing:-.04em}
+.note{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:12.5px;font-weight:600;color:rgba(29,24,48,.5)}
+.sheep{position:absolute;left:50%;transform-origin:50% 95%}
+.lbl{position:absolute;font-weight:800;font-size:16px;background:#fff;padding:6px 12px;border-radius:999px;transform:translateX(-50%);box-shadow:0 6px 16px rgba(40,20,90,.12)}
+.logo{position:absolute;left:50%;transform:translateX(-50%);height:28px}
+</style></head><body>
+<div id="stage">
+  <svg id="thread" viewBox="0 0 540 960"><path id="tp" d="M-20 300 C 120 240, 200 420, 300 380 S 520 260, 560 360" fill="none" stroke="#7b61ff" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>
+  <div id="cap"></div>
+  <div id="scenes"></div>
+</div>
+<script>
+const TL = window.__TIMELINE__;            // {segments:[{text,start,dur,scene}], total}
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const host = document.getElementById('scenes'), cap = document.getElementById('cap');
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+function build(sc) {
+  const el = document.createElement('div'); el.className = 'scene'; const items = [];
+  const add = (html, anim) => { const d = document.createElement('div'); d.innerHTML = html; const n = d.firstElementChild; el.appendChild(n); if (anim) items.push([n, anim]); return n; };
+  if (sc.kind === 'sheep') {
+    add('<div class="glow"></div>');
+    add(`<img class="sheep" src="assets/${sc.sheep}.png" style="width:460px;top:60px;margin-left:-230px">`, { type: 'sheep', at: 0 });
+    (sc.chips || []).forEach((c, i) => add(`<div class="chip" style="left:${[40, 330, 70][i % 3]}px;top:${[40, 120, 400][i % 3]}px">${esc(c)}</div>`, { type: 'pop', at: .15 + i * .22 }));
+  }
+  if (sc.kind === 'card') {
+    if (sc.bg === 'desk') add('<div class="desk"></div>');
+    if (sc.tag) add(`<div class="tag">${esc(sc.tag)}</div>`);
+    const top0 = sc.bg === 'desk' ? 250 : 70;
+    if (!sc.bg) add(`<img class="sheep" src="assets/sheep_front.png" style="width:330px;top:${top0 + 2 * 120 + 20}px;margin-left:-165px">`, { type: 'sheep', at: .1 });
+    sc.cards.forEach((c, i) => add(`<div class="card" style="top:${top0 + i * 120}px"><i>${esc(c.icon)}</i><div><div class="t">${esc(c.title)}</div><div class="s">${esc(c.sub || '')}</div></div></div>`, { type: 'pop', at: .05 + i * .18 }));
+  }
+  if (sc.kind === 'big') {
+    add('<div class="glow" style="top:200px"></div>');
+    add(`<div class="big" style="top:20px;font-size:76px">${esc(sc.lines[0])}</div>`, { type: 'pop', at: 0 });
+    add(`<div class="big" style="top:100px;font-size:132px;color:#5b3ff0">${esc(sc.lines[1] || '')}</div>`, { type: 'pop', at: .12 });
+    (sc.chips || []).forEach((c, i) => add(`<div class="chip" style="font-size:22px;left:${[50, 240, 90][i]}px;top:${330 + i * 84}px">${esc(c)}</div>`, { type: 'pop', at: .1 + i * .25 }));
+    if (sc.note) add(`<div class="note">${esc(sc.note)}</div>`);
+  }
+  if (sc.kind === 'flock') {
+    add('<div class="glow" style="top:230px;width:660px;height:660px;margin:-330px 0 0 -330px"></div>');
+    [['sheep_violet', -270, 90], ['sheep_gold', -135, 150], ['sheep_green', 0, 90]].forEach(([s, ml, top], i) =>
+      add(`<img class="sheep" src="assets/${s}.png" style="width:270px;top:${top}px;margin-left:${ml}px">`, { type: 'hop', at: i * .15, i }));
+    (sc.labels || []).forEach((l, i) => add(`<div class="lbl" style="left:${[110, 270, 420][i]}px;top:${[380, 440, 380][i]}px">${esc(l)}</div>`, { type: 'pop', at: .4 + i * .15 }));
+  }
+  if (sc.kind === 'counter') {
+    add('<div class="glow" style="top:200px"></div>');
+    add('<img class="logo" src="assets/polysheep-lockup-on-light.svg" style="top:0px">');
+    add(`<div class="big" style="top:52px;font-size:28px;font-weight:700;letter-spacing:-.01em">${esc(sc.title)}</div>`, { type: 'pop', at: 0 });
+    add(`<div class="big" style="top:88px;font-size:140px;color:#5b3ff0">${esc(sc.value)}</div>`, { type: 'pop', at: .1 });
+    add(`<img class="sheep" src="assets/sheep_front.png" style="width:360px;top:270px;margin-left:-180px">`, { type: 'sheep', at: .2 });
+    add(`<div class="big" style="top:620px;font-size:26px;font-weight:800;letter-spacing:0;color:#5b3ff0">${esc(sc.sub)}</div>`, { type: 'pop', at: .4 });
+  }
+  host.appendChild(el); return { el, items };
+}
+
+const built = TL.segments.map(s => build(s.scene));
+// identical scenes in a row (same cards growing) should not re-animate the kept items
+TL.segments.forEach((s, i) => { s.words = s.text.split(/\s+/); s.chars = s.words.map(w => w.length + 1); });
+
+window.__t = t => {
+  let cur = TL.segments.findIndex((s, i) => t < s.start + s.dur + (TL.segments[i + 1] ? (TL.segments[i + 1].start - s.start - s.dur) : 99));
+  if (cur < 0) cur = TL.segments.length - 1;
+  const seg = TL.segments[cur], lt = t - seg.start;
+  // captions: karaoke
+  const total = seg.chars.reduce((a, b) => a + b, 0); let acc = 0; const p = clamp(lt / (seg.dur * .96)) * total;
+  cap.innerHTML = seg.words.map((w, i) => { const a = acc; acc += seg.chars[i]; const cls = p >= acc ? 'on' : (p >= a ? 'now' : ''); return `<span class="${cls}">${esc(w)}</span>`; }).join(' ');
+  // scenes: fast slide cut
+  built.forEach(({ el, items }, i) => {
+    const s = TL.segments[i];
+    if (i !== cur) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    const cont = !!s.scene.continue, fresh = s.scene.new || 1;
+    const k = cont ? 1 : ease(lt / .28);
+    el.style.transform = `translateX(${(1 - k) * 90}px)`; el.style.opacity = k;
+    items.forEach(([n, a], j) => {
+      const isOld = cont && j < items.length - fresh;
+      const e = isOld ? 1 : ease((lt - (cont ? .05 : a.at)) / .32);
+      if (a.type === 'pop') { n.style.opacity = e; n.style.transform = `translateY(${(1 - e) * 26}px) scale(${.92 + .08 * e})`; }
+      if (a.type === 'sheep') { const b = Math.sin(t * 3.2) * .014; n.style.opacity = Math.max(e, .001); n.style.transform = `translateY(${(1 - e) * 60}px) scale(${1 + b}, ${1 - b})`; }
+      if (a.type === 'hop') { const h = Math.max(0, Math.sin(t * 5 + a.i * 1.7)) * 16 * clamp(lt - a.at - .3); n.style.opacity = e; n.style.transform = `translateY(${(1 - e) * 70 - h}px)`; }
+    });
+  });
+  // thread: always drifting
+  const tp = document.getElementById('tp'); const L = 900; tp.style.strokeDasharray = `${L * .55} ${L}`; tp.style.strokeDashoffset = String(-((t * 140) % (L * 1.55)));
+  document.getElementById('thread').style.transform = `translateY(${Math.sin(t * .7) * 30 + cur * 18 % 120}px)`;
+};
+window.__t(0); window.__ready = true;
+</script></body></html>
