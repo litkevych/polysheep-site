@@ -1,0 +1,7 @@
+public/
+dist/
+__pycache__/
+.DS_Store
+node_modules/
+.wrangler/
+.dev.vars

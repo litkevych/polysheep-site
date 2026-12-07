@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polysheep — 3D websites</title>
+<meta name="description" content="Polysheep is a one-engineer web studio: fast 3D websites, landing pages and Telegram bots from $100, built by full-stack engineer Olha Litkevych with a flock of AI agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpolygon%20points%3D%222%2C15.5%2011.5%2C15%207%2C21.5%22%20fill%3D%22%23FF9E7A%22/%3E%3Cpolygon%20points%3D%2211.5%2C15%207%2C21.5%2010.5%2C20%22%20fill%3D%22%23E8835F%22/%3E%3Cpolygon%20points%3D%2238%2C15.5%2028.5%2C15%2033%2C21.5%22%20fill%3D%22%23FF9E7A%22/%3E%3Cpolygon%20points%3D%2228.5%2C15%2033%2C21.5%2029.5%2C20%22%20fill%3D%22%23E8835F%22/%3E%3Cpolygon%20points%3D%2211%2C14%2020%2C12%2016%2C24%22%20fill%3D%22%237B61FF%22/%3E%3Cpolygon%20points%3D%2220%2C12%2029%2C14%2024%2C24%22%20fill%3D%22%235B3FF0%22/%3E%3Cpolygon%20points%3D%2216%2C24%2020%2C12%2024%2C24%22%20fill%3D%22%239B85FF%22/%3E%3Cpolygon%20points%3D%2211%2C14%2016%2C24%2014%2C27.5%22%20fill%3D%22%235B3FF0%22/%3E%3Cpolygon%20points%3D%2229%2C14%2024%2C24%2026%2C27.5%22%20fill%3D%22%234A30DD%22/%3E%3Cpolygon%20points%3D%2216%2C24%2024%2C24%2020%2C35.5%22%20fill%3D%22%237B61FF%22/%3E%3Cpolygon%20points%3D%2214%2C27.5%2016%2C24%2020%2C35.5%22%20fill%3D%22%235B3FF0%22/%3E%3Cpolygon%20points%3D%2226%2C27.5%2024%2C24%2020%2C35.5%22%20fill%3D%22%234A30DD%22/%3E%3Cpolygon%20points%3D%227.5%2C13.5%2013%2C5%2018%2C12%22%20fill%3D%22%23F5F2EB%22/%3E%3Cpolygon%20points%3D%2213%2C5%2020%2C2%2018%2C12%22%20fill%3D%22%23E6E0D4%22/%3E%3Cpolygon%20points%3D%2218%2C12%2020%2C2%2027%2C5%22%20fill%3D%22%23F5F2EB%22/%3E%3Cpolygon%20points%3D%2218%2C12%2027%2C5%2032.5%2C13.5%22%20fill%3D%22%23DDD8CC%22/%3E%3Cpolygon%20points%3D%227.5%2C13.5%2018%2C12%2013.5%2C16.5%22%20fill%3D%22%23C9C3B6%22/%3E%3Cpolygon%20points%3D%2218%2C12%2032.5%2C13.5%2026.5%2C16.5%22%20fill%3D%22%23C9C3B6%22/%3E%3Cpolygon%20points%3D%2213.5%2C16.5%2018%2C12%2020%2C15.5%22%20fill%3D%22%23DDD8CC%22/%3E%3Cpolygon%20points%3D%2220%2C15.5%2018%2C12%2026.5%2C16.5%22%20fill%3D%22%23E6E0D4%22/%3E%3Cpolygon%20points%3D%2218.4%2C29.2%2021.6%2C29.2%2020%2C31%22%20fill%3D%22%23FF9E7A%22/%3E%3Cellipse%20cx%3D%2216.6%22%20cy%3D%2221%22%20rx%3D%221.6%22%20ry%3D%222%22%20fill%3D%22%230D0D17%22/%3E%3Cellipse%20cx%3D%2223.4%22%20cy%3D%2221%22%20rx%3D%221.6%22%20ry%3D%222%22%20fill%3D%22%230D0D17%22/%3E%3Ccircle%20cx%3D%2217.1%22%20cy%3D%2220.3%22%20r%3D%22.55%22%20fill%3D%22%23F5F2EB%22/%3E%3Ccircle%20cx%3D%2223.9%22%20cy%3D%2220.3%22%20r%3D%22.55%22%20fill%3D%22%23F5F2EB%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* hallmark: polish pass v5 (audit with sloplint + unslop signs) | direction: product = solo web studio of a product engineer; character = calm, exact, a little warm; world = a moonlit low-poly valley at night; moment = the 3D sheep scene; signature = the low-poly sheep mark */
+/* VOICE occasion: a one-engineer studio that must look like an award site and feel personal
+   IDEA a night lake in a low-poly world; the sheep (the studio) glows at its centre, the flock lives up the valley
+   PICTURE full-bleed Three.js: mirror lake, halo, mountains, flock, moon; the HUD frame of a premium product
+   COLOUR Ink #0D0D17, Wool #F5F2EB, Violet #7B61FF/#5B3FF0, Peach #FF9E7A, Lime #D4FF3A once
+   TYPE Unbounded display, Manrope text, JetBrains Mono for HUD and prices
+   LAYOUT centred hero over the lake; chapters alternate sides; on phone the scene sits above stacked text */
+:root{color-scheme:dark;--scrim:9,8,18;--hair:rgba(245,242,235,.1);--hair2:rgba(245,242,235,.22);--body2:#D8D4E4;--wool-ink:#0D0D17;--surface:rgba(23,23,42,.86);--ink:#0D0D17;--raised:#17172A;--line:rgba(245,242,235,.12);--wool:#F5F2EB;--muted:#A9A6B8;--violet:#7B61FF;--vs:#5B3FF0;--lime:#D4FF3A;--peach:#FF9E7A;--g:max(4vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--wool);overflow-x:clip}
+body{font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.fx{position:fixed;inset:0;pointer-events:none}
+.vig{background:radial-gradient(120% 95% at 50% 42%,transparent 45%,rgba(9,8,18,.8) 100%)}
+.grain{opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mono{font:500 12.5px/1.4 "JetBrains Mono",monospace;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font:600 15px/1 Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s,border-color .2s,box-shadow .3s,transform .35s cubic-bezier(.16,1,.3,1)}
+.btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.btn.p{background:var(--vs);color:#FFFFFF}
+.btn.p:hover{background:var(--violet);box-shadow:0 0 48px rgba(123,97,255,.35)}
+.btn:active{transform:scale(.98)}
+.btn.g{border-color:var(--hair2);color:var(--wool);background:var(--surface)}
+.btn.g:hover{border-color:var(--wool)}
+.js .rv{opacity:0;transform:translateY(18px);filter:blur(8px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1),filter 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .rv.on{opacity:1;transform:none;filter:none}
+.sw{display:inline-block;white-space:nowrap}
+.js .sw>i{display:inline-block;font-style:normal;opacity:0;filter:blur(10px);transform:translate3d(0,.18em,0);text-shadow:0 0 18px rgba(164,123,255,.9);transition:opacity .7s ease,filter .9s ease,transform 1s cubic-bezier(.16,1,.3,1),text-shadow 1.6s ease;transition-delay:calc(var(--i)*24ms + var(--d,0s))}
+.split.on .sw>i{transform:none;opacity:1;filter:none;text-shadow:0 0 0 rgba(164,123,255,0)}
+.sc{position:relative;isolation:isolate}
+.sc::before{content:"";position:absolute;inset:-16% -20%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(9,8,18,.84) 0%,rgba(9,8,18,.7) 40%,rgba(9,8,18,.38) 70%,rgba(9,8,18,0) 100%)}
+.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:none;transition:opacity .3s}
+.cur-on .cur{display:block}
+.cur-on,.cur-on *{cursor:none!important}
+.cur i{position:fixed;left:0;top:0;border-radius:50%;will-change:transform}
+.cur .dot{width:4px;height:4px;margin:-2px 0 0 -2px;background:var(--wool)}
+.cur .ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid var(--hair2)}
+.cur .ring::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(245,242,235,.6);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s}
+.cur.hov .ring::after{transform:scale(1.6);border-color:var(--wool)}
+.cur.down .ring::after{transform:scale(.7)}
+#trail{z-index:7}
+.dive{z-index:2;opacity:0;background:radial-gradient(60% 60% at 50% 50%,rgba(196,182,255,.9),rgba(123,97,255,.55) 45%,rgba(13,13,23,0) 100%);mix-blend-mode:screen}
+#desk .copy{width:min(600px,100%);display:grid;gap:28px;justify-items:start}
+#desk h1{line-height:1.14;letter-spacing:-.02em}
+#desk .lead{line-height:1.6}
+#desk .row{gap:14px;margin-top:4px}
+#desk .me{margin-top:8px}
+#desk .trust{justify-content:flex-start}
+#desk .trust li:first-child{padding-left:0}
+@media(max-width:560px){#desk .trust li{padding-left:0}}
+.hint{color:var(--muted);margin:0}
+.js .wf{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.3em);transition:opacity .7s ease,filter .8s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*16ms + var(--d,0s) + .15s)}
+.js .words.rv{opacity:1;transform:none;filter:none}
+.words.on .wf{opacity:1;filter:none;transform:none}
+.js [data-stg].rv{opacity:1;transform:none;filter:none}
+.js [data-stg]>*{opacity:0;transition:opacity .7s ease,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--k,0)*80ms + var(--d,0s))}
+.js [data-stg=up]>*{transform:translateY(22px)}
+.js [data-stg=right]>*{transform:translateX(40px)}
+.js [data-stg=left]>*{transform:translateX(-32px)}
+.js [data-stg=pop]>*{transform:translateY(16px) scale(.9)}
+.js [data-stg].on>*{opacity:1;transform:none}
+.tags{position:fixed;inset:0;z-index:4;pointer-events:none}
+.tags span{position:absolute;left:0;top:0;display:flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(13,13,23,.8);border:1px solid var(--hair2);font:500 13px/1 Manrope,sans-serif;color:var(--wool);white-space:nowrap;opacity:0;transition:opacity .4s}
+.tags i{width:8px;height:8px;border-radius:50%}
+@media(max-width:700px){.tags{display:none}}
+@media (prefers-reduced-motion:reduce){.js .wf,.js [data-stg]>*{opacity:1!important;transform:none!important;filter:none!important}}
+.pet .cur .ring::after{transform:scale(1.5);border-color:var(--peach)}
+.case{overflow:hidden;isolation:isolate}
+.case::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(155,133,255,.16),rgba(155,133,255,0) 70%)}
+.case:hover::before{opacity:1}
+#hero .sc::before{inset:-34% -26% -24%;background:radial-gradient(closest-side,rgba(9,8,18,.92) 0%,rgba(9,8,18,.82) 45%,rgba(9,8,18,.45) 75%,rgba(9,8,18,0) 100%)}
+@media(min-width:1101px){main section{padding-left:max(calc(var(--g) + 40px),200px)}}
+@media(max-width:560px){ul.trust{display:grid;gap:4px}ul.trust li+li{border-left:0}}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;margin:0;padding:0;list-style:none;color:var(--muted);font-size:13px}
+.trust li{padding:0 16px}
+.trust li+li{border-left:1px solid var(--hair2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none;filter:none}.sw>i{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="fx vig"></div>
+<div class="fx grain"></div>
+<div class="fx dive" aria-hidden="true"></div>
+<canvas id="trail" class="fx" aria-hidden="true"></canvas>
+<div class="cur" aria-hidden="true"><i class="ring"></i><i class="dot"></i></div>
+<div class="tags" aria-hidden="true"><span><i style="background:#7B61FF"></i><b data-i18n="r1">Designer</b></span><span><i style="background:#FF9E7A"></i><b data-i18n="r2">Frontend</b></span><span><i style="background:#9B85FF"></i><b>3D</b></span><span><i style="background:#5FD38D"></i><b data-i18n="r4">Backend</b></span><span><i style="background:#D4FF3A"></i><b data-i18n="r5">SEO writer</b></span><span><i style="background:#3DBE6B"></i><b>QA</b></span></div>
+
+<style>
+#pre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--ink);transition:opacity .9s ease,visibility .9s}
+#pre.done{opacity:0;visibility:hidden}
+#pre .in{display:grid;gap:14px;justify-items:start}
+#pre .w{font:600 34px/1 Unbounded,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+#pre svg{width:48px;height:48px}
+#pre .bar{width:260px;height:2px;background:rgba(245,242,235,.1);overflow:hidden}
+#pre .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vs),var(--peach));transition:width .3s}
+#pre .st{color:var(--muted)}
+</style>
+<div id="pre" role="status" aria-live="polite">
+  <div class="in">
+    <div class="w"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="2,15.5 11.5,15 7,21.5" fill="#FF9E7A"/><polygon points="11.5,15 7,21.5 10.5,20" fill="#E8835F"/><polygon points="38,15.5 28.5,15 33,21.5" fill="#FF9E7A"/><polygon points="28.5,15 33,21.5 29.5,20" fill="#E8835F"/><polygon points="11,14 20,12 16,24" fill="#7B61FF"/><polygon points="20,12 29,14 24,24" fill="#5B3FF0"/><polygon points="16,24 20,12 24,24" fill="#9B85FF"/><polygon points="11,14 16,24 14,27.5" fill="#5B3FF0"/><polygon points="29,14 24,24 26,27.5" fill="#4A30DD"/><polygon points="16,24 24,24 20,35.5" fill="#7B61FF"/><polygon points="14,27.5 16,24 20,35.5" fill="#5B3FF0"/><polygon points="26,27.5 24,24 20,35.5" fill="#4A30DD"/><polygon points="7.5,13.5 13,5 18,12" fill="#F5F2EB"/><polygon points="13,5 20,2 18,12" fill="#E6E0D4"/><polygon points="18,12 20,2 27,5" fill="#F5F2EB"/><polygon points="18,12 27,5 32.5,13.5" fill="#DDD8CC"/><polygon points="7.5,13.5 18,12 13.5,16.5" fill="#C9C3B6"/><polygon points="18,12 32.5,13.5 26.5,16.5" fill="#C9C3B6"/><polygon points="13.5,16.5 18,12 20,15.5" fill="#DDD8CC"/><polygon points="20,15.5 18,12 26.5,16.5" fill="#E6E0D4"/><polygon points="18.4,29.2 21.6,29.2 20,31" fill="#FF9E7A"/><ellipse cx="16.6" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><ellipse cx="23.4" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><circle cx="17.1" cy="20.3" r=".55" fill="#F5F2EB"/><circle cx="23.9" cy="20.3" r=".55" fill="#F5F2EB"/></svg>polysheep</div>
+    <div class="bar"><i id="preBar"></i></div>
+    <div class="mono st"><span id="prePct">0</span>% <span data-i18n="pre">— gathering the flock</span></div>
+  </div>
+</div>
+
+<style>
+.hud{position:fixed;inset:14px;z-index:4;pointer-events:none;border:1px solid var(--line);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+header{position:fixed;top:14px;left:14px;right:14px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,2.4vw,32px)}
+.logo{display:flex;align-items:center;gap:10px;font:600 19px/1 Unbounded,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:32px;height:32px}
+.nav{display:flex;align-items:center;gap:24px}
+.links{display:flex;gap:24px}
+.links a{text-decoration:none;opacity:.72;transition:opacity .2s}
+.links a:hover{opacity:1}
+.lang{display:flex;padding:4px;border-radius:999px;border:1px solid var(--hair2);background:var(--surface)}
+.lang button{all:unset;cursor:pointer;min-width:38px;height:30px;display:grid;place-items:center;border-radius:999px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--muted);transition:background .25s,color .25s}
+.lang button[aria-pressed=true]{background:var(--wool);color:var(--ink)}
+.chap{position:fixed;left:34px;top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.chap a{display:flex;align-items:center;gap:12px;text-decoration:none;color:rgba(245,242,235,.35);transition:color .3s}
+.chap a::before{content:"";width:6px;height:6px;background:currentColor;opacity:0;transition:opacity .3s}
+.chap a.on{color:var(--wool)}
+.chap a.on::before{opacity:1}
+.foot{position:fixed;left:14px;right:14px;bottom:14px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,2.4vw,32px);border-top:1px solid var(--line);color:var(--muted);pointer-events:none}
+.foot a{pointer-events:auto;text-decoration:none;color:var(--wool)}
+.prog{width:120px;height:2px;background:rgba(245,242,235,.12)}
+.prog i{display:block;height:100%;width:0;background:var(--wool)}
+@media(max-width:1100px){.links{display:none}.chap{display:none}}
+@media(max-width:560px){.hud{inset:8px}header{top:8px;left:8px;right:8px;padding:12px 16px}.nav .btn{display:none}.foot{display:none}.logo{font-size:17px}}
+</style>
+<div class="hud" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="#desk" aria-label="Polysheep home"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="2,15.5 11.5,15 7,21.5" fill="#FF9E7A"/><polygon points="11.5,15 7,21.5 10.5,20" fill="#E8835F"/><polygon points="38,15.5 28.5,15 33,21.5" fill="#FF9E7A"/><polygon points="28.5,15 33,21.5 29.5,20" fill="#E8835F"/><polygon points="11,14 20,12 16,24" fill="#7B61FF"/><polygon points="20,12 29,14 24,24" fill="#5B3FF0"/><polygon points="16,24 20,12 24,24" fill="#9B85FF"/><polygon points="11,14 16,24 14,27.5" fill="#5B3FF0"/><polygon points="29,14 24,24 26,27.5" fill="#4A30DD"/><polygon points="16,24 24,24 20,35.5" fill="#7B61FF"/><polygon points="14,27.5 16,24 20,35.5" fill="#5B3FF0"/><polygon points="26,27.5 24,24 20,35.5" fill="#4A30DD"/><polygon points="7.5,13.5 13,5 18,12" fill="#F5F2EB"/><polygon points="13,5 20,2 18,12" fill="#E6E0D4"/><polygon points="18,12 20,2 27,5" fill="#F5F2EB"/><polygon points="18,12 27,5 32.5,13.5" fill="#DDD8CC"/><polygon points="7.5,13.5 18,12 13.5,16.5" fill="#C9C3B6"/><polygon points="18,12 32.5,13.5 26.5,16.5" fill="#C9C3B6"/><polygon points="13.5,16.5 18,12 20,15.5" fill="#DDD8CC"/><polygon points="20,15.5 18,12 26.5,16.5" fill="#E6E0D4"/><polygon points="18.4,29.2 21.6,29.2 20,31" fill="#FF9E7A"/><ellipse cx="16.6" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><ellipse cx="23.4" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><circle cx="17.1" cy="20.3" r=".55" fill="#F5F2EB"/><circle cx="23.9" cy="20.3" r=".55" fill="#F5F2EB"/></svg>polysheep</a>
+  <div class="nav">
+    <nav class="links" aria-label="Main"><a href="#flock" data-i18n="n1">How I work</a><a href="#proof" data-i18n="n2">Work</a><a href="#about" data-i18n="n3">About</a><a href="#pricing" data-i18n="n4">Pricing</a></nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="uk" aria-pressed="false">UA</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
+    <a class="btn g" href="#contact" data-i18n="cta0">Start a project</a>
+  </div>
+</header>
+<ul class="chap mono" aria-label="Chapters">
+  <li><a href="#desk" data-i18n="c1">Wow</a></li><li><a href="#hero" data-i18n="c8">Inside</a></li><li><a href="#flock" data-i18n="c2">Flock</a></li><li><a href="#proof" data-i18n="c3">Proof</a></li><li><a href="#about" data-i18n="c4">About</a></li><li><a href="#pricing" data-i18n="c5">Pricing</a></li><li><a href="#faq" data-i18n="c7">FAQ</a></li><li><a href="#contact" data-i18n="c6">Contact</a></li>
+</ul>
+<div class="foot mono"><span data-i18n="scroll">Scroll to explore</span><span class="prog"><i id="prog"></i></span><a href="https://t.me/olha_litkevych">Telegram ↗</a></div>
+
+<style>
+main{position:relative;z-index:3}
+section{min-height:100svh;display:grid;padding:120px calc(var(--g) + 40px) 110px}
+h1,h2{overflow-wrap:break-word;min-width:0;font-family:Unbounded,sans-serif;font-weight:600;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,80px);line-height:1.02}
+h2{font-size:clamp(30px,3.5vw,54px);line-height:1.05;margin-bottom:20px}
+.lead{font-size:clamp(17px,1.35vw,20px);color:#D8D4E4;margin:0;max-width:36em}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.k{color:var(--muted);display:block;margin-bottom:16px}
+#hero{align-content:end;justify-items:center;text-align:center}
+#hero .copy{max-width:980px;display:grid;justify-items:center;gap:24px}
+.me{display:flex;align-items:center;gap:12px;text-align:left;color:var(--muted);font-size:14px;margin-top:4px}
+.me img{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair2)}
+.me b{display:block;color:var(--wool);font-weight:600}
+@media(max-width:700px){section{padding:96px 20px 64px}}
+</style>
+<main>
+<section id="desk" class="side l">
+  <div class="copy sc">
+    <h1 data-split data-i18n="h1">Your business deserves a wow. I&nbsp;build&nbsp;it.</h1>
+    <p class="lead rv" style="--d:.15s" data-i18n="lead">From idea to wow in days, not months: a fast 3D website that works for your business and gets found in AI search.</p>
+    <div class="row rv" style="--d:.3s"><a class="btn p" href="#contact" data-i18n="cta1">Start a project</a><a class="btn g" href="#pricing" data-i18n="cta2">Prices from $100</a></div>
+    <ul class="trust mono rv" data-stg="up" style="--d:.4s"><li data-i18n="tr1">Fixed price</li><li data-i18n="tr2">Landing in 3–5 days</li><li data-i18n="tr3">5+ years in product teams</li></ul>
+    <div class="me rv" style="--d:.55s"><img src="data:image/jpeg;base64,AVATAR_B64" alt="Olha Litkevych" width="44" height="44"><span><b>Olha Litkevych</b><span data-i18n="me">Full-stack engineer, 5+ years in product teams</span></span></div>
+  </div>
+</section>
+<section id="hero">
+  <div class="copy sc">
+    <h2 data-split data-i18n="hin">Welcome inside.</h2>
+    <p class="lead rv" data-i18n="hinp">This is where your site gets made: a flock of AI agents does the work, and I check every line.</p>
+    <p class="hint mono rv" style="--d:.3s" data-i18n="hint">Move the cursor, click the sheep</p>
+  </div>
+</section>
+
+<style>
+.side{align-content:center}
+
+.side.r{justify-items:end}
+.side .copy{width:min(580px,100%)}
+.roles{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.roles li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.roles svg{flex:none;width:12px;height:12px;margin-top:4px}
+.roles b{font-weight:600;display:block}
+.roles span{color:var(--muted);font-size:14px;line-height:1.4}
+.shep{margin-top:24px;padding:16px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--hair2)}
+@media(max-width:700px){.side.l,.side.r{align-content:end;justify-items:stretch}.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="flock" class="side l">
+  <div class="copy sc">
+    <h2 data-split data-i18n="h2a">One engineer. A flock of AI agents.</h2>
+    <p class="lead rv" data-i18n="p2">Poly-sheep means many sheep. Each AI agent does its part — I lead the flock and review every line. No managers, no office, no agency markup: agency quality at a freelancer’s price.</p>
+    <ul class="roles rv" data-stg="up" style="--d:.15s">
+      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#7B61FF"/></svg><div><b data-i18n="r1">Designer</b><span data-i18n="r1d">layouts in your brand</span></div></li>
+      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#FF9E7A"/></svg><div><b data-i18n="r2">Frontend</b><span data-i18n="r2d">Angular, SSR, speed</span></div></li>
+      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#7B61FF"/></svg><div><b>3D</b><span data-i18n="r3d">scenes in Three.js</span></div></li>
+      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#FF9E7A"/></svg><div><b data-i18n="r4">Backend</b><span data-i18n="r4d">Go, forms, bots</span></div></li>
+      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#7B61FF"/></svg><div><b data-i18n="r5">SEO writer</b><span data-i18n="r5d">multilingual, schema, AI search</span></div></li>
+      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#FF9E7A"/></svg><div><b>QA</b><span data-i18n="r6d">Lighthouse, accessibility</span></div></li>
+    </ul>
+    <div class="shep rv" style="--d:.25s" data-i18n="shep"><b>The shepherd is me.</b> Code review, decisions and every conversation with you — always personal.</div>
+  </div>
+</section>
+
+<style>
+#proof{align-content:end}
+#proof .head{max-width:760px;margin-bottom:28px}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case{position:relative;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-decoration:none;display:grid;gap:12px;transition:border-color .2s}
+.case:hover{border-color:var(--hair2)}
+.case .m{color:var(--muted)}
+.case h3{margin:0;font:600 22px/1.15 Unbounded,sans-serif;letter-spacing:-.01em}
+.case p{margin:0;color:var(--muted);font-size:15px}
+.case .u{color:var(--wool)}
+@media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="proof">
+  <div class="head sc"><h2 data-split data-i18n="h3">Proof, not promises.</h2></div>
+  <div class="cases">
+    <a class="case rv" href="https://bikeclub.kh.ua" style="--d:0s"><span class="m mono" data-i18n="c1m">E-commerce · Lighthouse 100</span><h3>BikeClub</h3><p data-i18n="c1p">An online bike store with 984 products, a Google Shopping feed and Telegram bots for orders.</p><span class="u mono">bikeclub.kh.ua ↗</span></a>
+    <a class="case rv" href="https://existlive.com" style="--d:.12s"><span class="m mono" data-i18n="c2m">US SaaS · Stripe</span><h3>ExistLive</h3><p data-i18n="c2p">Payments and dashboards for an American SaaS. I work in its product team.</p><span class="u mono">existlive.com ↗</span></a>
+    <a class="case rv" href="https://1000and1songs.com" style="--d:.24s"><span class="m mono" data-i18n="c3m">Architecture · team of ~10</span><h3>1000 &amp; 1 Songs</h3><p data-i18n="c3p">Frontend architecture, filters and a map for a music platform built by a team of about ten.</p><span class="u mono">1000and1songs.com ↗</span></a>
+  </div>
+</section>
+
+<style>
+#about{align-content:center}
+.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1180px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.stat b{display:block;font:500 clamp(22px,2.1vw,30px)/1 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;margin-bottom:8px;white-space:nowrap}
+.stat span{color:var(--muted);font-size:13px;line-height:1.4;display:block}
+.why{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.why li{padding:16px 0;border-top:1px solid var(--line)}
+.why b{display:block;font-weight:600;margin-bottom:2px}
+.why span{color:var(--muted);font-size:14px;line-height:1.45}
+.port{position:relative;display:grid;justify-items:center}
+.port .moon{position:absolute;top:3%;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(245,242,235,.18),rgba(123,97,255,.08) 58%,rgba(123,97,255,0) 71%)}
+.port img{position:relative;width:min(300px,100%);height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,#000 70%,rgba(0,0,0,.6) 84%,transparent 99%);mask-image:linear-gradient(180deg,#000 70%,rgba(0,0,0,.6) 84%,transparent 99%)}
+.port .tag{position:relative;margin-top:-56px;padding:16px 24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:2px;text-align:center}
+.port .tag b{font:600 17px/1.2 Unbounded,sans-serif}
+.port .tag span{color:var(--muted);font-size:13px}
+@media(max-width:700px){.port img{width:min(200px,60vw)}.port .tag{margin-top:-36px;padding:12px 18px}.port .moon{width:56%}}
+.tl{list-style:none;margin:16px 0 0;padding:0;width:min(390px,100%)}
+.tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl li:last-child{border:0}
+.tl .y{color:var(--muted)}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about">
+  <div class="ab sc">
+    <div>
+      <h2 data-split data-i18n="h4">Product-team quality at a freelancer’s price.</h2>
+      <p class="lead rv" data-i18n="p4">I’m Olha, a full-stack engineer. For 5+ years I’ve built products where a mistake costs money: payments for a US SaaS, banking systems, a 984-product online store. Your website gets the same level of care: it loads fast, gets found and keeps working after launch.</p>
+      <div class="stats rv" data-stg="pop" style="--d:.12s">
+        <div class="stat"><b>5+</b><span data-i18n="s1">years in commercial product teams</span></div>
+        <div class="stat"><b>3–5</b><span data-i18n="s2">days from brief to a live landing</span></div>
+        <div class="stat"><b>100</b><span data-i18n="s3">Google speed score on a store I built</span></div>
+        <div class="stat"><b>1</b><span data-i18n="s4">person from brief to launch — me</span></div>
+      </div>
+      <ul class="why rv" data-stg="up" style="--d:.22s">
+        <li><b data-i18n="w1">Nothing breaks after launch</b><span data-i18n="w1d">Code review, tests and auto-deploy, like in product teams.</span></li>
+        <li><b data-i18n="w2">Days, not months</b><span data-i18n="w2d">AI agents take the routine; I make the decisions and check every line.</span></li>
+        <li><b data-i18n="w3">Honest fixed price</b><span data-i18n="w3d">Price and deadline are fixed after a short brief. No agency markup.</span></li>
+        <li><b data-i18n="w4">Found in Google and AI search</b><span data-i18n="w4d">SEO, schema and multilingual setup from day one.</span></li>
+      </ul>
+    </div>
+    <div class="port rv" style="--d:.15s">
+      <div class="moon"></div>
+      <img src="data:image/webp;base64,PHOTO_B64" alt="Olha Litkevych, founder of Polysheep" width="540" height="723" loading="lazy">
+      <div class="tag"><b>Olha Litkevych</b><span data-i18n="tag">Founder · full-stack engineer</span></div>
+      <ul class="tl rv" data-stg="left">
+        <li><span class="y mono">2026</span><span data-i18n="t1">Payments &amp; dashboards at ExistLive, a US SaaS</span></li>
+        <li><span class="y mono">2023</span><span data-i18n="t2">Banking systems at CS Ltd</span></li>
+        <li><span class="y mono">2022</span><span data-i18n="t3">Frontend architecture for 1000 &amp; 1 Songs</span></li>
+        <li><span class="y mono">2021</span><span data-i18n="t4">Taught HTML &amp; CSS at Hashtag Academy</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.plist{margin:28px 0 0;padding:0;list-style:none}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.plist .n{font:500 17px/1.3 Unbounded,sans-serif}
+.plist .d{grid-column:1;color:var(--muted);font-size:14px}
+.plist .v{grid-row:1/3;grid-column:2;font:500 22px/1 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plist .v.hot{background:var(--lime);color:var(--ink);padding:8px 12px;border-radius:6px}
+.note{color:var(--muted);font-size:14px;margin:16px 0 0}
+</style>
+<section id="pricing" class="side r">
+  <div class="copy sc">
+    <h2 data-split data-i18n="h5">Below market. Above expectations.</h2>
+    <ul class="plist rv" data-stg="right" style="--d:.1s">
+      <li><span class="n" data-i18n="p1n">Landing “Start”</span><span class="d" data-i18n="p1d">Polysheep template, 3–5 days</span><span class="v hot">$100</span></li>
+      <li><span class="n" data-i18n="p2n">Landing “Wow”</span><span class="d" data-i18n="p2d">custom design, motion, 2 languages</span><span class="v" data-i18n="p2v">from $200</span></li>
+      <li><span class="n" data-i18n="p3n">Company website</span><span class="d" data-i18n="p3d">up to 8 pages, blog, multilingual</span><span class="v" data-i18n="p3v">from $350</span></li>
+      <li><span class="n" data-i18n="p4n">Online store</span><span class="d" data-i18n="p4d">catalogue, payments, Google Shopping</span><span class="v" data-i18n="p4v">from $700</span></li>
+      <li><span class="n" data-i18n="p5n">Telegram bot</span><span class="d" data-i18n="p5d">leads, orders, notifications</span><span class="v" data-i18n="p5v">from $120</span></li>
+      <li><span class="n" data-i18n="p6n">Web app</span><span class="d" data-i18n="p6d">dashboards, accounts, payments</span><span class="v" data-i18n="p6v">from $1500</span></li>
+    </ul>
+    <p class="note rv" data-i18n="pnote">A 3D scene for any package: +$100. Fixed price and timeline after a short brief — no surprises.</p>
+  </div>
+</section>
+
+<style>
+.faq{margin:24px 0 0;display:grid}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;font:500 16px/1.35 Unbounded,sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:400 22px/1 "JetBrains Mono",monospace;color:var(--violet);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 16px;color:#D8D4E4;font-size:15px;max-width:34em}
+.faq summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+</style>
+<section id="faq" class="side l">
+  <div class="copy sc">
+    <h2 data-split data-i18n="h7">Questions before we start.</h2>
+    <div class="faq rv" data-stg="up" style="--d:.12s">
+      <details open><summary data-i18n="q1">Why is it so affordable?</summary><p data-i18n="a1">I work solo with AI tools and a ready-made stack. You don’t pay for an office, managers or agency markup — only for the work.</p></details>
+      <details><summary data-i18n="q2">Is AI-written code any good?</summary><p data-i18n="a2">AI drafts, I engineer. I review every line myself, then tests and Lighthouse run before launch — the same standards I use for payment systems.</p></details>
+      <details><summary data-i18n="q3">What if I don’t like the design?</summary><p data-i18n="a3">You see the concept before development, and two rounds of edits are included. We move to code only when you say yes.</p></details>
+      <details><summary data-i18n="q4">What do you need from me?</summary><p data-i18n="a4">Your logo, texts or a short story about the business, and photos if you have them. No texts? I’ll write them in English, Ukrainian or Russian.</p></details>
+      <details><summary data-i18n="q5">What happens after launch?</summary><p data-i18n="a5">30 days of free fixes, a short editing guide, and hourly or monthly support if you need it.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{align-content:start;justify-items:center;text-align:center;padding-top:clamp(120px,18vh,200px)}
+#contact .copy{max-width:820px;display:grid;justify-items:center;gap:24px;padding:48px clamp(24px,4vw,56px);border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(123,97,255,.08));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 40px 120px -40px rgba(91,63,240,.7)}
+#contact .copy.sc::before{display:none}
+.lf{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+.lf label{display:grid;gap:8px;font-size:13px;color:var(--muted)}
+.lf .w{grid-column:1/-1}
+.lf input,.lf textarea{font:500 16px/1.5 Manrope,sans-serif;color:var(--wool);background:rgba(10,8,24,.45);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;resize:vertical;transition:border-color .2s,box-shadow .2s,background .2s}
+.lf input:focus,.lf textarea:focus{outline:none;border-color:#9b85ff;background:rgba(10,8,24,.6);box-shadow:0 0 0 4px rgba(123,97,255,.22)}
+.lf .bad{border-color:#ff8a7a}
+.lf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lf .ts:empty{display:none}
+.lf .fb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.lf .fst{margin:0;font-size:14px;color:var(--muted);flex:1 1 240px}
+.lf .fst.ok{color:#b8f0c4}.lf .fst.err{color:#ffb4a8}
+.lf button[disabled]{opacity:.6;cursor:wait}
+#contact .or{margin:4px 0 -8px;color:var(--muted);font-size:13px}
+@media(max-width:560px){.lf{grid-template-columns:minmax(0,1fr)}}
+.ct{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;color:var(--muted);font-size:15px}
+.ct b{color:var(--wool);font-weight:600}
+.legal{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px calc(var(--g) + 40px) 88px;color:var(--muted);font-size:13px;background:var(--ink)}
+@media(max-width:700px){.legal{padding:24px 20px 40px}}
+</style>
+<section id="contact">
+  <div class="copy sc">
+    <h2 data-split data-i18n="h6">Tell me about your project. I’ll reply myself.</h2>
+    <p class="lead rv" data-i18n="p6">No managers and no long calls: a short brief, a clear price, a timeline in days.</p>
+    <form class="lf rv" id="lf" novalidate style="--d:.15s">
+      <label><span data-i18n="fN">Your name</span><input name="name" maxlength="80" autocomplete="name" required></label>
+      <label><span data-i18n="fC">Telegram or email</span><input name="contact" maxlength="120" autocomplete="email" required></label>
+      <label class="w"><span data-i18n="fM">What would you like to build?</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="w ts" id="ts"></div>
+      <div class="w fb"><button class="btn p" type="submit" data-i18n="fS">Send to Olha</button><p class="fst" role="status" aria-live="polite"></p></div>
+    </form>
+    <p class="mono or rv" style="--d:.2s" data-i18n="fOr">Or write directly</p>
+    <div class="row rv" style="--d:.22s;justify-content:center"><a class="btn g" href="https://t.me/olha_litkevych" data-i18n="cta3">Message me on Telegram</a><a class="btn g" href="#pricing" data-i18n="cta4">See prices</a></div>
+    <div class="ct rv" style="--d:.25s"><span><b>Telegram</b> @olha_litkevych</span><span><b>Email</b> litkevych.olha@gmail.com</span></div>
+  </div>
+</section>
+</main>
+<footer class="legal"><span>© 2026 Polysheep · polysheep.studio</span><span data-i18n="foot">Prototype. Click the sheep — it jumps.</span></footer>
+
+<script>
+{
+const D = {
+ en:{pre:"— gathering the flock",n1:"How I work",n2:"Work",n3:"About",n4:"Pricing",cta0:"Start a project",c1:"Wow",c2:"Flock",c3:"Proof",c4:"About",c5:"Pricing",c6:"Contact",scroll:"Scroll to explore",
+  h1:"Your business deserves a wow. I&nbsp;build&nbsp;it.",lead:"From idea to wow in days, not months: a fast 3D website that works for your business and gets found in AI search.",cta1:"Start a project",cta2:"Prices from $100",me:"Full-stack engineer · 5+ years · Angular, Go, AI agents",
+  k2:"01 — How I work",h2a:"One engineer. A flock of AI agents.",p2:"Poly-sheep means many sheep. Each AI agent does its part — I lead the flock and review every line. No managers, no office, no agency markup: agency quality at a freelancer’s price.",
+  r1:"Designer",r1d:"layouts in your brand",r2:"Frontend",r2d:"Angular, SSR, speed",r3d:"scenes in Three.js",r4:"Backend",r4d:"Go, forms, bots",r5:"SEO writer",r5d:"multilingual, schema, AI search",r6d:"Lighthouse, accessibility",shep:"<b>The shepherd is me.</b> Code review, decisions and every conversation with you — always personal.",
+  k3:"02 — Proof",h3:"Proof, not promises.",c1m:"E-commerce · Lighthouse 100",c1p:"An online bike store with 984 products, a Google Shopping feed and Telegram bots for orders.",c2m:"US SaaS · Stripe",c2p:"Payments and dashboards for an American SaaS. I work in its product team.",c3m:"Architecture · team of ~10",c3p:"Frontend architecture, filters and a map for a music platform built by a team of about ten.",
+  k4:"03 — About",h4:"Hi, I’m Olha.",p4:"Full-stack engineer and AI integrator. For 5+ years I’ve built products where a bug costs real money — banking systems and payments for a US SaaS. Now I bring that discipline to websites for small and growing businesses.",s1:"years of commercial development",s2:"Angular migration of a production app",s3:"release time after I set up CI/CD",s4:"Lighthouse score on a 984-product store",t1:"Payments &amp; dashboards at ExistLive, a US SaaS",t2:"Banking systems at CS Ltd",t3:"Frontend architecture for 1000 &amp; 1 Songs",t4:"Taught HTML &amp; CSS at Hashtag Academy",
+  k5:"04 — Pricing",h5:"Below market. Above expectations.",p1n:"Landing “Start”",p1d:"Polysheep template, 3–5 days",p2n:"Landing “Wow”",p2d:"custom design, motion, 2 languages",p2v:"from $200",p3n:"Company website",p3d:"up to 8 pages, blog, multilingual",p3v:"from $350",p4n:"Online store",p4d:"catalogue, payments, Google Shopping",p4v:"from $700",p5n:"Telegram bot",p5d:"leads, orders, notifications",p5v:"from $120",p6n:"Web app",p6d:"dashboards, accounts, payments",p6v:"from $1500",pnote:"A 3D scene for any package: +$100. Fixed price and timeline after a short brief — no surprises.",
+  k6:"05 — Contact",h6:"Tell me about your project. I’ll reply myself.",p6:"No managers and no long calls: a short brief, a clear price, a timeline in days.",cta3:"Message me on Telegram",cta4:"See prices",foot:"Prototype. Click the sheep — it jumps.",fN:"Your name",fC:"Telegram or email",fM:"What would you like to build?",fS:"Send to Olha",fOk:"Thank you! I got your message and will reply within a day.",fErr:"Couldn’t send. Please message me on Telegram.",fWait:"That was too fast. Please wait a couple of seconds and try again.",fReq:"Please fill in all three fields.",fDemo:"Prototype: the form goes live once the bot is connected. For now, message me on Telegram.",fOr:"Or write directly"},
+ uk:{pre:"— збираємо отару",n1:"Як я працюю",n2:"Роботи",n3:"Про мене",n4:"Ціни",cta0:"Обговорити проєкт",c1:"Вау",c2:"Отара",c3:"Докази",c4:"Про мене",c5:"Ціни",c6:"Контакти",scroll:"Гортайте, щоб дослідити",
+  h1:"Ваш бізнес заслуговує на «вау». Я&nbsp;це&nbsp;вмію.",lead:"Від ідеї до «вау» — за дні, а не місяці: швидкий 3D-сайт, який працює на ваш бізнес і помітний в ШІ-пошуку.",cta1:"Обговорити проєкт",cta2:"Ціни від $100",me:"Full-stack інженерка · 5+ років · Angular, Go, AI-агенти",
+  k2:"01 — Як я працюю",h2a:"Одна інженерка. Отара AI-агентів.",p2:"Poly-sheep — це багато овечок. Кожен AI-агент робить свою частину, а я веду отару й перевіряю кожен рядок. Без менеджерів, офісу й агентських націнок: якість агенції за ціною фрилансера.",
+  r1:"Дизайнер",r1d:"макети у вашому бренді",r2:"Фронтенд",r2d:"Angular, SSR, швидкість",r3d:"сцени на Three.js",r4:"Бекенд",r4d:"Go, заявки, боти",r5:"SEO-копірайтер",r5d:"мультимовність, schema, ШІ-пошук",r6d:"Lighthouse, доступність",shep:"<b>Пастух — це я.</b> Рев’ю коду, рішення й кожна розмова з вами — завжди особисто.",
+  k3:"02 — Докази",h3:"Докази, а не обіцянки.",c1m:"E-commerce · Lighthouse 100",c1p:"Інтернет-магазин велосипедів: 984 товари, фід Google Shopping і Telegram-боти для замовлень.",c2m:"SaaS у США · Stripe",c2p:"Платежі й дашборди для американського SaaS. Працюю в його продуктовій команді.",c3m:"Архітектура · команда ~10",c3p:"Фронтенд-архітектура, фільтри й карта для музичної платформи, яку робить команда з десяти людей.",
+  k4:"03 — Про мене",h4:"Привіт, я Ольга.",p4:"Full-stack інженерка та AI-інтеграторка. Понад 5 років створюю продукти, де помилка коштує реальних грошей, — банківські системи й платежі для SaaS у США. Тепер переношу цю дисципліну на сайти для малого бізнесу, що росте.",s1:"років комерційної розробки",s2:"міграція Angular у продакшн-застосунку",s3:"часу на реліз після мого CI/CD",s4:"Lighthouse на магазині з 984 товарами",t1:"Платежі й дашборди в ExistLive, SaaS у США",t2:"Банківські системи в CS Ltd",t3:"Фронтенд-архітектура 1000 &amp; 1 Songs",t4:"Викладала HTML і CSS у Hashtag Academy",
+  k5:"04 — Ціни",h5:"Нижче ринку. Вище очікувань.",p1n:"Лендинг «Старт»",p1d:"шаблон Polysheep, 3–5 днів",p2n:"Лендинг «Вау»",p2d:"свій дизайн, анімації, 2 мови",p2v:"від $200",p3n:"Сайт компанії",p3d:"до 8 сторінок, блог, мультимовність",p3v:"від $350",p4n:"Інтернет-магазин",p4d:"каталог, оплата, Google Shopping",p4v:"від $700",p5n:"Telegram-бот",p5d:"заявки, замовлення, сповіщення",p5v:"від $120",p6n:"Вебзастосунок",p6d:"дашборди, кабінети, платежі",p6v:"від $1500",pnote:"3D-сцена до будь-якого пакета: +$100. Фіксована ціна й строк після короткого брифу — без сюрпризів.",
+  k6:"05 — Контакти",h6:"Розкажіть про проєкт. Відповім сама.",p6:"Без менеджерів і довгих дзвінків: короткий бриф, зрозуміла ціна, строк у днях.",cta3:"Написати в Telegram",cta4:"Подивитися ціни",foot:"Прототип. Клікніть по овечці — вона підстрибне.",fN:"Ваше ім’я",fC:"Telegram або email",fM:"Що хочете створити?",fS:"Надіслати Ользі",fOk:"Дякую! Повідомлення отримала, відповім протягом доби.",fErr:"Не вдалося надіслати. Напишіть мені в Telegram.",fWait:"Занадто швидко. Зачекайте пару секунд і спробуйте ще раз.",fReq:"Заповніть, будь ласка, усі три поля.",fDemo:"Прототип: форма запрацює після підключення бота. Поки що напишіть мені в Telegram.",fOr:"Або напишіть напряму"},
+ ru:{pre:"— собираем стадо",n1:"Как я работаю",n2:"Работы",n3:"Обо мне",n4:"Цены",cta0:"Обсудить проект",c1:"Вау",c2:"Стадо",c3:"Доказательства",c4:"Обо мне",c5:"Цены",c6:"Контакты",scroll:"Листайте, чтобы исследовать",
+  h1:"Ваш бизнес заслуживает «вау». Я&nbsp;это&nbsp;умею.",lead:"От идеи до «вау» — за дни, а не месяцы: быстрый 3D-сайт, который работает на ваш бизнес и заметен в ИИ-поиске.",cta1:"Обсудить проект",cta2:"Цены от $100",me:"Full-stack инженер · 5+ лет · Angular, Go, AI-агенты",
+  k2:"01 — Как я работаю",h2a:"Один инженер. Стадо AI-агентов.",p2:"Poly-sheep — это много овечек. Каждый AI-агент делает свою часть, а я веду стадо и проверяю каждую строку. Без менеджеров, офиса и агентских наценок: качество агентства по цене фрилансера.",
+  r1:"Дизайнер",r1d:"макеты в вашем бренде",r2:"Фронтенд",r2d:"Angular, SSR, скорость",r3d:"сцены на Three.js",r4:"Бэкенд",r4d:"Go, заявки, боты",r5:"SEO-копирайтер",r5d:"мультиязычность, schema, ИИ-поиск",r6d:"Lighthouse, доступность",shep:"<b>Пастух — это я.</b> Ревью кода, решения и каждый разговор с вами — всегда лично.",
+  k3:"02 — Доказательства",h3:"Доказательства, а не обещания.",c1m:"E-commerce · Lighthouse 100",c1p:"Интернет-магазин велосипедов: 984 товара, фид Google Shopping и Telegram-боты для заказов.",c2m:"SaaS в США · Stripe",c2p:"Платежи и дашборды для американского SaaS. Работаю в его продуктовой команде.",c3m:"Архитектура · команда ~10",c3p:"Фронтенд-архитектура, фильтры и карта для музыкальной платформы, которую делает команда из десяти человек.",
+  k4:"03 — Обо мне",h4:"Привет, я Ольга.",p4:"Full-stack инженер и AI-интегратор. Больше 5 лет создаю продукты, где ошибка стоит реальных денег, — банковские системы и платежи для SaaS в США. Теперь переношу эту дисциплину на сайты для малого и растущего бизнеса.",s1:"лет коммерческой разработки",s2:"миграция Angular в продакшн-приложении",s3:"времени на релиз после моего CI/CD",s4:"Lighthouse на магазине с 984 товарами",t1:"Платежи и дашборды в ExistLive, SaaS в США",t2:"Банковские системы в CS Ltd",t3:"Фронтенд-архитектура 1000 &amp; 1 Songs",t4:"Преподавала HTML и CSS в Hashtag Academy",
+  k5:"04 — Цены",h5:"Ниже рынка. Выше ожиданий.",p1n:"Лендинг «Старт»",p1d:"шаблон Polysheep, 3–5 дней",p2n:"Лендинг «Вау»",p2d:"свой дизайн, анимации, 2 языка",p2v:"от $200",p3n:"Сайт компании",p3d:"до 8 страниц, блог, мультиязычность",p3v:"от $350",p4n:"Интернет-магазин",p4d:"каталог, оплата, Google Shopping",p4v:"от $700",p5n:"Telegram-бот",p5d:"заявки, заказы, уведомления",p5v:"от $120",p6n:"Веб-приложение",p6d:"дашборды, кабинеты, платежи",p6v:"от $1500",pnote:"3D-сцена к любому пакету: +$100. Фиксированная цена и срок после короткого брифа — без сюрпризов.",
+  k6:"05 — Контакты",h6:"Расскажите о проекте. Отвечу сама.",p6:"Без менеджеров и долгих созвонов: короткий бриф, понятная цена, срок в днях.",cta3:"Написать в Telegram",cta4:"Посмотреть цены",foot:"Прототип. Кликните по овечке — она подпрыгнет.",fN:"Ваше имя",fC:"Telegram или email",fM:"Что хотите создать?",fS:"Отправить Ольге",fOk:"Спасибо! Сообщение получила, отвечу в течение суток.",fErr:"Не получилось отправить. Напишите мне в Telegram.",fWait:"Слишком быстро. Подождите пару секунд и попробуйте ещё раз.",fReq:"Заполните, пожалуйста, все три поля.",fDemo:"Прототип: форма заработает после подключения бота. Пока напишите мне в Telegram.",fOr:"Или напишите напрямую"}
+};
+Object.assign(D.en, {
+  lead:"Landing pages, websites and web apps from an engineer with product-team experience: fast, found in Google and AI search, live in days.",
+  trust:"Fixed price · Landing in 3–5 days · 5+ years in product teams",
+  k4:"03 — Why me",h4:"Product-team quality at a freelancer’s price.",
+  p4:"I’m Olha, a full-stack engineer. For 5+ years I’ve built products where a mistake costs money: payments for a US SaaS, banking systems, a 984-product online store. Your website gets the same level of care: it loads fast, gets found and keeps working after launch.",
+  s1:"years in commercial product teams",s2:"days from brief to a live landing",s3:"Google speed score on a store I built",s4:"person from brief to launch — me",
+  w1:"Nothing breaks after launch",w1d:"Code review, tests and auto-deploy, like in product teams.",
+  w2:"Days, not months",w2d:"AI agents take the routine; I make the decisions and check every line.",
+  w3:"Honest fixed price",w3d:"Price and deadline are fixed after a short brief. No agency markup.",
+  w4:"Found in Google and AI search",w4d:"SEO, schema and multilingual setup from day one.",
+  tag:"Founder · full-stack engineer",
+  k6:"06 — Contact",k7:"05 — FAQ",h7:"Questions before we start.",c7:"FAQ",
+  q1:"Why is it so affordable?",a1:"I work solo with AI tools and a ready-made stack. You don’t pay for an office, managers or agency markup — only for the work.",
+  q2:"Is AI-written code any good?",a2:"AI drafts, I engineer. I review every line myself, then tests and Lighthouse run before launch — the same standards I use for payment systems.",
+  q3:"What if I don’t like the design?",a3:"You see the concept before development, and two rounds of edits are included. We move to code only when you say yes.",
+  q4:"What do you need from me?",a4:"Your logo, texts or a short story about the business, and photos if you have them. No texts? I’ll write them in English, Ukrainian or Russian.",
+  q5:"What happens after launch?",a5:"30 days of free fixes, a short editing guide, and hourly or monthly support if you need it."
+});
+Object.assign(D.uk, {
+  lead:"Лендинги, сайти та вебзастосунки від інженерки з досвідом продуктових команд: швидкі, помітні в Google та ШІ-пошуку, готові за дні.",
+  trust:"Фіксована ціна · Лендинг за 3–5 днів · 5+ років у продуктових командах",
+  k4:"03 — Чому я",h4:"Якість продуктової команди — за ціною фрилансера.",
+  p4:"Я Ольга, full-stack інженерка. Понад 5 років роблю продукти, де помилка коштує грошей: платежі для SaaS у США, банківські системи, інтернет-магазин на 984 товари. Ваш сайт отримує той самий рівень: швидко вантажиться, добре знаходиться й не ламається після запуску.",
+  s1:"років у комерційних продуктових командах",s2:"днів від брифу до готового лендингу",s3:"оцінка швидкості Google у магазину, який я зробила",s4:"людина від брифу до запуску — я",
+  w1:"Нічого не ламається після запуску",w1d:"Рев’ю коду, тести й автодеплой — як у продуктових командах.",
+  w2:"Дні, а не місяці",w2d:"Рутину беруть AI-агенти, рішення й перевірку кожного рядка — я.",
+  w3:"Чесна фіксована ціна",w3d:"Ціна й строк фіксуються після короткого брифу. Без агентської націнки.",
+  w4:"Знаходять у Google та ШІ-пошуку",w4d:"SEO, schema й мультимовність із першого дня.",
+  tag:"Засновниця · full-stack інженерка",
+  k6:"06 — Контакти",k7:"05 — Питання",h7:"Питання до старту.",c7:"Питання",
+  q1:"Чому так недорого?",a1:"Я працюю сама, з AI-інструментами й готовими напрацюваннями. Ви не платите за офіс, менеджерів і агентську націнку — лише за роботу.",
+  q2:"Код від AI — це якісно?",a2:"AI робить чернетку, інженерні рішення ухвалюю я. Кожен рядок перевіряю сама, плюс тести й Lighthouse перед запуском — ті самі стандарти, що й у платіжних системах.",
+  q3:"А якщо дизайн не сподобається?",a3:"Ви бачите концепт до розробки, у ціну входять два кола правок. До коду переходимо, лише коли ви скажете «так».",
+  q4:"Що потрібно від мене?",a4:"Логотип, тексти або коротка розповідь про бізнес і фото, якщо є. Немає текстів — напишу англійською, українською чи російською.",
+  q5:"Що буде після запуску?",a5:"30 днів безкоштовних виправлень, коротка інструкція з редагування й підтримка погодинно або щомісяця, якщо потрібно."
+});
+Object.assign(D.ru, {
+  lead:"Лендинги, сайты и веб-приложения от инженера с опытом продуктовых команд: быстрые, заметные в Google и ИИ-поиске, готовы за дни.",
+  trust:"Фиксированная цена · Лендинг за 3–5 дней · 5+ лет в продуктовых командах",
+  k4:"03 — Почему я",h4:"Качество продуктовой команды — по цене фрилансера.",
+  p4:"Я Ольга, full-stack инженер. Больше 5 лет делаю продукты, где ошибка стоит денег: платежи для SaaS из США, банковские системы, интернет-магазин на 984 товара. Ваш сайт получает тот же уровень: быстро грузится, хорошо находится и не ломается после запуска.",
+  s1:"лет в коммерческих продуктовых командах",s2:"дней от брифа до готового лендинга",s3:"оценка скорости Google у магазина, который я сделала",s4:"человек от брифа до запуска — я",
+  w1:"Ничего не ломается после запуска",w1d:"Ревью кода, тесты и автодеплой — как в продуктовых командах.",
+  w2:"Дни, а не месяцы",w2d:"Рутину берут AI-агенты, решения и проверку каждой строки — я.",
+  w3:"Честная фиксированная цена",w3d:"Цена и срок фиксируются после короткого брифа. Без агентской наценки.",
+  w4:"Находят в Google и ИИ-поиске",w4d:"SEO, schema и мультиязычность с первого дня.",
+  tag:"Основатель · full-stack инженер",
+  k6:"06 — Контакты",k7:"05 — Вопросы",h7:"Вопросы до старта.",c7:"Вопросы",
+  q1:"Почему так недорого?",a1:"Я работаю одна, с AI-инструментами и готовыми наработками. Вы не платите за офис, менеджеров и агентскую наценку — только за работу.",
+  q2:"Код от AI — это качественно?",a2:"AI делает черновик, инженерные решения принимаю я. Каждую строку проверяю сама, плюс тесты и Lighthouse перед запуском — те же стандарты, что в платёжных системах.",
+  q3:"А если не понравится дизайн?",a3:"Вы видите концепт до разработки, в цену входят два круга правок. В код идём, только когда вы скажете «да».",
+  q4:"Что нужно от меня?",a4:"Логотип, тексты или короткий рассказ о бизнесе и фото, если есть. Нет текстов — напишу на английском, украинском или русском.",
+  q5:"Что будет после запуска?",a5:"30 дней бесплатных исправлений, короткая инструкция по редактированию и поддержка почасово или помесячно, если нужно."
+});
+Object.assign(D.en,{me:"Full-stack engineer, 5+ years in product teams",lead:"Sites and web apps from a product engineer: fast, easy to find, live in days.",tr1:"Fixed price",tr2:"Landing in 3–5 days",tr3:"5+ years in product teams"});
+Object.assign(D.uk,{me:"Full-stack інженерка, 5+ років у продуктових командах",lead:"Сайти та вебзастосунки від продуктової інженерки: швидкі, помітні в пошуку, готові за дні.",tr1:"Фіксована ціна",tr2:"Лендинг за 3–5 днів",tr3:"5+ років у продуктових командах"});
+Object.assign(D.ru,{me:"Full-stack инженер, 5+ лет в продуктовых командах",lead:"Сайты и веб-приложения от продуктового инженера: быстрые, заметные в поиске, готовы за дни.",tr1:"Фиксированная цена",tr2:"Лендинг за 3–5 дней",tr3:"5+ лет в продуктовых командах"});
+Object.assign(D.en,{hin:"Welcome inside.",hinp:"This is where your site gets made: a flock of AI agents does the work, and I check every line.",hint:"Move the cursor, click the sheep",c8:"Inside"});
+Object.assign(D.uk,{hin:"Ласкаво просимо всередину.",hinp:"Тут народжується ваш сайт: отара AI-агентів робить роботу, а я перевіряю кожен рядок.",hint:"Поводьте курсором, клікніть по овечці",c8:"Всередині"});
+Object.assign(D.ru,{hin:"Добро пожаловать внутрь.",hinp:"Здесь рождается ваш сайт: стадо AI-агентов делает работу, а я проверяю каждую строку.",hint:"Поводите курсором, кликните по овечке",c8:"Внутри"});
+const htmlLang = {en:'en', uk:'uk', ru:'ru'}; window.__D = D;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function split(el) {
+  if (el.dataset.sp === el.innerHTML) return;
+  let i = 0;
+  el.innerHTML = el.innerHTML.split(/( +)/).map(p => !p || /^ +$/.test(p) ? p : '<span class="sw">' + (p.match(/&[a-z#0-9]+;|./gi) || []).map(c => '<i style="--i:' + (i++) + '">' + c + '</i>').join('') + '</span>').join('');
+  el.dataset.sp = el.innerHTML; el.classList.add('split');
+}
+function words(el) {
+  if (el.dataset.wd === el.innerHTML) return;
+  let i = 0;
+  el.innerHTML = el.innerHTML.split(/( +)/).map(p => !p || /^ +$/.test(p) ? p : '<span class="wf" style="--i:' + (i++) + '">' + p + '</span>').join('');
+  el.dataset.wd = el.innerHTML; el.classList.add('words');
+}
+document.querySelectorAll('[data-stg]').forEach(c => [...c.children].forEach((ch, k) => ch.style.setProperty('--k', k)));
+let lang = 'en';
+try { const s = localStorage.getItem('ps-lang'); if (s && D[s]) lang = s; } catch (e) {}
+function setLang(l, anim) {
+  lang = l; document.documentElement.lang = htmlLang[l];
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = D[l][el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  try { localStorage.setItem('ps-lang', l); } catch (e) {}
+  document.querySelectorAll('.lead').forEach(el => { const was = el.classList.contains('on'); words(el); if (anim && was && !reduce) { el.classList.remove('on'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('on')); } });
+  document.querySelectorAll('[data-split]').forEach(el => { const was = el.classList.contains('on'); split(el); if (anim && was && !reduce) { el.classList.remove('on'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('on')); } });
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l, true)));
+setLang(lang, false);
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('on');
+  io.unobserve(e.target);
+}), { threshold: .2 });
+window.__startReveal = () => document.querySelectorAll('.rv,[data-split]').forEach(el => io.observe(el));
+
+// chapters + progress
+const secs = [...document.querySelectorAll('main section')], chapLinks = [...document.querySelectorAll('.chap a')], prog = document.getElementById('prog');
+const onScroll = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  let a = 0; secs.forEach((s, i) => { if (s.offsetTop - innerHeight * .5 <= scrollY) a = i; });
+  chapLinks.forEach((l, i) => l.classList.toggle('on', i === a));
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// preloader
+const bar = document.getElementById('preBar'), pct = document.getElementById('prePct');
+let shown = 0, target = 8;
+window.__preload = v => { target = Math.max(target, v); if (v >= 100) setTimeout(finish, 700); };
+const pre = () => { shown += (target - shown) * .12; bar.style.width = shown + '%'; pct.textContent = Math.round(shown); if (shown < 99.5) requestAnimationFrame(pre); else finish(); };
+let finished = false;
+function finish() { if (finished) return; finished = true; bar.style.width = '100%'; pct.textContent = '100'; setTimeout(() => { document.getElementById('pre').classList.add('done'); window.__startReveal(); window.__intro && window.__intro(); }, 250); }
+requestAnimationFrame(pre);
+document.fonts && document.fonts.ready.then(() => window.__preload(30));
+// custom cursor + glowing wool-dust trail (fine pointers only)
+if (matchMedia('(pointer:fine)').matches && !reduce) {
+  const root = document.documentElement, cur = document.querySelector('.cur'), dot = cur.querySelector('.dot'), ring = cur.querySelector('.ring');
+  const cv = document.getElementById('trail'), cx = cv.getContext('2d');
+  root.classList.add('cur-on');
+  let mx = -100, my = -100, rx = -100, ry = -100, lx = null, ly = null, raf = 0;
+  const dpr = Math.min(2, devicePixelRatio || 1), parts = [];
+  const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+  size(); addEventListener('resize', size);
+  const sprite = c => { const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, c); gr.addColorStop(.22, c + '99'); gr.addColorStop(1, c + '00'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s; };
+  const cols = [sprite('#F5F2EB'), sprite('#C9BEFF'), sprite('#FFC2A8')];
+  const pick = () => cols[(Math.random() * cols.length) | 0];
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (lx === null) { lx = rx = mx; ly = ry = my; }
+    const dx = mx - lx, dy = my - ly, n = Math.min(6, Math.floor(Math.hypot(dx, dy) / 7));
+    for (let k = 1; k <= n; k++) {
+      if (parts.length > 160) parts.shift();
+      parts.push({ x: lx + dx * k / n, y: ly + dy * k / n, vx: (Math.random() - .5) * .35 + dx * .004, vy: (Math.random() - .5) * .35 - .15, l: 1, dl: .012 + Math.random() * .016, s: 3 + Math.random() * 6, c: pick() });
+    }
+    if (n) { lx = mx; ly = my; }
+    cur.classList.toggle('hov', !!(e.target.closest && e.target.closest('a,button,summary,.lang')));
+    kick();
+  }, { passive: true });
+  addEventListener('pointerdown', () => {
+    cur.classList.add('down');
+    for (let k = 0; k < 18; k++) { const a = Math.random() * Math.PI * 2, v = 1 + Math.random() * 2.6; parts.push({ x: mx, y: my, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, dl: .02 + Math.random() * .02, s: 5 + Math.random() * 8, c: pick() }); }
+    kick();
+  });
+  addEventListener('pointerup', () => cur.classList.remove('down'));
+  document.addEventListener('pointerleave', () => { cur.style.opacity = 0; });
+  document.addEventListener('pointerenter', () => { cur.style.opacity = 1; });
+  function loop() {
+    rx += (mx - rx) * .2; ry += (my - ry) * .2;
+    dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+    ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+    cx.globalCompositeOperation = 'lighter';
+    for (let k = parts.length - 1; k >= 0; k--) {
+      const p = parts[k]; p.l -= p.dl;
+      if (p.l <= 0) { parts.splice(k, 1); continue; }
+      p.x += p.vx; p.y += p.vy; p.vx *= .96; p.vy = p.vy * .96 - .01;
+      const s = p.s * (.4 + p.l * .6);
+      cx.globalAlpha = p.l * p.l * .7; cx.drawImage(p.c, p.x - s, p.y - s, s * 2, s * 2);
+    }
+    cx.globalAlpha = 1;
+    raf = Math.abs(mx - rx) < .3 && Math.abs(my - ry) < .3 && !parts.length ? 0 : requestAnimationFrame(loop);
+  }
+}
+// magnetic buttons, card spotlight, number count-up
+if (matchMedia('(pointer:fine)').matches && !reduce) {
+  document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .22) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)'; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+  document.querySelectorAll('.case').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+}
+{
+  const cio = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; cio.unobserve(en.target);
+    en.target.querySelectorAll('.stat b').forEach(b => {
+      const m = b.textContent.match(/^(\d+)(.*)$/); if (!m || reduce) return;
+      const to = +m[1], rest = m[2], t0 = performance.now(), dur = 1400;
+      const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); b.textContent = Math.round(to * e) + rest; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }), { threshold: .4 });
+  document.querySelectorAll('.stats').forEach(s => cio.observe(s));
+}
+setTimeout(() => { if (!window.__polyOk) { window.__preload(100); document.getElementById('c').style.background = 'radial-gradient(60% 60% at 50% 40%,#2a2160,#0D0D17)'; } }, 7000);
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+/*SCENE*/
+</script>
+<script>
+{ // contact form -> Telegram (via the Cloudflare Worker in polysheep-form-worker)
+  const FORM = { endpoint: '', turnstileKey: '' }; // fill in after deploy
+  const f = document.getElementById('lf'), st = f.querySelector('.fst'), btn = f.querySelector('button'), t0 = Date.now();
+  const tr = k => { const l = (document.documentElement.lang || 'en').slice(0, 2); const el = document.querySelector('[data-i18n="' + k + '"]'); return (window.__D && window.__D[l] && window.__D[l][k]) || (el && el.textContent) || k; };
+  const say = (k, cls) => { st.className = 'fst ' + (cls || ''); st.textContent = tr(k); };
+  let tsToken = '';
+  if (FORM.turnstileKey) { window.__tsOk = t => { tsToken = t; }; const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__tsLoad'; sc.async = true;
+    window.__tsLoad = () => window.turnstile.render('#ts', { sitekey: FORM.turnstileKey, theme: 'dark', callback: window.__tsOk, 'expired-callback': () => { tsToken = ''; } }); document.head.appendChild(sc); }
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(f)); let bad = false;
+    ['name', 'contact', 'message'].forEach(n => { const el = f.elements[n], v = (d[n] || '').trim(); el.classList.toggle('bad', !v); if (!v) bad = true; });
+    if (bad) return say('fReq', 'err');
+    if (d.website) { f.reset(); return say('fOk', 'ok'); }           // honeypot: bots fill hidden fields
+    if (Date.now() - t0 < 3000) return say('fWait', 'err');          // humans need a few seconds
+    if (!FORM.endpoint) return say('fDemo');
+    btn.disabled = true;
+    try { const r = await fetch(FORM.endpoint, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: d.name.trim(), contact: d.contact.trim(), message: d.message.trim(), website: d.website || '', elapsed: Date.now() - t0, lang: document.documentElement.lang, token: tsToken, page: location.href }) });
+      if (!r.ok) throw 0; f.reset(); say('fOk', 'ok'); if (window.turnstile && FORM.turnstileKey) window.turnstile.reset('#ts');
+    } catch (_) { say('fErr', 'err'); } finally { btn.disabled = false; }
+  });
+}
+</script>
+</body>
+</html>
