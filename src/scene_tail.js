@@ -178,7 +178,7 @@ const lamp = new T.Group(); lamp.position.set(-2.6, 0, -1.4); deskScene.add(lamp
   const arm = new T.Mesh(new T.CylinderGeometry(.03, .03, 2.1, 8), DM.dark); arm.position.set(.25, 1.05, 0); arm.rotation.z = -.22; lamp.add(arm);
   const sh = new T.Mesh(new T.ConeGeometry(.42, .5, 28, 1, true), DM.shade); sh.position.set(.55, 2.05, .1); sh.rotation.z = -.5; lamp.add(sh);
   const bulb = new T.Mesh(new T.SphereGeometry(.09, 12, 10), new T.MeshBasicMaterial({ color: new T.Color(3, 2.2, 1.4) })); bulb.position.set(.62, 1.92, .1); lamp.add(bulb); }
-const lampLight = new T.PointLight(0xffb27a, 26, 12, 1.6); lampLight.position.set(-1.95, 1.85, -1.3); lampLight.castShadow = true; lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -.002; deskScene.add(lampLight);
+const lampLight = new T.PointLight(0xffb27a, 26, 12, 1.6); lampLight.position.set(-1.95, 1.85, -1.3); lampLight.castShadow = true; lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -.002; lampLight.shadow.autoUpdate = false; lampLight.shadow.needsUpdate = true; deskScene.add(lampLight);
 deskScene.add(new T.HemisphereLight(0x6a5cc0, 0x120c08, .35));
 const moonLight = new T.DirectionalLight(0x9d8cff, .55); moonLight.position.set(-4, 4, 2); deskScene.add(moonLight);
 // plant, mug, notebook
@@ -300,7 +300,7 @@ let lidOpenAt = Infinity; const LID_OPEN = -.26, LID_SHUT = Math.PI / 2 - .02;
 lid.rotation.x = reduce ? LID_OPEN : LID_SHUT;
 // camera path: start (laptop on the right, text on the left) -> straight into the screen
 const _sc = new T.Vector3(), _sn = new T.Vector3(), _dcp = new T.Vector3(), _dcl = new T.Vector3(), dStartP = new T.Vector3(), dStartL = new T.Vector3();
-const deskCamP = new T.Vector3(), deskCamL = new T.Vector3(), par = { x: 0, y: 0 }; let deskP = 0;
+const deskCamP = new T.Vector3(), deskCamL = new T.Vector3(), par = { x: 0, y: 0 }; let deskP = 0, deskFrames = 0, rtTick = 0;
 function deskLayout() { const nw = innerWidth < 700; deskCam.aspect = innerWidth / innerHeight; deskCam.fov = nw ? 52 : 34; deskCam.updateProjectionMatrix();
   if (nw) { dStartP.set(.2, 4.6, 9.6); dStartL.set(.2, -.9, .6); } else { dStartP.set(1.2, 2.5, 6.6); dStartL.set(-1.7, 1.05, -.4); } }
 deskLayout(); addEventListener('resize', deskLayout); deskCamP.copy(dStartP); deskCamL.copy(dStartL);
@@ -309,6 +309,7 @@ const diveEl = document.querySelector('.dive');
 function updateDesk(t, dt, p) {
   const k = lidOpenAt === Infinity ? 0 : Math.min(1, (t - lidOpenAt) / 1.6);
   lid.rotation.x = reduce ? LID_OPEN : LID_SHUT + (LID_OPEN - LID_SHUT) * (1 - Math.pow(1 - k, 3));
+  if (k < 1 || deskFrames++ < 3) lampLight.shadow.needsUpdate = true;
   laptop.updateMatrixWorld(true);
   screen.getWorldPosition(_sc); _sn.set(0, 0, 1).transformDirection(screen.matrixWorld);
   // final pose: the screen exactly covers the viewport, so the last desk frame == the first world frame
@@ -423,13 +424,24 @@ function animSheep(s, t, dt, isHero) {
 }
 
 // adaptive quality + pause when hidden
-let frames = 0, acc = 0, adapted = false, last = 0, running = true;
+let frames = 0, acc = 0, adapted = false, last = 0, running = true, lastRaw = 0;
+// adaptive resolution: measure real frame time every second and trade pixels for smoothness
+let qT = 0, qN = 0, qGood = 0; const DPR_MAX = dpr, DPR_MIN = .6;
+function adaptQuality(d) {
+  if (!(d > 0) || d > .5) return; qT += d; qN++; if (qT < 1) return;
+  const avg = qT / qN; qT = 0; qN = 0; let nd = dpr;
+  if (avg > 1 / 48 && dpr > DPR_MIN) { nd = Math.max(DPR_MIN, dpr * .8); qGood = 0; }
+  else if (avg < 1 / 58) { if (++qGood >= 4 && dpr < DPR_MAX) { nd = Math.min(DPR_MAX, dpr * 1.1); qGood = 0; } }
+  else qGood = 0;
+  if (Math.abs(nd - dpr) > .01) { dpr = nd; renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr); }
+  bloom.enabled = !(avg > 1 / 28 && dpr <= DPR_MIN + .01);
+}
 document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now() / 1000; requestAnimationFrame(draw); } });
 const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 0, 1), -2.6), hit = new T.Vector3(), m2 = new T.Vector2();
 function draw(now) {
   if (!running) return;
   const t = now / 1000, dt = Math.min(.05, t - last || .016); last = t; clock = t;
-  if (!adapted && t - introAt > 3.5 && t - introAt < 1e6) { frames++; acc += dt; if (frames === 90) { adapted = true; if (acc / frames > 1 / 38) { renderer.setPixelRatio(1); composer.setPixelRatio(1); bloom.enabled = false; } } }
+  adaptQuality(now / 1000 - (lastRaw || now / 1000)); lastRaw = now / 1000;
   target();
   const k = reduce ? 1 : 1 - Math.pow(.0015, dt);
   camPos.lerp(tPos, k); camLook.lerp(tLook, k);
@@ -488,7 +500,7 @@ function draw(now) {
   if (inDesk) { updateDesk(t, dt, dp); const ca = camera.aspect, cf = camera.fov;
     // the laptop shows the world through a 16:10 window; near the end its projection morphs into the real camera's
     const tFinal = Math.tan(T.MathUtils.degToRad(cf / 2)) * Math.max(1, ca / 1.6), tNear = Math.tan(T.MathUtils.degToRad(17));
-    const m = ss(.4, .9, dp); camera.aspect = 1.6; camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(tNear + (tFinal - tNear) * m)); camera.updateProjectionMatrix(); renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null); camera.aspect = ca; camera.fov = cf; camera.updateProjectionMatrix(); renderPass.scene = deskScene; renderPass.camera = deskCam; }
+    const m = ss(.4, .9, dp); camera.aspect = 1.6; camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(tNear + (tFinal - tNear) * m)); camera.updateProjectionMatrix(); if (dp > .5 || (rtTick++ & 1) === 0) { const mv = mirror.visible; mirror.visible = dp > .5; renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null); mirror.visible = mv; } camera.aspect = ca; camera.fov = cf; camera.updateProjectionMatrix(); renderPass.scene = deskScene; renderPass.camera = deskCam; }
   else { renderPass.scene = scene; renderPass.camera = camera; if (diveEl) diveEl.style.opacity = ((1 - ss(.93, 1.1, dp)) * .55).toFixed(3); }
   composer.render();
   if (!reduce) requestAnimationFrame(draw);
