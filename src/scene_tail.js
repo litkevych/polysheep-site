@@ -148,7 +148,7 @@ scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.dit
 // ---------- the desk: a cozy evening desk with a laptop whose screen shows the world ----------
 const deskScene = new T.Scene(); deskScene.background = new T.Color(0x0a0915); deskScene.fog = new T.Fog(0x0a0915, 9, 22);
 const deskCam = new T.PerspectiveCamera(34, innerWidth / innerHeight, .05, 60);
-const worldRT = new T.WebGLRenderTarget(900, 562, { samples: innerWidth < 700 ? 0 : 2, type: T.HalfFloatType });
+const worldRT = new T.WebGLRenderTarget(innerWidth < 700 ? 900 : 1100, innerWidth < 700 ? 562 : 688, { samples: 0, type: T.HalfFloatType });
 const DM = {
   wood: new T.MeshStandardMaterial({ color: 0x3a281f, roughness: .62, metalness: .05 }),
   wall: new T.MeshStandardMaterial({ color: 0x17132b, roughness: .95 }),
@@ -513,8 +513,8 @@ function draw(now) {
   if (inDesk) { updateDesk(t, dt, dp); const ca = camera.aspect, cf = camera.fov;
     // the laptop shows the world through a 16:10 window; near the end its projection morphs into the real camera's
     const tFinal = Math.tan(T.MathUtils.degToRad(cf / 2)) * Math.max(1, ca / 1.6), tNear = Math.tan(T.MathUtils.degToRad(17));
-    const m = ss(.4, .9, dp); camera.aspect = 1.6; camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(tNear + (tFinal - tNear) * m)); camera.updateProjectionMatrix(); const wantBig = dp > .5 && innerWidth >= 700; if (wantBig !== rtBig) { rtBig = wantBig; worldRT.setSize(rtBig ? 1280 : 900, rtBig ? 800 : 562); }
-    if (dp > .5 || (rtTick++ & 1) === 0) { const mv = mirror.visible; mirror.visible = dp > .5; renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null); mirror.visible = mv; } camera.aspect = ca; camera.fov = cf; camera.updateProjectionMatrix(); renderPass.scene = deskScene; renderPass.camera = deskCam; }
+    const m = ss(.4, .9, dp); camera.aspect = 1.6; camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(tNear + (tFinal - tNear) * m)); camera.updateProjectionMatrix(); const wantBig = false; if (wantBig !== rtBig) { rtBig = wantBig; worldRT.setSize(rtBig ? 1280 : 900, rtBig ? 800 : 562); }
+    if (dp > .3 || (rtTick++ & 1) === 0) { const mv = mirror.visible; mirror.visible = dp > .78; renderer.setRenderTarget(worldRT); renderer.render(scene, camera); renderer.setRenderTarget(null); mirror.visible = mv; } camera.aspect = ca; camera.fov = cf; camera.updateProjectionMatrix(); renderPass.scene = deskScene; renderPass.camera = deskCam; }
   else { renderPass.scene = scene; renderPass.camera = camera; if (diveEl) diveEl.style.opacity = ((1 - ss(.93, 1.1, dp)) * .55).toFixed(3); }
   composer.render();
   if (!reduce) requestAnimationFrame(draw);
