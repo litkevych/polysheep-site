@@ -1,0 +1,40 @@
+# New content draft in the repo -> Olha gets it in Telegram with approval buttons.
+# Publishing happens only when she presses "Опубликовать" (functions/api/tg-webhook.js).
+name: telegram-draft
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/telegram/drafts/**.md']
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Draft to (re)send, e.g. content/telegram/drafts/2026-12-08-ai-tip.md'
+        required: true
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Send new drafts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          INPUT_FILE: ${{ github.event.inputs.file }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$INPUT_FILE" ]; then files="$INPUT_FILE"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            files=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'content/telegram/drafts/*.md' || true)
+            [ -z "$files" ] && files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/telegram/drafts/*.md' || true)
+          else
+            files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'content/telegram/drafts/*.md' || true)
+          fi
+          [ -z "$files" ] && { echo "no new drafts"; exit 0; }
+          for f in $files; do node tools/tg-send-draft.mjs "$f"; done
