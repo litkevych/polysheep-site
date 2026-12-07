@@ -427,14 +427,16 @@ function animSheep(s, t, dt, isHero) {
 // adaptive quality + pause when hidden
 let frames = 0, acc = 0, adapted = false, last = 0, running = true, lastRaw = 0;
 // adaptive resolution: measure real frame time every second and trade pixels for smoothness
-let qT = 0, qN = 0, qGood = 0; const DPR_MAX = Math.min(devicePixelRatio, small ? 1.5 : 1.5), DPR_MIN = .65;
+// adaptive resolution, ratchet-only: if frames are slow for 2 s in a row, step the resolution down once,
+// then wait. Never steps back up — every change reallocates all buffers, so flip-flopping causes hitches.
+let qT = 0, qN = 0, qSlow = 0, qCool = 0; const DPR_MIN = .75;
+let adaptAfter = Infinity;
 function adaptQuality(d) {
-  if (!(d > 0) || d > .25) return; qT += d; qN++; if (qT < .6) return;
-  const avg = qT / qN; qT = 0; qN = 0; let nd = dpr;
-  if (avg > 1 / 50 && dpr > DPR_MIN) { nd = Math.max(DPR_MIN, dpr * .85); qGood = 0; }
-  else if (avg < 1 / 58) { if (++qGood >= 5 && dpr < DPR_MAX) { nd = Math.min(DPR_MAX, dpr * 1.08); qGood = 0; } }
-  else qGood = 0;
-  if (Math.abs(nd - dpr) > .01) { dpr = nd; renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr); }
+  if (!(d > 0) || d > .25 || performance.now() < adaptAfter) return; qT += d; qN++; if (qT < 1) return;
+  const avg = qT / qN; qT = 0; qN = 0;
+  if (qCool > 0) { qCool--; return; }
+  qSlow = avg > 1 / 45 ? qSlow + 1 : 0;
+  if (qSlow >= 2 && dpr > DPR_MIN + .01) { dpr = Math.max(DPR_MIN, dpr * .8); renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr); qSlow = 0; qCool = 3; }
 }
 document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now() / 1000; requestAnimationFrame(draw); } });
 const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 0, 1), -2.6), hit = new T.Vector3(), m2 = new T.Vector2();
@@ -534,6 +536,6 @@ async function warmUp() {
   await new Promise(r => setTimeout(r, 60));
   performance.mark('ps:warm-end');
 }
-Promise.race([warmUp(), new Promise(r => setTimeout(r, 4500))]).then(() => requestAnimationFrame(n => { draw(n); window.__polyOk = true; window.__preload && window.__preload(100); }));
+Promise.race([warmUp(), new Promise(r => setTimeout(r, 4500))]).then(() => requestAnimationFrame(n => { adaptAfter = performance.now() + 5000; draw(n); window.__polyOk = true; window.__preload && window.__preload(100); }));
 if (reduce) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
 window.__ps = { renderer, bloom, composer, worldRT, mirror, lampLight, scene, deskScene, steam: steamP, get dpr() { return dpr; } };
