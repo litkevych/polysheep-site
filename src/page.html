@@ -543,7 +543,7 @@ if (matchMedia('(pointer:fine)').matches && !reduce) {
   const cv = document.getElementById('trail'), cx = cv.getContext('2d');
   root.classList.add('cur-on');
   let mx = -100, my = -100, rx = -100, ry = -100, lx = null, ly = null, raf = 0;
-  const dpr = Math.min(2, devicePixelRatio || 1), parts = [];
+  const dpr = 1, parts = []; // soft glow: 1x resolution is enough and costs 4x less than retina
   const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
   size(); addEventListener('resize', size);
   const sprite = c => { const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, c); gr.addColorStop(.22, c + '99'); gr.addColorStop(1, c + '00'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s; };
