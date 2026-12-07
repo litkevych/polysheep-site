@@ -432,7 +432,7 @@ let frames = 0, acc = 0, adapted = false, last = 0, running = true, lastRaw = 0;
 let qT = 0, qN = 0, qSlow = 0, qCool = 0; const DPR_MIN = .75;
 let adaptAfter = Infinity;
 function adaptQuality(d) {
-  if (!(d > 0) || d > .25 || performance.now() < adaptAfter) return; qT += d; qN++; if (qT < 1) return;
+  if (!(d > 0) || d > .25 || !focused || performance.now() < adaptAfter) return; qT += d; qN++; if (qT < 1) return;
   const avg = qT / qN; qT = 0; qN = 0;
   if (qCool > 0) { qCool--; return; }
   qSlow = avg > 1 / 45 ? qSlow + 1 : 0;
