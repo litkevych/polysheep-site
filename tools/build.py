@@ -54,7 +54,8 @@ else:
     if out.exists(): shutil.rmtree(out)
     (out / 'js').mkdir(parents=True)
     shutil.copytree(ASSETS, out / 'assets')
-    for f in ('robots.txt', 'sitemap.xml', '_headers'):
+    for f in ('robots.txt', 'sitemap.xml', '_headers', 'favicon.ico', 'favicon.svg', 'favicon-48x48.png',
+              'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'site.webmanifest'):
         if (ROOT / 'static' / f).exists(): shutil.copy(ROOT / 'static' / f, out / f)
     (out / 'js' / 'scene.js').write_text(scene.replace(GLB_INLINE, "await (await fetch('/assets/sheep.glb')).arrayBuffer()"), encoding='utf-8')
     html = (page.replace('<script type="module">\n/*SCENE*/', LITE_LOADER + '<script type="module">/* scene loaded by LITE_LOADER */')

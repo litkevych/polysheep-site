@@ -283,7 +283,7 @@ def ard_json():
 
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Not found — Polysheep</title><meta name="robots" content="noindex">
+<title>Not found — Polysheep</title><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="robots" content="noindex">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0D0D17;color:#F5F2EB;font:16px/1.5 system-ui,sans-serif;text-align:center}a{color:#9B85FF}</style></head>
 <body><div><h1>This sheep wandered off.</h1><p>The page doesn't exist. <a href="/">Back to Polysheep</a></p></div></body></html>
 """
