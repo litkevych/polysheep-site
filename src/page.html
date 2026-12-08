@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* always start at the top on load and reload */try{history.scrollRestoration='manual'}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);addEventListener('load',function(){window.scrollTo(0,0)});addEventListener('pageshow',function(){window.scrollTo(0,0)});</script>
+<noscript><style>#pre{display:none!important}.js .rv,.js .words,.js .split{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<script>/* start at the top on load and reload; a link to a section (/ru/#contact from a service page) still lands on that section */try{history.scrollRestoration='manual'}catch(e){}var __h=/^#[a-z]+$/.test(location.hash)?location.hash:'';if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);function __top(){var t=__h&&document.querySelector(__h);t?t.scrollIntoView():window.scrollTo(0,0)}addEventListener('load',function(){__top();if(__h)setTimeout(__top,900)});addEventListener('pageshow',__top);</script>
 <title>Polysheep — 3D websites</title>
 <meta name="description" content="Polysheep is a one-engineer web studio: fast 3D websites, landing pages and Telegram bots from $100, built by full-stack engineer Olha Litkevych with a flock of AI agents.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -34,7 +35,7 @@ a{color:inherit}
 .grain{opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .mono{font:500 12.5px/1.4 "JetBrains Mono",monospace;letter-spacing:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font:600 15px/1 Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s,border-color .2s,box-shadow .3s,transform .35s cubic-bezier(.16,1,.3,1)}
-.btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.btn:focus-visible,.lang a:focus-visible,.lang button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .btn.p{background:var(--vs);color:#FFFFFF}
 .btn.p:hover{background:var(--violet);box-shadow:0 0 48px rgba(123,97,255,.35)}
 .btn:active{transform:scale(.98)}
@@ -61,6 +62,8 @@ a{color:inherit}
 #desk .copy{width:min(620px,100%);display:grid;gap:24px;justify-items:start}
 #desk h1{line-height:1.1;letter-spacing:-.02em;font-size:clamp(32px,min(3.7vw,7vh),62px)}
 #desk .lead{line-height:1.6}
+#pricing .n a{text-decoration:none;border-bottom:1px solid var(--hair2)}#pricing .n a:hover{border-color:var(--wool)}
+#desk .kw{margin:0 0 -8px;color:var(--wool);opacity:.82;font-size:13px;letter-spacing:.04em}
 #desk .row{gap:14px;margin-top:4px}
 #desk .me{margin-top:8px}
 #desk .trust{justify-content:flex-start}
@@ -132,8 +135,8 @@ header{position:fixed;top:14px;left:14px;right:14px;z-index:6;display:flex;align
 .links a{text-decoration:none;opacity:.72;transition:opacity .2s}
 .links a:hover{opacity:1}
 .lang{display:flex;padding:4px;border-radius:999px;border:1px solid var(--hair2);background:var(--surface)}
-.lang button{all:unset;cursor:pointer;min-width:38px;height:30px;display:grid;place-items:center;border-radius:999px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--muted);transition:background .25s,color .25s}
-.lang button[aria-pressed=true]{background:var(--wool);color:var(--ink)}
+.lang a,.lang button{all:unset;cursor:pointer;min-width:38px;height:30px;display:grid;place-items:center;border-radius:999px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--muted);transition:background .25s,color .25s}
+.lang a[aria-current=page],.lang button[aria-pressed=true]{background:var(--wool);color:var(--ink)}
 .chap{position:fixed;left:34px;top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:12px;list-style:none;margin:0;padding:0}
 .chap a{display:flex;align-items:center;gap:12px;text-decoration:none;color:rgba(245,242,235,.35);transition:color .3s}
 .chap a::before{content:"";width:6px;height:6px;background:currentColor;opacity:0;transition:opacity .3s}
@@ -151,7 +154,7 @@ header{position:fixed;top:14px;left:14px;right:14px;z-index:6;display:flex;align
   <a class="logo" href="#desk" aria-label="Polysheep home"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="2,15.5 11.5,15 7,21.5" fill="#FF9E7A"/><polygon points="11.5,15 7,21.5 10.5,20" fill="#E8835F"/><polygon points="38,15.5 28.5,15 33,21.5" fill="#FF9E7A"/><polygon points="28.5,15 33,21.5 29.5,20" fill="#E8835F"/><polygon points="11,14 20,12 16,24" fill="#7B61FF"/><polygon points="20,12 29,14 24,24" fill="#5B3FF0"/><polygon points="16,24 20,12 24,24" fill="#9B85FF"/><polygon points="11,14 16,24 14,27.5" fill="#5B3FF0"/><polygon points="29,14 24,24 26,27.5" fill="#4A30DD"/><polygon points="16,24 24,24 20,35.5" fill="#7B61FF"/><polygon points="14,27.5 16,24 20,35.5" fill="#5B3FF0"/><polygon points="26,27.5 24,24 20,35.5" fill="#4A30DD"/><polygon points="7.5,13.5 13,5 18,12" fill="#F5F2EB"/><polygon points="13,5 20,2 18,12" fill="#E6E0D4"/><polygon points="18,12 20,2 27,5" fill="#F5F2EB"/><polygon points="18,12 27,5 32.5,13.5" fill="#DDD8CC"/><polygon points="7.5,13.5 18,12 13.5,16.5" fill="#C9C3B6"/><polygon points="18,12 32.5,13.5 26.5,16.5" fill="#C9C3B6"/><polygon points="13.5,16.5 18,12 20,15.5" fill="#DDD8CC"/><polygon points="20,15.5 18,12 26.5,16.5" fill="#E6E0D4"/><polygon points="18.4,29.2 21.6,29.2 20,31" fill="#FF9E7A"/><ellipse cx="16.6" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><ellipse cx="23.4" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><circle cx="17.1" cy="20.3" r=".55" fill="#F5F2EB"/><circle cx="23.9" cy="20.3" r=".55" fill="#F5F2EB"/></svg>polysheep</a>
   <div class="nav">
     <nav class="links" aria-label="Main"><a href="#flock" data-i18n="n1">How I work</a><a href="#proof" data-i18n="n2">Work</a><a href="#about" data-i18n="n3">About</a><a href="#pricing" data-i18n="n4">Pricing</a></nav>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="uk" aria-pressed="false">UA</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
+    <div class="lang" role="group" aria-label="Language"><a data-l="en" href="/" hreflang="en" lang="en" aria-current="page">EN</a><a data-l="uk" href="/uk/" hreflang="uk" lang="uk">UA</a><a data-l="ru" href="/ru/" hreflang="ru" lang="ru">RU</a></div>
     <a class="btn g" href="#contact" data-i18n="cta0">Start a project</a>
   </div>
 </header>
@@ -179,11 +182,12 @@ h2{font-size:clamp(30px,3.5vw,54px);line-height:1.05;margin-bottom:20px}
 <main>
 <section id="desk" class="side l">
   <div class="copy sc">
+    <p class="kw mono rv" data-i18n="kw">Websites &amp; landing pages, built end to end · from $100</p>
     <h1 data-split data-i18n="h1">Your business deserves a wow. I&nbsp;build&nbsp;it.</h1>
     <p class="lead rv" style="--d:.15s" data-i18n="lead">From idea to wow in days, not months: a fast 3D website that works for your business and gets found in AI search.</p>
     <div class="row rv" style="--d:.3s"><a class="btn p" href="#contact" data-i18n="cta1">Start a project</a><a class="btn g" href="#pricing" data-i18n="cta2">Prices from $100</a></div>
     <ul class="trust mono rv" data-stg="up" style="--d:.4s"><li data-i18n="tr1">Fixed price</li><li data-i18n="tr2">Landing in 3–5 days</li><li data-i18n="tr3">5+ years in product teams</li></ul>
-    <div class="me rv" style="--d:.55s"><img src="data:image/jpeg;base64,AVATAR_B64" alt="Olha Litkevych" width="44" height="44"><span><b>Olha Litkevych</b><span data-i18n="me">Full-stack engineer, 5+ years in product teams</span></span></div>
+    <div class="me rv" style="--d:.55s"><img src="data:image/jpeg;base64,AVATAR_B64" alt="Olha Litkevych" data-i18n-alt="altMe" width="44" height="44"><span><b>Olha Litkevych</b><span data-i18n="me">Full-stack engineer, 5+ years in product teams</span></span></div>
   </div>
 </section>
 <section id="hero">
@@ -289,7 +293,7 @@ h2{font-size:clamp(30px,3.5vw,54px);line-height:1.05;margin-bottom:20px}
     </div>
     <div class="port rv" style="--d:.15s">
       <div class="moon"></div>
-      <img src="data:image/webp;base64,PHOTO_B64" alt="Olha Litkevych, founder of Polysheep" width="540" height="723" loading="lazy">
+      <img src="data:image/webp;base64,PHOTO_B64" alt="Olha Litkevych, founder of Polysheep" data-i18n-alt="altPhoto" width="540" height="723" loading="lazy">
       <div class="tag"><b>Olha Litkevych</b><span data-i18n="tag">Founder · full-stack engineer</span></div>
       <ul class="tl rv" data-stg="left">
         <li><span class="y mono">2026</span><span data-i18n="t1">Payments &amp; dashboards at ExistLive, a US SaaS</span></li>
@@ -371,6 +375,7 @@ h2{font-size:clamp(30px,3.5vw,54px);line-height:1.05;margin-bottom:20px}
 @media(max-width:560px){.lf{grid-template-columns:minmax(0,1fr)}}
 .ct{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;color:var(--muted);font-size:15px}
 .ct b{color:var(--wool);font-weight:600}
+.fnav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px}.fnav:empty{display:none}.fnav a{text-decoration:none}.fnav a:hover{color:var(--wool)}
 .legal{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px calc(var(--g) + 40px) 88px;color:var(--muted);font-size:13px;background:var(--ink)}
 @media(max-width:700px){.legal{padding:24px 20px 40px}}
 </style>
@@ -378,7 +383,7 @@ h2{font-size:clamp(30px,3.5vw,54px);line-height:1.05;margin-bottom:20px}
   <div class="copy sc">
     <h2 data-split data-i18n="h6">Tell me about your project. I’ll reply myself.</h2>
     <p class="lead rv" data-i18n="p6">No managers and no long calls: a short brief, a clear price, a timeline in days.</p>
-    <form class="lf rv" id="lf" novalidate style="--d:.15s">
+    <form class="lf rv" id="lf" method="post" novalidate style="--d:.15s">
       <label><span data-i18n="fN">Your name</span><input name="name" maxlength="80" autocomplete="name" required></label>
       <label><span data-i18n="fC">Telegram or email</span><input name="contact" maxlength="120" autocomplete="email" required></label>
       <label class="w"><span data-i18n="fM">What would you like to build?</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
@@ -392,7 +397,7 @@ h2{font-size:clamp(30px,3.5vw,54px);line-height:1.05;margin-bottom:20px}
   </div>
 </section>
 </main>
-<footer class="legal"><span>© 2026 Polysheep · polysheep.studio</span><span data-i18n="foot">Prototype. Click the sheep — it jumps.</span></footer>
+<footer class="legal"><nav class="fnav" aria-label="Services" data-i18n="fnav"></nav><span>© 2026 Polysheep · polysheep.studio</span><span data-i18n="foot">Click the sheep — it jumps.</span></footer>
 
 <script>
 {
@@ -404,23 +409,23 @@ const D = {
   k3:"02 — Proof",h3:"Proof, not promises.",c1m:"E-commerce · Lighthouse 100",c1p:"An online bike store with 984 products, a Google Shopping feed and Telegram bots for orders.",c2m:"US SaaS · Stripe",c2p:"Payments and dashboards for an American SaaS. I work in its product team.",c3m:"Architecture · team of ~10",c3p:"Frontend architecture, filters and a map for a music platform built by a team of about ten.",
   k4:"03 — About",h4:"Hi, I’m Olha.",p4:"Full-stack engineer and AI integrator. For 5+ years I’ve built products where a bug costs real money — banking systems and payments for a US SaaS. Now I bring that discipline to websites for small and growing businesses.",s1:"years of commercial development",s2:"Angular migration of a production app",s3:"release time after I set up CI/CD",s4:"Lighthouse score on a 984-product store",t1:"Payments &amp; dashboards at ExistLive, a US SaaS",t2:"Banking systems at CS Ltd",t3:"Frontend architecture for 1000 &amp; 1 Songs",t4:"Taught HTML &amp; CSS at Hashtag Academy",
   k5:"04 — Pricing",h5:"Below market. Above expectations.",p1n:"Landing “Start”",p1d:"Polysheep template, 3–5 days",p2n:"Landing “Wow”",p2d:"custom design, motion, 2 languages",p2v:"from $200",p3n:"Company website",p3d:"up to 8 pages, blog, multilingual",p3v:"from $350",p4n:"Online store",p4d:"catalogue, payments, Google Shopping",p4v:"from $700",p5n:"Telegram bot",p5d:"leads, orders, notifications",p5v:"from $120",p6n:"Web app",p6d:"dashboards, accounts, payments",p6v:"from $1500",pnote:"A 3D scene for any package: +$100. Fixed price and timeline after a short brief — no surprises.",
-  k6:"05 — Contact",h6:"Tell me about your project. I’ll reply myself.",p6:"No managers and no long calls: a short brief, a clear price, a timeline in days.",cta3:"Message me on Telegram",cta4:"See prices",foot:"Prototype. Click the sheep — it jumps.",fN:"Your name",fC:"Telegram or email",fM:"What would you like to build?",fS:"Send request",fOk:"Thank you! I got your message and will reply within a day.",fErr:"Couldn’t send. Please message me on Telegram.",fWait:"That was too fast. Please wait a couple of seconds and try again.",fReq:"Please fill in all three fields.",fDemo:"Prototype: the form goes live once the bot is connected. For now, message me on Telegram.",fOr:"Or write directly"},
+  k6:"05 — Contact",h6:"Tell me about your project. I’ll reply myself.",p6:"No managers and no long calls: a short brief, a clear price, a timeline in days.",cta3:"Message me on Telegram",cta4:"See prices",foot:"Click the sheep — it jumps.",fN:"Your name",fC:"Telegram or email",fM:"What would you like to build?",fS:"Send request",fOk:"Thank you! I got your message and will reply within a day.",fErr:"Couldn’t send. Please message me on Telegram.",fWait:"That was too fast. Please wait a couple of seconds and try again.",fReq:"Please fill in all three fields.",fDemo:"Prototype: the form goes live once the bot is connected. For now, message me on Telegram.",fOr:"Or write directly"},
  uk:{pre:"— збираємо отару",n1:"Як я працюю",n2:"Роботи",n3:"Про мене",n4:"Ціни",cta0:"Обговорити проєкт",c1:"Вау",c2:"Отара",c3:"Докази",c4:"Про мене",c5:"Ціни",c6:"Контакти",scroll:"Гортайте, щоб дослідити",
   h1:"Ваш бізнес заслуговує на «вау». Я&nbsp;це&nbsp;вмію.",lead:"Від ідеї до «вау» — за дні, а не місяці: швидкий 3D-сайт, який працює на ваш бізнес і помітний в ШІ-пошуку.",cta1:"Обговорити проєкт",cta2:"Ціни від $100",me:"Full-stack інженерка · 5+ років · Angular, Go, AI-агенти",
   k2:"01 — Як я працюю",h2a:"Одна інженерка. Отара AI-агентів.",p2:"Poly-sheep — це багато овечок. Кожен AI-агент робить свою частину, а я веду отару й перевіряю кожен рядок. Без менеджерів, офісу й агентських націнок: якість агенції за ціною фрилансера.",
   r1:"Дизайнер",r1d:"макети у вашому бренді",r2:"Фронтенд",r2d:"Angular, SSR, швидкість",r3d:"сцени на Three.js",r4:"Бекенд",r4d:"Go, заявки, боти",r5:"SEO-копірайтер",r5d:"мультимовність, schema, ШІ-пошук",r6d:"Lighthouse, доступність",shep:"<b>Пастух — це я.</b> Рев’ю коду, рішення й кожна розмова з вами — завжди особисто.",
   k3:"02 — Докази",h3:"Докази, а не обіцянки.",c1m:"E-commerce · Lighthouse 100",c1p:"Інтернет-магазин велосипедів: 984 товари, фід Google Shopping і Telegram-боти для замовлень.",c2m:"SaaS у США · Stripe",c2p:"Платежі й дашборди для американського SaaS. Працюю в його продуктовій команді.",c3m:"Архітектура · команда ~10",c3p:"Фронтенд-архітектура, фільтри й карта для музичної платформи, яку робить команда з десяти людей.",
   k4:"03 — Про мене",h4:"Привіт, я Ольга.",p4:"Full-stack інженерка та AI-інтеграторка. Понад 5 років створюю продукти, де помилка коштує реальних грошей, — банківські системи й платежі для SaaS у США. Тепер переношу цю дисципліну на сайти для малого бізнесу, що росте.",s1:"років комерційної розробки",s2:"міграція Angular у продакшн-застосунку",s3:"часу на реліз після мого CI/CD",s4:"Lighthouse на магазині з 984 товарами",t1:"Платежі й дашборди в ExistLive, SaaS у США",t2:"Банківські системи в CS Ltd",t3:"Фронтенд-архітектура 1000 &amp; 1 Songs",t4:"Викладала HTML і CSS у Hashtag Academy",
-  k5:"04 — Ціни",h5:"Нижче ринку. Вище очікувань.",p1n:"Лендинг «Старт»",p1d:"шаблон Polysheep, 3–5 днів",p2n:"Лендинг «Вау»",p2d:"свій дизайн, анімації, 2 мови",p2v:"від $200",p3n:"Сайт компанії",p3d:"до 8 сторінок, блог, мультимовність",p3v:"від $350",p4n:"Інтернет-магазин",p4d:"каталог, оплата, Google Shopping",p4v:"від $700",p5n:"Telegram-бот",p5d:"заявки, замовлення, сповіщення",p5v:"від $120",p6n:"Вебзастосунок",p6d:"дашборди, кабінети, платежі",p6v:"від $1500",pnote:"3D-сцена до будь-якого пакета: +$100. Фіксована ціна й строк після короткого брифу — без сюрпризів.",
-  k6:"05 — Контакти",h6:"Розкажіть про проєкт. Відповім сама.",p6:"Без менеджерів і довгих дзвінків: короткий бриф, зрозуміла ціна, строк у днях.",cta3:"Написати в Telegram",cta4:"Подивитися ціни",foot:"Прототип. Клікніть по овечці — вона підстрибне.",fN:"Ваше ім’я",fC:"Telegram або email",fM:"Що хочете створити?",fS:"Надіслати заявку",fOk:"Дякую! Повідомлення отримала, відповім протягом доби.",fErr:"Не вдалося надіслати. Напишіть мені в Telegram.",fWait:"Занадто швидко. Зачекайте пару секунд і спробуйте ще раз.",fReq:"Заповніть, будь ласка, усі три поля.",fDemo:"Прототип: форма запрацює після підключення бота. Поки що напишіть мені в Telegram.",fOr:"Або напишіть напряму"},
+  k5:"04 — Ціни",h5:"Нижче ринку. Вище очікувань.",p1n:"<a href=\"/uk/landing-page/\">Лендінг «Старт»</a>",p1d:"шаблон Polysheep, 3–5 днів",p2n:"<a href=\"/uk/landing-page/\">Лендінг «Вау»</a>",p2d:"свій дизайн, анімації, 2 мови",p2v:"від $200",p3n:"<a href=\"/uk/business-website/\">Сайт компанії</a>",p3d:"до 8 сторінок, блог, мультимовність",p3v:"від $350",p4n:"<a href=\"/uk/online-store/\">Інтернет-магазин</a>",p4d:"каталог, оплата, Google Shopping",p4v:"від $700",p5n:"<a href=\"/uk/telegram-bot/\">Telegram-бот</a>",p5d:"заявки, замовлення, сповіщення",p5v:"від $120",p6n:"<a href=\"/uk/web-app/\">Вебзастосунок</a>",p6d:"дашборди, кабінети, платежі",p6v:"від $1500",pnote:"3D-сцена до будь-якого пакета: +$100. Фіксована ціна й строк після короткого брифу — без сюрпризів.",
+  k6:"05 — Контакти",h6:"Розкажіть про проєкт. Відповім сама.",p6:"Без менеджерів і довгих дзвінків: короткий бриф, зрозуміла ціна, строк у днях.",cta3:"Написати в Telegram",cta4:"Подивитися ціни",foot:"Натисніть на овечку — вона підстрибне.",fN:"Ваше ім’я",fC:"Telegram або email",fM:"Що хочете створити?",fS:"Надіслати заявку",fOk:"Дякую! Повідомлення отримала, відповім протягом доби.",fErr:"Не вдалося надіслати. Напишіть мені в Telegram.",fWait:"Занадто швидко. Зачекайте пару секунд і спробуйте ще раз.",fReq:"Заповніть, будь ласка, усі три поля.",fDemo:"Прототип: форма запрацює після підключення бота. Поки що напишіть мені в Telegram.",fOr:"Або напишіть напряму"},
  ru:{pre:"— собираем стадо",n1:"Как я работаю",n2:"Работы",n3:"Обо мне",n4:"Цены",cta0:"Обсудить проект",c1:"Вау",c2:"Стадо",c3:"Доказательства",c4:"Обо мне",c5:"Цены",c6:"Контакты",scroll:"Листайте, чтобы исследовать",
   h1:"Ваш бизнес заслуживает «вау». Я&nbsp;это&nbsp;умею.",lead:"От идеи до «вау» — за дни, а не месяцы: быстрый 3D-сайт, который работает на ваш бизнес и заметен в ИИ-поиске.",cta1:"Обсудить проект",cta2:"Цены от $100",me:"Full-stack инженер · 5+ лет · Angular, Go, AI-агенты",
   k2:"01 — Как я работаю",h2a:"Один инженер. Стадо AI-агентов.",p2:"Poly-sheep — это много овечек. Каждый AI-агент делает свою часть, а я веду стадо и проверяю каждую строку. Без менеджеров, офиса и агентских наценок: качество агентства по цене фрилансера.",
   r1:"Дизайнер",r1d:"макеты в вашем бренде",r2:"Фронтенд",r2d:"Angular, SSR, скорость",r3d:"сцены на Three.js",r4:"Бэкенд",r4d:"Go, заявки, боты",r5:"SEO-копирайтер",r5d:"мультиязычность, schema, ИИ-поиск",r6d:"Lighthouse, доступность",shep:"<b>Пастух — это я.</b> Ревью кода, решения и каждый разговор с вами — всегда лично.",
   k3:"02 — Доказательства",h3:"Доказательства, а не обещания.",c1m:"E-commerce · Lighthouse 100",c1p:"Интернет-магазин велосипедов: 984 товара, фид Google Shopping и Telegram-боты для заказов.",c2m:"SaaS в США · Stripe",c2p:"Платежи и дашборды для американского SaaS. Работаю в его продуктовой команде.",c3m:"Архитектура · команда ~10",c3p:"Фронтенд-архитектура, фильтры и карта для музыкальной платформы, которую делает команда из десяти человек.",
   k4:"03 — Обо мне",h4:"Привет, я Ольга.",p4:"Full-stack инженер и AI-интегратор. Больше 5 лет создаю продукты, где ошибка стоит реальных денег, — банковские системы и платежи для SaaS в США. Теперь переношу эту дисциплину на сайты для малого и растущего бизнеса.",s1:"лет коммерческой разработки",s2:"миграция Angular в продакшн-приложении",s3:"времени на релиз после моего CI/CD",s4:"Lighthouse на магазине с 984 товарами",t1:"Платежи и дашборды в ExistLive, SaaS в США",t2:"Банковские системы в CS Ltd",t3:"Фронтенд-архитектура 1000 &amp; 1 Songs",t4:"Преподавала HTML и CSS в Hashtag Academy",
-  k5:"04 — Цены",h5:"Ниже рынка. Выше ожиданий.",p1n:"Лендинг «Старт»",p1d:"шаблон Polysheep, 3–5 дней",p2n:"Лендинг «Вау»",p2d:"свой дизайн, анимации, 2 языка",p2v:"от $200",p3n:"Сайт компании",p3d:"до 8 страниц, блог, мультиязычность",p3v:"от $350",p4n:"Интернет-магазин",p4d:"каталог, оплата, Google Shopping",p4v:"от $700",p5n:"Telegram-бот",p5d:"заявки, заказы, уведомления",p5v:"от $120",p6n:"Веб-приложение",p6d:"дашборды, кабинеты, платежи",p6v:"от $1500",pnote:"3D-сцена к любому пакету: +$100. Фиксированная цена и срок после короткого брифа — без сюрпризов.",
-  k6:"05 — Контакты",h6:"Расскажите о проекте. Отвечу сама.",p6:"Без менеджеров и долгих созвонов: короткий бриф, понятная цена, срок в днях.",cta3:"Написать в Telegram",cta4:"Посмотреть цены",foot:"Прототип. Кликните по овечке — она подпрыгнет.",fN:"Ваше имя",fC:"Telegram или email",fM:"Что хотите создать?",fS:"Отправить заявку",fOk:"Спасибо! Сообщение получила, отвечу в течение суток.",fErr:"Не получилось отправить. Напишите мне в Telegram.",fWait:"Слишком быстро. Подождите пару секунд и попробуйте ещё раз.",fReq:"Заполните, пожалуйста, все три поля.",fDemo:"Прототип: форма заработает после подключения бота. Пока напишите мне в Telegram.",fOr:"Или напишите напрямую"}
+  k5:"04 — Цены",h5:"Ниже рынка. Выше ожиданий.",p1n:"<a href=\"/ru/landing-page/\">Лендинг «Старт»</a>",p1d:"шаблон Polysheep, 3–5 дней",p2n:"<a href=\"/ru/landing-page/\">Лендинг «Вау»</a>",p2d:"свой дизайн, анимации, 2 языка",p2v:"от $200",p3n:"<a href=\"/ru/business-website/\">Сайт компании</a>",p3d:"до 8 страниц, блог, мультиязычность",p3v:"от $350",p4n:"<a href=\"/ru/online-store/\">Интернет-магазин</a>",p4d:"каталог, оплата, Google Shopping",p4v:"от $700",p5n:"<a href=\"/ru/telegram-bot/\">Telegram-бот</a>",p5d:"заявки, заказы, уведомления",p5v:"от $120",p6n:"<a href=\"/ru/web-app/\">Веб-приложение</a>",p6d:"дашборды, кабинеты, платежи",p6v:"от $1500",pnote:"3D-сцена к любому пакету: +$100. Фиксированная цена и срок после короткого брифа — без сюрпризов.",
+  k6:"05 — Контакты",h6:"Расскажите о проекте. Отвечу сама.",p6:"Без менеджеров и долгих созвонов: короткий бриф, понятная цена, срок в днях.",cta3:"Написать в Telegram",cta4:"Посмотреть цены",foot:"Кликните по овечке — она подпрыгнет.",fN:"Ваше имя",fC:"Telegram или email",fM:"Что хотите создать?",fS:"Отправить заявку",fOk:"Спасибо! Сообщение получила, отвечу в течение суток.",fErr:"Не получилось отправить. Напишите мне в Telegram.",fWait:"Слишком быстро. Подождите пару секунд и попробуйте ещё раз.",fReq:"Заполните, пожалуйста, все три поля.",fDemo:"Прототип: форма заработает после подключения бота. Пока напишите мне в Telegram.",fOr:"Или напишите напрямую"}
 };
 Object.assign(D.en, {
   lead:"Landing pages, websites and web apps from an engineer with product-team experience: fast, found in Google and AI search, live in days.",
@@ -479,6 +484,12 @@ Object.assign(D.ru, {
 Object.assign(D.en,{me:"Full-stack engineer, 5+ years in product teams",lead:"Sites and web apps from a product engineer: fast, easy to find, live in days.",tr1:"Fixed price",tr2:"Landing in 3–5 days",tr3:"5+ years in product teams"});
 Object.assign(D.uk,{me:"Full-stack інженерка, 5+ років у продуктових командах",lead:"Сайти та вебзастосунки від продуктової інженерки: швидкі, помітні в пошуку, готові за дні.",tr1:"Фіксована ціна",tr2:"Лендинг за 3–5 днів",tr3:"5+ років у продуктових командах"});
 Object.assign(D.ru,{me:"Full-stack инженер, 5+ лет в продуктовых командах",lead:"Сайты и веб-приложения от продуктового инженера: быстрые, заметные в поиске, готовы за дни.",tr1:"Фиксированная цена",tr2:"Лендинг за 3–5 дней",tr3:"5+ лет в продуктовых командах"});
+Object.assign(D.en,{kw:"Websites &amp; landing pages, built end to end · from $100",fnav:""});
+Object.assign(D.uk,{kw:"Розробка сайтів і лендінгів під ключ · від $100",fnav:"<a href=\"/uk/landing-page/\">Лендінг</a><a href=\"/uk/business-website/\">Сайт для бізнесу</a><a href=\"/uk/online-store/\">Інтернет-магазин</a><a href=\"/uk/telegram-bot/\">Telegram-бот</a><a href=\"/uk/web-app/\">Вебзастосунок</a><a href=\"/uk/pricing/\">Ціни</a><a href=\"/uk/portfolio/\">Портфоліо</a>"});
+Object.assign(D.ru,{kw:"Разработка сайтов и лендингов под ключ · от $100",fnav:"<a href=\"/ru/landing-page/\">Лендинг</a><a href=\"/ru/business-website/\">Сайт компании</a><a href=\"/ru/online-store/\">Интернет-магазин</a><a href=\"/ru/telegram-bot/\">Telegram-бот</a><a href=\"/ru/web-app/\">Веб-приложение</a><a href=\"/ru/pricing/\">Цены</a><a href=\"/ru/portfolio/\">Портфолио</a>"});
+Object.assign(D.en,{altMe:"Olha Litkevych",altPhoto:"Olha Litkevych, full-stack engineer and founder of Polysheep"});
+Object.assign(D.uk,{altMe:"Ольга Літкевич",altPhoto:"Ольга Літкевич, full-stack інженерка й засновниця Polysheep"});
+Object.assign(D.ru,{altMe:"Ольга Литкевич",altPhoto:"Ольга Литкевич, full-stack инженер и основательница Polysheep"});
 Object.assign(D.en,{hin:"Welcome inside.",hinp:"This is where your site gets made: a flock of AI agents does the work, and I check every line.",hint:"Move the cursor, click the sheep",c8:"Inside"});
 Object.assign(D.uk,{hin:"Ласкаво просимо всередину.",hinp:"Тут народжується ваш сайт: отара AI-агентів робить роботу, а я перевіряю кожен рядок.",hint:"Поводьте курсором, клікніть по овечці",c8:"Всередині"});
 Object.assign(D.ru,{hin:"Добро пожаловать внутрь.",hinp:"Здесь рождается ваш сайт: стадо AI-агентов делает работу, а я проверяю каждую строку.",hint:"Поводите курсором, кликните по овечке",c8:"Внутри"});
@@ -503,12 +514,13 @@ if (!ROUTES) try { const s = localStorage.getItem('ps-lang'); if (s && D[s]) lan
 function setLang(l, anim) {
   lang = l; document.documentElement.lang = htmlLang[l];
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = D[l][el.dataset.i18n]; if (v != null) el.innerHTML = v; });
-  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = D[l][el.dataset.i18nAlt]; if (v != null) el.alt = v; });
+  document.querySelectorAll('.lang a').forEach(b => b.dataset.l === l ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   try { localStorage.setItem('ps-lang', l); } catch (e) {}
   document.querySelectorAll('.lead').forEach(el => { const was = el.classList.contains('on'); words(el); if (anim && was && !reduce) { el.classList.remove('on'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('on')); } });
   document.querySelectorAll('[data-split]').forEach(el => { const was = el.classList.contains('on'); split(el); if (anim && was && !reduce) { el.classList.remove('on'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('on')); } });
 }
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { if (ROUTES && b.dataset.l !== lang) { try { localStorage.setItem('ps-lang', b.dataset.l); } catch (e) {} location.href = ROUTES[b.dataset.l]; } else setLang(b.dataset.l, true); }));
+document.querySelectorAll('.lang a').forEach(b => b.addEventListener('click', e => { if (ROUTES && b.dataset.l !== lang) { try { localStorage.setItem('ps-lang', b.dataset.l); } catch (x) {} return; } e.preventDefault(); setLang(b.dataset.l, true); }));
 setLang(lang, false);
 
 // reveal on scroll
@@ -637,7 +649,7 @@ setTimeout(() => { if (!window.__polyOk) { window.__preload(100); document.getEl
     btn.disabled = true;
     try { const r = await fetch(FORM.endpoint, { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ name: d.name.trim(), contact: d.contact.trim(), message: d.message.trim(), website: d.website || '', elapsed: Date.now() - t0, lang: document.documentElement.lang, token: tsToken, page: location.href }) });
-      if (!r.ok) throw 0; f.reset(); say('fOk', 'ok'); if (window.turnstile && FORM.turnstileKey) window.turnstile.reset('#ts');
+      if (!r.ok) throw 0; f.reset(); say('fOk', 'ok'); window.psTrack && psTrack('generate_lead'); if (window.turnstile && FORM.turnstileKey) window.turnstile.reset('#ts');
     } catch (_) { say('fErr', 'err'); } finally { btn.disabled = false; }
   });
 }

@@ -4,7 +4,7 @@
   python3 tools/build.py            -> public/ (multi-file site for Cloudflare Pages)
   python3 tools/build.py --single   -> dist/index.html (one self-contained file, for previews)
 """
-import base64, pathlib, shutil, sys
+import re, base64, pathlib, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, ASSETS = ROOT / 'src', ROOT / 'assets'
@@ -78,4 +78,8 @@ else:
     (out / '.well-known').mkdir(exist_ok=True)
     (out / '.well-known' / 'ard.json').write_text(seo.ard_json(), encoding='utf-8')
     (out / '404.html').write_text(seo.NOT_FOUND, encoding='utf-8')
+    import pages
+    ts = re.search(r"turnstileKey: '([^']*)'", page)
+    made = pages.render_all(out, ts.group(1) if ts else '')
+    print('service pages:', len(made))
     print('public/ built:', ', '.join(seo.PATHS.values()))

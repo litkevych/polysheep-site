@@ -17,24 +17,52 @@ OG_LOCALE = {'en': 'en_US', 'uk': 'uk_UA', 'ru': 'ru_RU'}
 
 META = {
     'en': {
-        'title': 'Polysheep — website & landing page development from $100 | Olha Litkevych',
-        'desc': 'Fast, beautiful websites, landing pages, online stores and Telegram bots from $100. '
-                'Web studio of full-stack engineer Olha Litkevych: custom design, 3D, SEO and AI search, multilingual.',
+        'title': 'Website & landing page development from $100 | Polysheep',
+        'desc': 'Websites, landing pages and online stores from $100. Full-stack engineer Olha Litkevych '
+                'and a flock of AI agents: custom design, SEO, fixed price.',
         'name': 'Olha Litkevych', 'job': 'Full-stack engineer',
     },
     'uk': {
-        'title': 'Polysheep — розробка сайтів і лендингів від $100 | Ольга Літкевич',
-        'desc': 'Швидкі й красиві сайти, лендинги, інтернет-магазини та Telegram-боти від $100. '
-                'Веб-студія full-stack інженерки Ольги Літкевич: свій дизайн, 3D, SEO та ШІ-пошук, мультимовність.',
+        'title': 'Розробка сайтів під ключ від $100 | Polysheep',
+        'desc': 'Сайти, лендінги та інтернет-магазини під ключ від $100. Full-stack інженерка Ольга Літкевич '
+                'і отара AI-агентів: свій дизайн, SEO, фіксована ціна.',
         'name': 'Ольга Літкевич', 'job': 'Full-stack інженерка',
     },
     'ru': {
-        'title': 'Polysheep — разработка сайтов и лендингов от $100 | Ольга Литкевич',
-        'desc': 'Быстрые и красивые сайты, лендинги, интернет-магазины и Telegram-боты от $100. '
-                'Веб-студия full-stack инженера Ольги Литкевич: свой дизайн, 3D, SEO и ИИ-поиск, мультиязычность.',
+        'title': 'Разработка сайтов под ключ от $100 | Polysheep',
+        'desc': 'Сайты, лендинги и интернет-магазины под ключ от $100. Full-stack инженер Ольга Литкевич '
+                'и стадо AI-агентов: свой дизайн, SEO, фиксированная цена.',
         'name': 'Ольга Литкевич', 'job': 'Full-stack инженер',
     },
 }
+
+# Fill in after the owner creates the properties. Empty = nothing is loaded or emitted.
+ANALYTICS = {
+    'ga4': '',          # e.g. G-XXXXXXX  (Google Analytics 4)
+    'clarity': '',      # Microsoft Clarity project id
+    'gsc': '',          # google-site-verification content (only if not verifying by DNS)
+    'bing': '',         # msvalidate.01 content (Bing Webmaster Tools)
+}
+
+
+def analytics_tags():
+    a, out = ANALYTICS, []
+    if a['gsc']: out.append(f'<meta name="google-site-verification" content="{a["gsc"]}">')
+    if a['bing']: out.append(f'<meta name="msvalidate.01" content="{a["bing"]}">')
+    if a['ga4']:
+        out.append(f'<script async src="https://www.googletagmanager.com/gtag/js?id={a["ga4"]}"></script>'
+                   f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{a['ga4']}');</script>")
+    if a['clarity']:
+        out.append('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+                   't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];'
+                   f'y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{a["clarity"]}");</script>')
+    # one tiny helper so every page reports the same conversion events
+    out.append("<script>window.psTrack=function(n,p){try{p=Object.assign({page_path:location.pathname},p||{});window.gtag&&gtag('event',n,p);window.clarity&&clarity('event',n)}catch(e){}};"
+               "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';"
+               "if(h.indexOf('t.me/')>-1)psTrack('telegram_click');else if(h.indexOf('mailto:')===0)psTrack('email_click');"
+               "else if(a.dataset.ev)psTrack(a.dataset.ev);else if(h==='#contact')psTrack('cta_click')})</script>")
+    return '\n'.join(out)
+
 
 SAME_AS = [
     'https://www.linkedin.com/in/olha-litkevych',
@@ -48,6 +76,10 @@ OFFERS = [('p1n', 'p1d', 100), ('p2n', 'p2d', 200), ('p3n', 'p3d', 350),
           ('p4n', 'p4d', 700), ('p5n', 'p5d', 120), ('p6n', 'p6d', 1500)]
 
 
+def js_unescape(v):
+    return re.sub(r'\\(.)', r'\1', v)
+
+
 def parse_dict(page):
     """Read the D = {en:{...},uk:{...},ru:{...}} translation object out of page.html."""
     start = page.index('const D = {')
@@ -58,11 +90,11 @@ def parse_dict(page):
             cur = out.setdefault(m.group(1), {})
         if cur is not None:
             for k, v in re.findall(r'(\w+):"((?:[^"\\]|\\.)*)"', line):
-                cur[k] = v
+                cur[k] = js_unescape(v)
     # later overrides: Object.assign(D.en, { ... });
     for m in re.finditer(r'Object\.assign\(D\.(en|uk|ru),\s*\{(.*?)\}\);', page, re.S):
         for k, v in re.findall(r'(\w+):"((?:[^"\\]|\\.)*)"', m.group(2)):
-            out.setdefault(m.group(1), {})[k] = v
+            out.setdefault(m.group(1), {})[k] = js_unescape(v)
     return out
 
 
@@ -73,7 +105,9 @@ def text(s):
 def prerender(page, d):
     """Bake translated strings into every element that has data-i18n="key"."""
     pat = re.compile(r'(<(\w+)\b[^>]*\bdata-i18n="(\w+)"[^>]*>)(.*?)(</\2>)', re.S)
-    return pat.sub(lambda m: m.group(1) + d.get(m.group(3), m.group(4)) + m.group(5), page)
+    page = pat.sub(lambda m: m.group(1) + d.get(m.group(3), m.group(4)) + m.group(5), page)
+    alt = re.compile(r'alt="[^"]*"(\s+data-i18n-alt="(\w+)")')
+    return alt.sub(lambda m: f'alt="{html.escape(text(d.get(m.group(2), "")), quote=True)}"{m.group(1)}' if d.get(m.group(2)) else m.group(0), page)
 
 
 def jsonld(lang, d):
@@ -84,17 +118,20 @@ def jsonld(lang, d):
         '@type': 'ProfessionalService',
         '@id': SITE + '/#studio',
         'name': 'Polysheep',
-        'url': url,
-        'logo': SITE + '/assets/polysheep-mark.svg',
+        'url': SITE + '/',
+        'mainEntityOfPage': url,
+        'logo': SITE + '/favicon-192x192.png',
         'image': SITE + '/assets/og.jpg',
         'description': m['desc'],
-        'email': 'mailto:litkevych.olha@gmail.com',
+        'email': 'litkevych.olha@gmail.com',
         'priceRange': '$100+',
         'areaServed': 'Worldwide',
         'availableLanguage': ['English', 'Ukrainian', 'Russian'],
-        'sameAs': SAME_AS,
+        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'litkevych.olha@gmail.com',
+                         'url': 'https://t.me/olha_litkevych', 'availableLanguage': ['English', 'Ukrainian', 'Russian']},
         'founder': {
-            '@type': 'Person', '@id': SITE + '/#olha', 'name': m['name'], 'jobTitle': m['job'],
+            '@type': 'Person', '@id': SITE + '/#olha', 'name': 'Olha Litkevych',
+            'alternateName': ['Ольга Літкевич', 'Ольга Литкевич'], 'jobTitle': m['job'],
             'url': SITE, 'sameAs': SAME_AS,
             'knowsAbout': ['Web development', 'Landing pages', 'Angular', 'TypeScript', 'Go',
                            'Three.js', 'SEO', 'AI agents', 'Telegram bots'],
@@ -104,7 +141,8 @@ def jsonld(lang, d):
             'itemListElement': [{
                 '@type': 'Offer',
                 'itemOffered': {'@type': 'Service', 'name': text(d[n]), 'description': text(d[ds])},
-                'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': p, 'priceCurrency': 'USD'},
+                'priceSpecification': ({'@type': 'PriceSpecification', 'price': p, 'priceCurrency': 'USD'} if n == 'p1n'
+                                       else {'@type': 'PriceSpecification', 'minPrice': p, 'priceCurrency': 'USD'}),
             } for n, ds, p in OFFERS if n in d and ds in d],
         },
     }
@@ -114,7 +152,7 @@ def jsonld(lang, d):
                         'acceptedAnswer': {'@type': 'Answer', 'text': text(d[f'a{i}'])}}
                        for i in range(1, 9) if f'q{i}' in d and f'a{i}' in d],
     }
-    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Polysheep', 'url': SITE + '/',
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', 'name': 'Polysheep', 'url': SITE + '/',
             'inLanguage': ['en', 'uk', 'ru'], 'publisher': {'@id': SITE + '/#studio'}}
     return '\n'.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>'
                      for x in (service, faq, site))
@@ -133,12 +171,12 @@ def head_tags(lang, d):
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Polysheep">'
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{ds}">'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og.jpg">'
-            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Polysheep">'
             f'<meta property="og:locale" content="{OG_LOCALE[lang]}">'
             + ''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != lang)
             + f'\n<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}">'
-            f'<meta name="twitter:description" content="{ds}"><meta name="twitter:image" content="{SITE}/assets/og.jpg">\n'
-            '<meta name="theme-color" content="#0D0D17">\n'
+            f'<meta name="twitter:description" content="{ds}"><meta name="twitter:image" content="{SITE}/assets/og.jpg"><meta name="twitter:image:alt" content="Polysheep">\n'
+            '<meta name="theme-color" content="#0D0D17">\n' + analytics_tags() + '\n'
             "<script>window.__routes={en:'/',uk:'/uk/',ru:'/ru/'}</script>\n"
             + jsonld(lang, d))
 
@@ -149,9 +187,21 @@ def localize(page, lang, D):
     out = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}" data-page="{lang}"', out, count=1)
     out = re.sub(r'<title>.*?</title>\s*<meta name="description" content="[^"]*">', lambda _: head_tags(lang, d), out, count=1, flags=re.S)
     # the language switch shows the current page as pressed before JS runs
-    out = re.sub(r'(<button type="button" data-l="(\w+)" aria-pressed=")(true|false)(")',
-                 lambda m: m.group(1) + ('true' if m.group(2) == lang else 'false') + m.group(4), out)
+    out = re.sub(r'<a data-l="(\w+)" ([^>]*?)( aria-current="page")?>',
+                 lambda m: f'<a data-l="{m.group(1)}" {m.group(2)}' + (' aria-current="page"' if m.group(1) == lang else '') + '>', out)
     return out
+
+
+def _git_date(*paths):
+    import subprocess, datetime
+    try:
+        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', *paths], capture_output=True, text=True, cwd=__import__('pathlib').Path(__file__).resolve().parent.parent).stdout.strip()
+    except Exception: d = ''
+    return d or datetime.date.today().isoformat()
+
+
+# lastmod = last commit that touched the page's sources (not the build date)
+LASTMOD = _git_date('src/page.html', 'tools/seo.py')
 
 
 def sitemap():
@@ -159,7 +209,12 @@ def sitemap():
     for l in LANGS:
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{SITE}{PATHS[x]}"/>' for x in LANGS)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
-        urls.append(f'  <url><loc>{SITE}{PATHS[l]}</loc>{alts}<changefreq>weekly</changefreq></url>')
+        urls.append(f'  <url><loc>{SITE}{PATHS[l]}</loc>{alts}<lastmod>{LASTMOD}</lastmod></url>')
+    import pages  # service pages: /uk/<slug>/, /ru/<slug>/
+    sub = _git_date('content/site/pages', 'src/subpage.html', 'tools/pages.py')
+    for loc, alts in pages.sitemap_urls():
+        x = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in alts)
+        urls.append(f'  <url><loc>{loc}</loc>{x}<lastmod>{sub}</lastmod></url>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
 
@@ -201,7 +256,7 @@ User-agent: YandexBot
 Allow: /
 
 Sitemap: {SITE}/sitemap.xml
-Agentmap: {SITE}/.well-known/ard.json
+# Agent resource discovery: {SITE}/.well-known/ard.json (also sent as an HTTP Link header)
 """
 
 
@@ -236,6 +291,7 @@ def llms_txt(D):
 - [English]({SITE}/)
 - [Українська]({SITE}/uk/)
 - [Русский]({SITE}/ru/)
+{__import__('pages').llms_lines()}
 """
 
 
