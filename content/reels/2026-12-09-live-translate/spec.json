@@ -1,0 +1,23 @@
+{
+  "title": "Любые наушники теперь переводят речь",
+  "hook": { "text": "Ваши наушники теперь", "plate": "переводчик" },
+  "segments": [
+    { "text": "Ваши обычные наушники теперь работают как переводчик.", "scene": { "kind": "sheep", "pose": "surprised" } },
+    { "text": "Второго декабря Google обновил живой перевод в приложении «Google Переводчик».", "scene": { "kind": "cards", "pose": "point-right", "cards": [ { "icon": "📅", "title": "2 декабря", "sub": "Gemini 4 Live Translate" }, { "icon": "📱", "title": "Google Переводчик", "sub": "Android и iOS" } ] } },
+    { "text": "Человек говорит на своём языке, а вы слышите перевод в наушниках.", "scene": { "kind": "sheep", "pose": "happy-jump" } },
+    { "text": "Подходят любые наушники, не только дорогие.", "scene": { "kind": "big", "lines": [ "наушники", "любые" ], "pose": "idle" } },
+    { "text": "Языков больше семидесяти.", "scene": { "kind": "counter", "title": "Языков", "value": "70+" } },
+    { "text": "Перевод начинается быстрее двух секунд. Раньше ждали больше трёх.", "scene": { "kind": "cards", "pose": "thinking", "cards": [ { "icon": "🐢", "title": "Было", "sub": "больше 3 секунд" }, { "icon": "⚡", "title": "Стало", "sub": "меньше 2 секунд" } ] } },
+    { "text": "Пригодится в поездке, в магазине или в такси.", "scene": { "kind": "flock", "labels": [ "в поездке", "в магазине", "в такси" ] } },
+    { "text": "Честно: шум, акценты и смешанные языки ещё сбивают перевод.", "scene": { "kind": "sheep", "pose": "thinking" } },
+    { "text": "Подробнее — в Telegram, ссылка в профиле.", "scene": { "kind": "end", "pose": "idle" } }
+  ],
+  "caption": "Ваши наушники теперь переводчик 🐑\nGoogle обновил живой перевод в «Google Переводчике» на Android и iOS. Человек говорит на своём языке — вы слышите перевод в любых наушниках. Больше 70 языков, перевод начинается быстрее двух секунд. Шум и акценты ещё мешают — проверяйте важное.\n\n#нейросети #google #переводчик #полезное #polysheep\n\nСайты и боты — от $100, ссылка в профиле",
+  "sources": [
+    "https://www.talkandroid.com/536837-gemini-4-live-translate-launch/",
+    "https://androidheadlines.com/2026/12/google-gemini-4-live-translate-launch.html",
+    "https://yourstory.com/ai-story/gemini-4-live-translate-speech-translation-70-languages",
+    "https://www.datacamp.com/ru/blog/gemini-4-live-translate",
+    "https://www.buildfastwithai.com/blogs/ai-weekly-recap-week-06-december-2026"
+  ]
+}
