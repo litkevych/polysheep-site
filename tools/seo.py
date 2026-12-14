@@ -266,7 +266,7 @@ def llms_txt(D):
     faq = '\n'.join(f'- **{text(e[f"q{i}"])}** {text(e[f"a{i}"])}' for i in range(1, 9) if f'q{i}' in e)
     return f"""# Polysheep
 
-> Polysheep (polysheep.studio) is the web studio of Olha Litkevych, a full-stack engineer with 5+ years in product teams. She builds fast, custom-designed websites, landing pages, online stores, web apps and Telegram bots for small and growing businesses, from $100, working solo with AI agents and reviewing every line herself. Sites are multilingual (English, Ukrainian, Russian), SEO- and AI-search-ready, with optional 3D scenes.
+> Polysheep (polysheep.studio) is the web studio of Olha Litkevych, a full-stack engineer with 5+ years in product teams. She builds fast, custom-designed websites, landing pages, online stores, web apps and Telegram bots for small and growing businesses, from $100, leading a team of specialised AI agents and reviewing every line herself. Sites are multilingual (English, Ukrainian, Russian), SEO- and AI-search-ready, with optional 3D scenes.
 
 ## Services and prices
 {offers}
