@@ -87,7 +87,7 @@ def head(lang, slug, pg, data):
             f'<meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="{SITE}/assets/og.jpg">'
             f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Polysheep"><meta property="og:locale" content="{OG_LOCALE[lang]}">\n'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{SITE}/assets/og.jpg"><meta name="twitter:image:alt" content="Polysheep">\n'
-            '<meta name="theme-color" content="#0D0D17">\n' + __import__('seo').analytics_tags() + '\n' + jsonld(lang, slug, pg, data))
+            '<meta name="theme-color" content="#FAFAF7">\n' + __import__('seo').analytics_tags() + '\n' + jsonld(lang, slug, pg, data))
 
 
 def jsonld(lang, slug, pg, data):
