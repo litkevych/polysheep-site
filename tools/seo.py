@@ -17,19 +17,19 @@ OG_LOCALE = {'en': 'en_US', 'uk': 'uk_UA', 'ru': 'ru_RU'}
 
 META = {
     'en': {
-        'title': 'Website & landing page development from $100 | Polysheep',
-        'desc': 'Websites, landing pages and online stores from $100. Full-stack engineer Olha Litkevych '
-                'and a flock of AI agents: custom design, SEO, fixed price.',
+        'title': 'Polysheep — web & app development studio, from $100',
+        'desc': 'Websites, landing pages, online stores, web apps and Telegram bots from $100. '
+                'Led by engineer Olha Litkevych: product-team quality, fixed price.',
         'name': 'Olha Litkevych', 'job': 'Full-stack engineer',
     },
     'uk': {
-        'title': 'Розробка сайтів під ключ від $100 | Polysheep',
+        'title': 'Polysheep — розробка сайтів і застосунків під ключ від $100',
         'desc': 'Сайти, лендінги та інтернет-магазини під ключ від $100. Full-stack інженерка Ольга Літкевич '
                 'і отара AI-агентів: свій дизайн, SEO, фіксована ціна.',
         'name': 'Ольга Літкевич', 'job': 'Full-stack інженерка',
     },
     'ru': {
-        'title': 'Разработка сайтов под ключ от $100 | Polysheep',
+        'title': 'Polysheep — разработка сайтов и приложений под ключ от $100',
         'desc': 'Сайты, лендинги и интернет-магазины под ключ от $100. Full-stack инженер Ольга Литкевич '
                 'и стадо AI-агентов: свой дизайн, SEO, фиксированная цена.',
         'name': 'Ольга Литкевич', 'job': 'Full-stack инженер',
@@ -176,7 +176,7 @@ def head_tags(lang, d):
             + ''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != lang)
             + f'\n<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}">'
             f'<meta name="twitter:description" content="{ds}"><meta name="twitter:image" content="{SITE}/assets/og.jpg"><meta name="twitter:image:alt" content="Polysheep">\n'
-            '<meta name="theme-color" content="#0D0D17">\n' + analytics_tags() + '\n'
+            '<meta name="theme-color" content="#FAFAF7">\n' + analytics_tags() + '\n'
             "<script>window.__routes={en:'/',uk:'/uk/',ru:'/ru/'}</script>\n"
             + jsonld(lang, d))
 

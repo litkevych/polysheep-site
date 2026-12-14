@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<noscript><style>#pre{display:none!important}.js .rv,.js .words,.js .split{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
-<script>/* start at the top on load and reload; a link to a section (/ru/#contact from a service page) still lands on that section */try{history.scrollRestoration='manual'}catch(e){}var __h=/^#[a-z]+$/.test(location.hash)?location.hash:'';if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);function __top(){var t=__h&&document.querySelector(__h);t?t.scrollIntoView():window.scrollTo(0,0)}addEventListener('load',function(){__top();if(__h)setTimeout(__top,900)});addEventListener('pageshow',__top);</script>
-<title>Polysheep — 3D websites</title>
-<meta name="description" content="Polysheep is a one-engineer web studio: fast 3D websites, landing pages and Telegram bots from $100, built by full-stack engineer Olha Litkevych with a flock of AI agents.">
+<title>Polysheep — web &amp; app development studio</title>
+<meta name="description" content="Polysheep is a web and app development studio: landing pages, websites, online stores, web apps and Telegram bots from $100, built by full-stack engineer Olha Litkevych with an AI-assisted workflow.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
@@ -14,391 +12,277 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* hallmark: polish pass v5 (audit with sloplint + unslop signs) | direction: product = solo web studio of a product engineer; character = calm, exact, a little warm; world = a moonlit low-poly valley at night; moment = the 3D sheep scene; signature = the low-poly sheep mark */
-/* VOICE occasion: a one-engineer studio that must look like an award site and feel personal
-   IDEA a night lake in a low-poly world; the sheep (the studio) glows at its centre, the flock lives up the valley
-   PICTURE full-bleed Three.js: mirror lake, halo, mountains, flock, moon; the HUD frame of a premium product
-   COLOUR Ink #0D0D17, Wool #F5F2EB, Violet #7B61FF/#5B3FF0, Peach #FF9E7A, Lime #D4FF3A once
-   TYPE Unbounded display, Manrope text, JetBrains Mono for HUD and prices
-   LAYOUT centred hero over the lake; chapters alternate sides; on phone the scene sits above stacked text */
-:root{color-scheme:dark;--scrim:9,8,18;--hair:rgba(245,242,235,.1);--hair2:rgba(245,242,235,.22);--body2:#D8D4E4;--wool-ink:#0D0D17;--surface:rgba(23,23,42,.86);--ink:#0D0D17;--raised:#17172A;--line:rgba(245,242,235,.12);--wool:#F5F2EB;--muted:#A9A6B8;--violet:#7B61FF;--vs:#5B3FF0;--lime:#D4FF3A;--peach:#FF9E7A;--g:max(4vw,20px)}
+/* direction A (2026-12): a calm, light studio site. Paper #FAFAF7, ink #12121A, violet #5B3FF0 for labels and links,
+   lime #D4FF3A once (the guide button). Manrope for everything, JetBrains Mono for small labels.
+   The sheep stays as the logo mark only; no 3D scene on the home page. */
+:root{color-scheme:light;--paper:#FAFAF7;--card:#FFFFFF;--ink:#12121A;--body:#4A4A57;--muted:#6B6B78;--line:#E7E5DE;--line2:#D9D6CC;--soft:#F1EFE8;--violet:#5B3FF0;--violet2:#7B61FF;--lime:#D4FF3A;--g:clamp(20px,4vw,40px)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--ink);color:var(--wool);overflow-x:clip}
-body{font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block}
-.fx{position:fixed;inset:0;pointer-events:none}
-.vig{background:radial-gradient(120% 95% at 50% 42%,transparent 45%,rgba(9,8,18,.8) 100%)}
-.grain{opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.mono{font:500 12.5px/1.4 "JetBrains Mono",monospace;letter-spacing:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font:600 15px/1 Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s,border-color .2s,box-shadow .3s,transform .35s cubic-bezier(.16,1,.3,1)}
-.btn:focus-visible,.lang a:focus-visible,.lang button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-.btn.p{background:var(--vs);color:#FFFFFF}
-.btn.p:hover{background:var(--violet);box-shadow:0 0 48px rgba(123,97,255,.35)}
-.btn:active{transform:scale(.98)}
-.btn.g{border-color:var(--hair2);color:var(--wool);background:var(--surface)}
-.btn.g:hover{border-color:var(--wool)}
-.js .rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
-.js .rv.on{opacity:1;transform:none}
-.sw{display:inline-block;white-space:nowrap}
-.js .sw>i{display:inline-block;font-style:normal;opacity:0;transform:translate3d(0,.35em,0) rotate(4deg);transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(min(var(--i),36)*14ms + var(--d,0s))}
-.split.on .sw>i{transform:none;opacity:1}
-.sc{position:relative;isolation:isolate}
-.sc::before{content:"";position:absolute;inset:-16% -20%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(9,8,18,.84) 0%,rgba(9,8,18,.7) 40%,rgba(9,8,18,.38) 70%,rgba(9,8,18,0) 100%)}
-.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:none;transition:opacity .3s}
-.cur-on .cur{display:block}
-.cur-on,.cur-on *{cursor:none!important}
-.cur i{position:fixed;left:0;top:0;border-radius:50%;will-change:transform}
-.cur .dot{width:4px;height:4px;margin:-2px 0 0 -2px;background:var(--wool)}
-.cur .ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid var(--hair2)}
-.cur .ring::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(245,242,235,.6);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s}
-.cur.hov .ring::after{transform:scale(1.6);border-color:var(--wool)}
-.cur.down .ring::after{transform:scale(.7)}
-#trail{z-index:7}
-.dive{z-index:2;opacity:0;background:radial-gradient(60% 60% at 50% 50%,rgba(196,182,255,.9),rgba(123,97,255,.55) 45%,rgba(13,13,23,0) 100%);mix-blend-mode:screen}
-#desk .copy{width:min(620px,100%);display:grid;gap:24px;justify-items:start}
-#desk h1{line-height:1.1;letter-spacing:-.02em;font-size:clamp(32px,min(3.7vw,7vh),62px)}
-#desk .lead{line-height:1.6}
-#pricing .n a{text-decoration:none;border-bottom:1px solid var(--hair2)}#pricing .n a:hover{border-color:var(--wool)}
-#desk .kw{margin:0 0 -8px;color:var(--wool);opacity:.82;font-size:13px;letter-spacing:.04em}
-#desk .row{gap:14px;margin-top:4px}
-#desk .me{margin-top:8px}
-#desk .trust{justify-content:flex-start}
-#desk .trust li:first-child{padding-left:0}
-@media(max-width:560px){#desk .trust li{padding-left:0}}
-.hint{color:var(--muted);margin:0}
-.js .wf{display:inline-block;opacity:0;transform:translate3d(0,.3em,0);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(min(var(--i),40)*8ms + var(--d,0s) + .1s)}
-.js .words.rv{opacity:1;transform:none}
-.words.on .wf{opacity:1;transform:none}
-.js [data-stg].rv{opacity:1;transform:none}
-.js [data-stg]>*{opacity:0;transition:opacity .5s ease,transform .65s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--k,0)*55ms + var(--d,0s))}
-.js [data-stg=up]>*{transform:translateY(22px)}
-.js [data-stg=right]>*{transform:translateX(40px)}
-.js [data-stg=left]>*{transform:translateX(-32px)}
-.js [data-stg=pop]>*{transform:translateY(16px) scale(.9)}
-.js [data-stg].on>*{opacity:1;transform:none}
-.tags{position:fixed;inset:0;z-index:4;pointer-events:none}
-.tags span{position:absolute;left:0;top:0;display:flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(13,13,23,.8);border:1px solid var(--hair2);font:500 13px/1 Manrope,sans-serif;color:var(--wool);white-space:nowrap;opacity:0;transition:opacity .4s}
-.tags i{width:8px;height:8px;border-radius:50%}
-@media(max-width:700px){.tags{display:none}}
-@media (prefers-reduced-motion:reduce){.js .wf,.js [data-stg]>*{opacity:1!important;transform:none!important;filter:none!important}}
-.pet .cur .ring::after{transform:scale(1.5);border-color:var(--peach)}
-.case{overflow:hidden;isolation:isolate}
-.case::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(155,133,255,.16),rgba(155,133,255,0) 70%)}
-.case:hover::before{opacity:1}
-#hero .sc::before{inset:-34% -26% -24%;background:radial-gradient(closest-side,rgba(9,8,18,.92) 0%,rgba(9,8,18,.82) 45%,rgba(9,8,18,.45) 75%,rgba(9,8,18,0) 100%)}
-@media(min-width:1101px){main section{padding-left:max(calc(var(--g) + 40px),200px)}}
-@media(max-width:560px){ul.trust{display:grid;gap:4px}ul.trust li+li{border-left:0}}
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;margin:0;padding:0;list-style:none;color:var(--muted);font-size:13px}
-.trust li{padding:0 16px}
-.trust li+li{border-left:1px solid var(--hair2)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none;filter:none}.sw>i{opacity:1!important;transform:none!important}}
+img{max-width:100%;display:block}
+.w{width:min(1200px,100%);margin:0 auto;padding:0 var(--g)}
+.mono{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--violet)}
+h1,h2,h3{margin:0;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,64px);line-height:1.04;font-weight:800}
+h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:800}
+h3{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:10px;font:600 15px/1 Manrope,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,border-color .2s}
+.btn.d{background:var(--ink);color:#fff}.btn.d:hover{background:#2A2A38}
+.btn.o{background:var(--card);border-color:var(--line2)}.btn.o:hover{border-color:var(--ink)}
+.btn.l{background:var(--lime);color:var(--ink)}.btn.l:hover{background:#C6F020}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(250,250,247,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:32px;height:32px}
+.links{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--body)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:8px;padding:3px;background:var(--card)}
+.lang a{min-width:34px;height:28px;display:grid;place-items:center;border-radius:6px;font:500 11.5px/1 "JetBrains Mono",monospace;color:var(--muted);text-decoration:none}
+.lang a[aria-current=page]{background:var(--ink);color:#fff}
+header .btn{min-height:42px;padding:10px 18px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center;padding:clamp(56px,8vw,92px) 0 clamp(48px,6vw,72px)}
+.hero h1{margin:16px 0 22px}
+.lead{font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--body);max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 30px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 32px;max-width:560px;font-size:14px;color:var(--body)}
+.facts span{display:block;max-width:15em}
+.facts b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em;font-weight:800}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 30px 60px -30px rgba(18,18,26,.18)}
+.ph{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #F0EEE8;font-size:15px}
+.tg{flex:none;font-size:12px;padding:4px 10px;border-radius:99px;background:#EEF9D0;color:#3D5200;font-weight:600}
+.tg.v{background:#EEEAFF;color:#4A30D0}.tg.n{background:var(--soft);color:var(--muted)}
+.stack{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;font-size:14px;color:var(--muted)}
+.stack b{color:var(--ink);font-size:16px;font-weight:700}
+
+/* sections */
+section{padding:clamp(64px,9vw,104px) 0 0}
+.sh{margin-bottom:clamp(28px,4vw,44px);display:grid;gap:12px;max-width:720px}
+.sh p{color:var(--body);font-size:17px}
+.sh .mono,.founder .mono{color:var(--violet);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.card p{color:#5A5A66;font-size:15px;line-height:1.5}
+.ic{width:42px;height:42px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font:500 13px/1 "JetBrains Mono",monospace;color:var(--violet);margin-bottom:8px}
+.pr{margin-top:auto;padding-top:14px;font-weight:700;font-size:15px}
+.note{margin-top:18px;color:var(--muted);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.st{padding:22px 24px 0 0;display:grid;gap:8px;align-content:start}
+.st .mono{color:var(--muted)}
+.st p{font-size:15px;color:#5A5A66;line-height:1.5}
+.case .mono{color:var(--muted)}
+.case h3{font-size:21px}
+.big{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--violet);line-height:1}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why .card{padding:24px}
+
+/* founder */
+.founder{display:grid;grid-template-columns:320px 1fr;gap:clamp(28px,5vw,64px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,48px)}
+.founder img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--soft)}
+.founder .body{display:grid;gap:18px}
+.founder p{color:var(--body);font-size:17px}
+.tl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.tl li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nums b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.nums span{font-size:14px;color:var(--muted)}
+
+/* guide */
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--ink);color:#fff;border-radius:22px;padding:clamp(28px,5vw,56px);align-items:center}
+.prod .mono{color:var(--lime)}
+.prod h2{margin:12px 0 16px}
+.prod p{color:#B9B7C6;line-height:1.6}
+.prod .ctas{margin-bottom:0}
+.prod small{display:block;margin-top:14px;color:#8E8C9C;font-size:13.5px}
+.cover{background:linear-gradient(160deg,#7B61FF,#4A30D0);border-radius:14px;aspect-ratio:4/3;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between}
+.cover .mono{color:rgba(255,255,255,.75)}
+.cover b{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15}
+.cover span{opacity:.85;font-size:14px}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 22px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:500;color:var(--muted)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--body)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.contact .sh{margin:0}
+.ct{display:grid;gap:10px;margin-top:22px;font-size:15px;color:var(--body)}
+.ct b{color:var(--ink)}
+.ct a{text-decoration:none;border-bottom:1px solid var(--line2)}.ct a:hover{border-color:var(--ink)}
+.lf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px)}
+.lf label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.lf .wd{grid-column:1/-1}
+.lf input,.lf textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;width:100%}
+.lf textarea{resize:vertical}
+.lf .bad{border-color:#C2410C}
+.hp{position:absolute;left:-9999px}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.fst{font-size:14px;color:var(--muted)}.fst.ok{color:#3D7A00}.fst.err{color:#C2410C}
+
+footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.fnav{display:flex;flex-wrap:wrap;gap:8px 18px}.fnav a{text-decoration:none}.fnav a:hover{color:var(--ink)}
+.soc{display:flex;flex-wrap:wrap;gap:8px 18px}.soc a{text-decoration:none}.soc a:hover{color:var(--ink)}
+
+@media(max-width:1020px){.links{display:none}.hero,.prod,.contact{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr;gap:0 0}.founder{grid-template-columns:240px 1fr}}
+@media(max-width:640px){header .btn{display:none}.grid,.why,.steps,.nums{grid-template-columns:1fr}.founder{grid-template-columns:1fr}.founder img{max-width:240px}.lf{grid-template-columns:1fr}.panel{padding:20px}.facts{grid-template-columns:1fr 1fr}.stack{gap:10px 22px}}
 </style>
 </head>
 <body>
-<canvas id="c" aria-hidden="true"></canvas>
-<div class="fx vig"></div>
-<div class="fx grain"></div>
-<div class="fx dive" aria-hidden="true"></div>
-<canvas id="trail" class="fx" aria-hidden="true"></canvas>
-<div class="cur" aria-hidden="true"><i class="ring"></i><i class="dot"></i></div>
-<div class="tags" aria-hidden="true"><span><i style="background:#7B61FF"></i><b data-i18n="r1">Designer</b></span><span><i style="background:#FF9E7A"></i><b data-i18n="r2">Frontend</b></span><span><i style="background:#9B85FF"></i><b>3D</b></span><span><i style="background:#5FD38D"></i><b data-i18n="r4">Backend</b></span><span><i style="background:#D4FF3A"></i><b data-i18n="r5">SEO writer</b></span><span><i style="background:#3DBE6B"></i><b>QA</b></span></div>
-
-<style>
-#pre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--ink);transition:opacity .9s ease,visibility .9s}
-#pre.done{opacity:0;visibility:hidden}
-#pre .in{display:grid;gap:14px;justify-items:start}
-#pre .w{font:600 34px/1 Unbounded,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
-#pre svg{width:48px;height:48px}
-#pre .bar{width:260px;height:2px;background:rgba(245,242,235,.1);overflow:hidden}
-#pre .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vs),var(--peach));transition:width .3s}
-#pre .st{color:var(--muted)}
-</style>
-<div id="pre" role="status" aria-live="polite">
-  <div class="in">
-    <div class="w"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="2,15.5 11.5,15 7,21.5" fill="#FF9E7A"/><polygon points="11.5,15 7,21.5 10.5,20" fill="#E8835F"/><polygon points="38,15.5 28.5,15 33,21.5" fill="#FF9E7A"/><polygon points="28.5,15 33,21.5 29.5,20" fill="#E8835F"/><polygon points="11,14 20,12 16,24" fill="#7B61FF"/><polygon points="20,12 29,14 24,24" fill="#5B3FF0"/><polygon points="16,24 20,12 24,24" fill="#9B85FF"/><polygon points="11,14 16,24 14,27.5" fill="#5B3FF0"/><polygon points="29,14 24,24 26,27.5" fill="#4A30DD"/><polygon points="16,24 24,24 20,35.5" fill="#7B61FF"/><polygon points="14,27.5 16,24 20,35.5" fill="#5B3FF0"/><polygon points="26,27.5 24,24 20,35.5" fill="#4A30DD"/><polygon points="7.5,13.5 13,5 18,12" fill="#F5F2EB"/><polygon points="13,5 20,2 18,12" fill="#E6E0D4"/><polygon points="18,12 20,2 27,5" fill="#F5F2EB"/><polygon points="18,12 27,5 32.5,13.5" fill="#DDD8CC"/><polygon points="7.5,13.5 18,12 13.5,16.5" fill="#C9C3B6"/><polygon points="18,12 32.5,13.5 26.5,16.5" fill="#C9C3B6"/><polygon points="13.5,16.5 18,12 20,15.5" fill="#DDD8CC"/><polygon points="20,15.5 18,12 26.5,16.5" fill="#E6E0D4"/><polygon points="18.4,29.2 21.6,29.2 20,31" fill="#FF9E7A"/><ellipse cx="16.6" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><ellipse cx="23.4" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><circle cx="17.1" cy="20.3" r=".55" fill="#F5F2EB"/><circle cx="23.9" cy="20.3" r=".55" fill="#F5F2EB"/></svg>polysheep</div>
-    <div class="bar"><i id="preBar"></i></div>
-    <div class="mono st"><span id="prePct">0</span>% <span data-i18n="pre">— gathering the flock</span></div>
-  </div>
-</div>
-
-<style>
-.hud{position:fixed;inset:14px;z-index:4;pointer-events:none;border:1px solid var(--line);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
-header{position:fixed;top:14px;left:14px;right:14px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,2.4vw,32px)}
-.logo{display:flex;align-items:center;gap:10px;font:600 19px/1 Unbounded,sans-serif;text-decoration:none;letter-spacing:-.01em}
-.logo svg{width:32px;height:32px}
-.nav{display:flex;align-items:center;gap:24px}
-.links{display:flex;gap:24px}
-.links a{text-decoration:none;opacity:.72;transition:opacity .2s}
-.links a:hover{opacity:1}
-.lang{display:flex;padding:4px;border-radius:999px;border:1px solid var(--hair2);background:var(--surface)}
-.lang a,.lang button{all:unset;cursor:pointer;min-width:38px;height:30px;display:grid;place-items:center;border-radius:999px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--muted);transition:background .25s,color .25s}
-.lang a[aria-current=page],.lang button[aria-pressed=true]{background:var(--wool);color:var(--ink)}
-.chap{position:fixed;left:34px;top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:12px;list-style:none;margin:0;padding:0}
-.chap a{display:flex;align-items:center;gap:12px;text-decoration:none;color:rgba(245,242,235,.35);transition:color .3s}
-.chap a::before{content:"";width:6px;height:6px;background:currentColor;opacity:0;transition:opacity .3s}
-.chap a.on{color:var(--wool)}
-.chap a.on::before{opacity:1}
-.foot{position:fixed;left:14px;right:14px;bottom:14px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,2.4vw,32px);border-top:1px solid var(--line);color:var(--muted);pointer-events:none}
-.foot a{pointer-events:auto;text-decoration:none;color:var(--wool)}
-.prog{width:120px;height:2px;background:rgba(245,242,235,.12)}
-.prog i{display:block;height:100%;width:0;background:var(--wool)}
-@media(max-width:1100px){.links{display:none}.chap{display:none}}
-@media(max-width:560px){.hud{inset:8px}header{top:8px;left:8px;right:8px;padding:12px 16px}.nav .btn{display:none}.foot{display:none}.logo{font-size:17px}}
-</style>
-<div class="hud" aria-hidden="true"></div>
 <header>
-  <a class="logo" href="#desk" aria-label="Polysheep home"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="2,15.5 11.5,15 7,21.5" fill="#FF9E7A"/><polygon points="11.5,15 7,21.5 10.5,20" fill="#E8835F"/><polygon points="38,15.5 28.5,15 33,21.5" fill="#FF9E7A"/><polygon points="28.5,15 33,21.5 29.5,20" fill="#E8835F"/><polygon points="11,14 20,12 16,24" fill="#7B61FF"/><polygon points="20,12 29,14 24,24" fill="#5B3FF0"/><polygon points="16,24 20,12 24,24" fill="#9B85FF"/><polygon points="11,14 16,24 14,27.5" fill="#5B3FF0"/><polygon points="29,14 24,24 26,27.5" fill="#4A30DD"/><polygon points="16,24 24,24 20,35.5" fill="#7B61FF"/><polygon points="14,27.5 16,24 20,35.5" fill="#5B3FF0"/><polygon points="26,27.5 24,24 20,35.5" fill="#4A30DD"/><polygon points="7.5,13.5 13,5 18,12" fill="#F5F2EB"/><polygon points="13,5 20,2 18,12" fill="#E6E0D4"/><polygon points="18,12 20,2 27,5" fill="#F5F2EB"/><polygon points="18,12 27,5 32.5,13.5" fill="#DDD8CC"/><polygon points="7.5,13.5 18,12 13.5,16.5" fill="#C9C3B6"/><polygon points="18,12 32.5,13.5 26.5,16.5" fill="#C9C3B6"/><polygon points="13.5,16.5 18,12 20,15.5" fill="#DDD8CC"/><polygon points="20,15.5 18,12 26.5,16.5" fill="#E6E0D4"/><polygon points="18.4,29.2 21.6,29.2 20,31" fill="#FF9E7A"/><ellipse cx="16.6" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><ellipse cx="23.4" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><circle cx="17.1" cy="20.3" r=".55" fill="#F5F2EB"/><circle cx="23.9" cy="20.3" r=".55" fill="#F5F2EB"/></svg>polysheep</a>
-  <div class="nav">
-    <nav class="links" aria-label="Main"><a href="#flock" data-i18n="n1">How I work</a><a href="#proof" data-i18n="n2">Work</a><a href="#about" data-i18n="n3">About</a><a href="#pricing" data-i18n="n4">Pricing</a></nav>
-    <div class="lang" role="group" aria-label="Language"><a data-l="en" href="/" hreflang="en" lang="en" aria-current="page">EN</a><a data-l="uk" href="/uk/" hreflang="uk" lang="uk">UA</a><a data-l="ru" href="/ru/" hreflang="ru" lang="ru">RU</a></div>
-    <a class="btn g" href="#contact" data-i18n="cta0">Start a project</a>
+  <div class="w">
+    <a class="logo" href="#top" aria-label="Polysheep home"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="2,15.5 11.5,15 7,21.5" fill="#FF9E7A"/><polygon points="11.5,15 7,21.5 10.5,20" fill="#E8835F"/><polygon points="38,15.5 28.5,15 33,21.5" fill="#FF9E7A"/><polygon points="28.5,15 33,21.5 29.5,20" fill="#E8835F"/><polygon points="11,14 20,12 16,24" fill="#7B61FF"/><polygon points="20,12 29,14 24,24" fill="#5B3FF0"/><polygon points="16,24 20,12 24,24" fill="#9B85FF"/><polygon points="11,14 16,24 14,27.5" fill="#5B3FF0"/><polygon points="29,14 24,24 26,27.5" fill="#4A30DD"/><polygon points="16,24 24,24 20,35.5" fill="#7B61FF"/><polygon points="14,27.5 16,24 20,35.5" fill="#5B3FF0"/><polygon points="26,27.5 24,24 20,35.5" fill="#4A30DD"/><polygon points="7.5,13.5 13,5 18,12" fill="#F5F2EB"/><polygon points="13,5 20,2 18,12" fill="#E6E0D4"/><polygon points="18,12 20,2 27,5" fill="#F5F2EB"/><polygon points="18,12 27,5 32.5,13.5" fill="#DDD8CC"/><polygon points="7.5,13.5 18,12 13.5,16.5" fill="#C9C3B6"/><polygon points="18,12 32.5,13.5 26.5,16.5" fill="#C9C3B6"/><polygon points="13.5,16.5 18,12 20,15.5" fill="#DDD8CC"/><polygon points="20,15.5 18,12 26.5,16.5" fill="#E6E0D4"/><polygon points="18.4,29.2 21.6,29.2 20,31" fill="#FF9E7A"/><ellipse cx="16.6" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><ellipse cx="23.4" cy="21" rx="1.6" ry="2" fill="#0D0D17"/><circle cx="17.1" cy="20.3" r=".55" fill="#F5F2EB"/><circle cx="23.9" cy="20.3" r=".55" fill="#F5F2EB"/></svg>Polysheep</a>
+    <nav class="links" aria-label="Main"><a href="#services" data-i18n="nS">Services</a><a href="#work" data-i18n="n2">Work</a><a href="#process" data-i18n="nP">Process</a><a href="#about" data-i18n="n3">About</a><a href="#guide" data-i18n="nG">Guide</a></nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language"><a data-l="en" href="/" hreflang="en" lang="en" aria-current="page">EN</a><a data-l="uk" href="/uk/" hreflang="uk" lang="uk">UA</a><a data-l="ru" href="/ru/" hreflang="ru" lang="ru">RU</a></div>
+      <a class="btn d" href="#contact" data-i18n="cta0">Start a project</a>
+    </div>
   </div>
 </header>
-<ul class="chap mono" aria-label="Chapters">
-  <li><a href="#desk" data-i18n="c1">Wow</a></li><li><a href="#hero" data-i18n="c8">Inside</a></li><li><a href="#flock" data-i18n="c2">Flock</a></li><li><a href="#proof" data-i18n="c3">Proof</a></li><li><a href="#about" data-i18n="c4">About</a></li><li><a href="#pricing" data-i18n="c5">Pricing</a></li><li><a href="#faq" data-i18n="c7">FAQ</a></li><li><a href="#contact" data-i18n="c6">Contact</a></li>
-</ul>
-<div class="foot mono"><span data-i18n="scroll">Scroll to explore</span><span class="prog"><i id="prog"></i></span><a href="https://t.me/olha_litkevych">Telegram ↗</a></div>
-
-<style>
-main{position:relative;z-index:3}
-section{min-height:100svh;display:grid;padding:120px calc(var(--g) + 40px) 110px}
-h1,h2{overflow-wrap:break-word;min-width:0;font-family:Unbounded,sans-serif;font-weight:600;letter-spacing:-.03em;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5vw,80px);line-height:1.02}
-h2{font-size:clamp(30px,3.5vw,54px);line-height:1.05;margin-bottom:20px}
-.lead{font-size:clamp(17px,1.35vw,20px);color:#D8D4E4;margin:0;max-width:36em}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.k{color:var(--muted);display:block;margin-bottom:16px}
-#hero{align-content:end;justify-items:center;text-align:center}
-#hero .copy{max-width:980px;display:grid;justify-items:center;gap:24px}
-.me{display:flex;align-items:center;gap:12px;text-align:left;color:var(--muted);font-size:14px;margin-top:4px}
-.me img{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair2)}
-.me b{display:block;color:var(--wool);font-weight:600}
-@media(max-width:700px){section{padding:96px 20px 64px}}
-</style>
-<main>
-<section id="desk" class="side l">
-  <div class="copy sc">
-    <p class="kw mono rv" data-i18n="kw">Websites &amp; landing pages, built end to end · from $100</p>
-    <h1 data-split data-i18n="h1">Your business deserves a wow. I&nbsp;build&nbsp;it.</h1>
-    <p class="lead rv" style="--d:.15s" data-i18n="lead">From idea to wow in days, not months: a fast 3D website that works for your business and gets found in AI search.</p>
-    <div class="row rv" style="--d:.3s"><a class="btn p" href="#contact" data-i18n="cta1">Start a project</a><a class="btn g" href="#pricing" data-i18n="cta2">Prices from $100</a></div>
-    <ul class="trust mono rv" data-stg="up" style="--d:.4s"><li data-i18n="tr1">Fixed price</li><li data-i18n="tr2">Landing in 3–5 days</li><li data-i18n="tr3">5+ years in product teams</li></ul>
-    <div class="me rv" style="--d:.55s"><img src="data:image/jpeg;base64,AVATAR_B64" alt="Olha Litkevych" data-i18n-alt="altMe" width="44" height="44"><span><b>Olha Litkevych</b><span data-i18n="me">Full-stack engineer, 5+ years in product teams</span></span></div>
-  </div>
-</section>
-<section id="hero">
-  <div class="copy sc">
-    <h2 data-split data-i18n="hin">Welcome inside.</h2>
-    <p class="lead rv" data-i18n="hinp">This is where your site gets made: a flock of AI agents does the work, and I check every line.</p>
-    <p class="hint mono rv" style="--d:.3s" data-i18n="hint">Move the cursor, click the sheep</p>
-  </div>
-</section>
-
-<style>
-.side{align-content:center}
-
-.side.r{justify-items:end}
-.side .copy{width:min(580px,100%)}
-.roles{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
-.roles li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.roles svg{flex:none;width:12px;height:12px;margin-top:4px}
-.roles b{font-weight:600;display:block}
-.roles span{color:var(--muted);font-size:14px;line-height:1.4}
-.shep{margin-top:24px;padding:16px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--hair2)}
-@media(max-width:700px){.side.l,.side.r{align-content:end;justify-items:stretch}.roles{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="flock" class="side l">
-  <div class="copy sc">
-    <h2 data-split data-i18n="h2a">One engineer. A flock of AI agents.</h2>
-    <p class="lead rv" data-i18n="p2">Poly-sheep means many sheep. Each AI agent does its part — I lead the flock and review every line. No managers, no office, no agency markup: agency quality at a freelancer’s price.</p>
-    <ul class="roles rv" data-stg="up" style="--d:.15s">
-      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#7B61FF"/></svg><div><b data-i18n="r1">Designer</b><span data-i18n="r1d">layouts in your brand</span></div></li>
-      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#FF9E7A"/></svg><div><b data-i18n="r2">Frontend</b><span data-i18n="r2d">Angular, SSR, speed</span></div></li>
-      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#7B61FF"/></svg><div><b>3D</b><span data-i18n="r3d">scenes in Three.js</span></div></li>
-      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#FF9E7A"/></svg><div><b data-i18n="r4">Backend</b><span data-i18n="r4d">Go, forms, bots</span></div></li>
-      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#7B61FF"/></svg><div><b data-i18n="r5">SEO writer</b><span data-i18n="r5d">multilingual, schema, AI search</span></div></li>
-      <li><svg viewBox="0 0 14 12" aria-hidden="true"><polygon points="7,0 14,12 0,12" fill="#FF9E7A"/></svg><div><b>QA</b><span data-i18n="r6d">Lighthouse, accessibility</span></div></li>
-    </ul>
-    <div class="shep rv" style="--d:.25s" data-i18n="shep"><b>The shepherd is me.</b> Code review, decisions and every conversation with you — always personal.</div>
-  </div>
-</section>
-
-<style>
-#proof{align-content:end}
-#proof .head{max-width:760px;margin-bottom:28px}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.case{position:relative;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-decoration:none;display:grid;gap:12px;transition:border-color .2s}
-.case:hover{border-color:var(--hair2)}
-.case .m{color:var(--muted)}
-.case h3{margin:0;font:600 22px/1.15 Unbounded,sans-serif;letter-spacing:-.01em}
-.case p{margin:0;color:var(--muted);font-size:15px}
-.case .u{color:var(--wool)}
-@media(max-width:900px){.cases{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="proof">
-  <div class="head sc"><h2 data-split data-i18n="h3">Proof, not promises.</h2></div>
-  <div class="cases">
-    <a class="case rv" href="https://bikeclub.kh.ua" style="--d:0s"><span class="m mono" data-i18n="c1m">E-commerce · Lighthouse 100</span><h3>BikeClub</h3><p data-i18n="c1p">An online bike store with 984 products, a Google Shopping feed and Telegram bots for orders.</p><span class="u mono">bikeclub.kh.ua ↗</span></a>
-    <a class="case rv" href="https://existlive.com" style="--d:.12s"><span class="m mono" data-i18n="c2m">US SaaS · Stripe</span><h3>ExistLive</h3><p data-i18n="c2p">Payments and dashboards for an American SaaS. I work in its product team.</p><span class="u mono">existlive.com ↗</span></a>
-    <a class="case rv" href="https://1000and1songs.com" style="--d:.24s"><span class="m mono" data-i18n="c3m">Architecture · team of ~10</span><h3>1000 &amp; 1 Songs</h3><p data-i18n="c3p">Frontend architecture, filters and a map for a music platform built by a team of about ten.</p><span class="u mono">1000and1songs.com ↗</span></a>
-  </div>
-</section>
-
-<style>
-#about{align-content:center}
-.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1180px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.stat{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
-.stat b{display:block;font:500 clamp(22px,2.1vw,30px)/1 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;margin-bottom:8px;white-space:nowrap}
-.stat span{color:var(--muted);font-size:13px;line-height:1.4;display:block}
-.why{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
-.why li{padding:16px 0;border-top:1px solid var(--line)}
-.why b{display:block;font-weight:600;margin-bottom:2px}
-.why span{color:var(--muted);font-size:14px;line-height:1.45}
-.port{position:relative;display:grid;justify-items:center}
-.port .moon{position:absolute;top:3%;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(245,242,235,.18),rgba(123,97,255,.08) 58%,rgba(123,97,255,0) 71%)}
-.port img{position:relative;width:min(300px,100%);height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,#000 70%,rgba(0,0,0,.6) 84%,transparent 99%);mask-image:linear-gradient(180deg,#000 70%,rgba(0,0,0,.6) 84%,transparent 99%)}
-.port .tag{position:relative;margin-top:-56px;padding:16px 24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:2px;text-align:center}
-.port .tag b{font:600 17px/1.2 Unbounded,sans-serif}
-.port .tag span{color:var(--muted);font-size:13px}
-@media(max-width:700px){.port img{width:min(200px,60vw)}.port .tag{margin-top:-36px;padding:12px 18px}.port .moon{width:56%}}
-.tl{list-style:none;margin:16px 0 0;padding:0;width:min(390px,100%)}
-.tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.tl li:last-child{border:0}
-.tl .y{color:var(--muted)}
-@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="about">
-  <div class="ab sc">
+<main id="top">
+<div class="w">
+  <div class="hero">
     <div>
-      <h2 data-split data-i18n="h4">Product-team quality at a freelancer’s price.</h2>
-      <p class="lead rv" data-i18n="p4">I’m Olha, a full-stack engineer. For 5+ years I’ve built products where a mistake costs money: payments for a US SaaS, banking systems, a 984-product online store. Your website gets the same level of care: it loads fast, gets found and keeps working after launch.</p>
-      <div class="stats rv" data-stg="pop" style="--d:.12s">
-        <div class="stat"><b>5+</b><span data-i18n="s1">years in commercial product teams</span></div>
-        <div class="stat"><b>3–5</b><span data-i18n="s2">days from brief to a live landing</span></div>
-        <div class="stat"><b>100</b><span data-i18n="s3">Google speed score on a store I built</span></div>
-        <div class="stat"><b>1</b><span data-i18n="s4">person from brief to launch — me</span></div>
+      <p class="mono" data-i18n="hk">Web &amp; app development studio</p>
+      <h1 data-i18n="H1">Websites and apps that launch in days, not months.</h1>
+      <p class="lead" data-i18n="L1">Polysheep designs and builds landing pages, websites, online stores, web apps and Telegram bots. Product-team engineering, an AI-assisted workflow and a fixed price.</p>
+      <div class="ctas"><a class="btn d" href="#contact" data-i18n="cta1">Start a project</a><a class="btn o" href="#services" data-i18n="cS">See services and prices</a></div>
+      <div class="facts"><div><b>5+</b><span data-i18n="f1">years in product teams</span></div><div><b data-i18n="f2v">3–5 days</b><span data-i18n="f2">to a live landing page</span></div><div><b>100</b><span data-i18n="f3">Lighthouse score on a store we built</span></div></div>
+    </div>
+    <div class="panel" aria-label="How a project runs">
+      <div class="ph"><span data-i18n="pk">Example: an online store</span><span data-i18n="pk2">Your project dashboard</span></div>
+      <div class="prow"><span data-i18n="pr1">Design approved</span><span class="tg" data-i18n="sD">Done</span></div>
+      <div class="prow"><span data-i18n="pr2">Catalogue and filters</span><span class="tg" data-i18n="sD">Done</span></div>
+      <div class="prow"><span data-i18n="pr3">Payments and Google Shopping</span><span class="tg v" data-i18n="sR">In review</span></div>
+      <div class="prow"><span data-i18n="pr4">Telegram bot for orders</span><span class="tg v" data-i18n="sB">Building</span></div>
+      <div class="prow"><span data-i18n="pr5">Launch and 30 days of support</span><span class="tg n" data-i18n="sN">Next</span></div>
+    </div>
+  </div>
+  <div class="stack"><span data-i18n="bw">Built with</span><b>Angular</b><b>TypeScript</b><b>Go</b><b>Three.js</b><b>Telegram Mini Apps</b><b>Claude · MCP</b><b>Cloudflare</b></div>
+
+  <section id="services">
+    <div class="sh"><p class="mono" data-i18n="kS">Services and prices</p><h2 data-i18n="hS">What Polysheep builds</h2><p data-i18n="pS">Fixed price and timeline after a short brief. All prices are starting prices in US dollars.</p></div>
+    <div class="grid">
+      <div class="card"><span class="ic">01</span><h3 data-i18n="p1n">Landing “Start”</h3><p data-i18n="p1d">Polysheep template, 3–5 days</p><span class="pr" data-i18n="p1v">from $100</span></div>
+      <div class="card"><span class="ic">02</span><h3 data-i18n="p2n">Landing “Wow”</h3><p data-i18n="p2d">custom design, motion, 2 languages</p><span class="pr" data-i18n="p2v">from $200</span></div>
+      <div class="card"><span class="ic">03</span><h3 data-i18n="p3n">Company website</h3><p data-i18n="p3d">up to 8 pages, blog, multilingual</p><span class="pr" data-i18n="p3v">from $350</span></div>
+      <div class="card"><span class="ic">04</span><h3 data-i18n="p4n">Online store</h3><p data-i18n="p4d">catalogue, payments, Google Shopping</p><span class="pr" data-i18n="p4v">from $700</span></div>
+      <div class="card"><span class="ic">05</span><h3 data-i18n="p5n">Telegram bot</h3><p data-i18n="p5d">leads, orders, notifications</p><span class="pr" data-i18n="p5v">from $120</span></div>
+      <div class="card"><span class="ic">06</span><h3 data-i18n="p6n">Web app</h3><p data-i18n="p6d">dashboards, accounts, payments</p><span class="pr" data-i18n="p6v">from $1500</span></div>
+    </div>
+    <p class="note" data-i18n="pnote">A 3D scene for any package: +$100. Fixed price and timeline after a short brief — no surprises.</p>
+  </section>
+
+  <section id="process">
+    <div class="sh"><p class="mono" data-i18n="kP">Process</p><h2 data-i18n="hP">A clear process and a fixed price</h2></div>
+    <div class="steps">
+      <div class="st"><span class="mono" data-i18n="s1k">01 · Day 1</span><h3 data-i18n="s1h">Brief</h3><p data-i18n="s1p">A short chat or call. You get a fixed price and a timeline.</p></div>
+      <div class="st"><span class="mono">02</span><h3 data-i18n="s2h">Design</h3><p data-i18n="s2p">You approve the concept before any code. Two rounds of edits are included.</p></div>
+      <div class="st"><span class="mono">03</span><h3 data-i18n="s3h">Build and review</h3><p data-i18n="s3p">AI agents draft, an engineer reviews every line. Tests and Lighthouse before launch.</p></div>
+      <div class="st"><span class="mono">04</span><h3 data-i18n="s4h">Launch</h3><p data-i18n="s4p">Deploy, a short editing guide and 30 days of free fixes.</p></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sh"><p class="mono" data-i18n="kW">Selected work</p><h2 data-i18n="h3">Proof, not promises.</h2></div>
+    <div class="grid">
+      <div class="card case"><span class="mono" data-i18n="c1m">E-commerce · Lighthouse 100</span><h3 data-i18n="w1t">Online bike store</h3><p data-i18n="c1p">An online bike store with 984 products, a Google Shopping feed and Telegram bots for orders.</p><span class="pr"><span class="big">100</span> Lighthouse</span></div>
+      <div class="card case"><span class="mono" data-i18n="c2m">US SaaS · Stripe</span><h3 data-i18n="w2t">Payments and dashboards</h3><p data-i18n="c2p">Payments and dashboards for an American SaaS. I work in its product team.</p></div>
+      <div class="card case"><span class="mono" data-i18n="c3m">Architecture · team of ~10</span><h3 data-i18n="w3t">Music platform</h3><p data-i18n="c3p">Frontend architecture, filters and a map for a music platform built by a team of about ten.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="sh"><p class="mono" data-i18n="kY">Why Polysheep</p><h2 data-i18n="h4">Product-team quality at a freelancer’s price.</h2></div>
+    <div class="why">
+      <div class="card"><h3 data-i18n="w1">Nothing breaks after launch</h3><p data-i18n="w1d">Code review, tests and auto-deploy, like in product teams.</p></div>
+      <div class="card"><h3 data-i18n="w2">Days, not months</h3><p data-i18n="w2d">AI agents take the routine; I make the decisions and check every line.</p></div>
+      <div class="card"><h3 data-i18n="w3">Honest fixed price</h3><p data-i18n="w3d">Price and deadline are fixed after a short brief. No agency markup.</p></div>
+      <div class="card"><h3 data-i18n="w4">Found in Google and AI search</h3><p data-i18n="w4d">SEO, schema and multilingual setup from day one.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="founder">
+      <img src="data:image/webp;base64,PHOTO_B64" alt="Olha Litkevych, full-stack engineer and founder of Polysheep" data-i18n-alt="altPhoto" width="320" height="400" loading="lazy">
+      <div class="body">
+        <p class="mono" data-i18n="tag">Founder · full-stack engineer</p>
+        <h2 data-i18n="hA">Every project is led by the founder.</h2>
+        <p data-i18n="pA">I’m Olha, a full-stack engineer. For 5+ years I’ve built products where a mistake costs money: payments for a US SaaS, banking systems, a 984-product online store. At Polysheep I lead every project myself, and AI agents take the routine work.</p>
+        <ul class="tl">
+          <li data-i18n="t1">Payments &amp; dashboards at ExistLive, a US SaaS</li>
+          <li data-i18n="t2">Banking systems at CS Ltd</li>
+          <li data-i18n="t3">Frontend architecture for 1000 &amp; 1 Songs</li>
+          <li data-i18n="t4">Taught HTML &amp; CSS at Hashtag Academy</li>
+        </ul>
       </div>
-      <ul class="why rv" data-stg="up" style="--d:.22s">
-        <li><b data-i18n="w1">Nothing breaks after launch</b><span data-i18n="w1d">Code review, tests and auto-deploy, like in product teams.</span></li>
-        <li><b data-i18n="w2">Days, not months</b><span data-i18n="w2d">AI agents take the routine; I make the decisions and check every line.</span></li>
-        <li><b data-i18n="w3">Honest fixed price</b><span data-i18n="w3d">Price and deadline are fixed after a short brief. No agency markup.</span></li>
-        <li><b data-i18n="w4">Found in Google and AI search</b><span data-i18n="w4d">SEO, schema and multilingual setup from day one.</span></li>
-      </ul>
     </div>
-    <div class="port rv" style="--d:.15s">
-      <div class="moon"></div>
-      <img src="data:image/webp;base64,PHOTO_B64" alt="Olha Litkevych, founder of Polysheep" data-i18n-alt="altPhoto" width="540" height="723" loading="lazy">
-      <div class="tag"><b>Olha Litkevych</b><span data-i18n="tag">Founder · full-stack engineer</span></div>
-      <ul class="tl rv" data-stg="left">
-        <li><span class="y mono">2026</span><span data-i18n="t1">Payments &amp; dashboards at ExistLive, a US SaaS</span></li>
-        <li><span class="y mono">2023</span><span data-i18n="t2">Banking systems at CS Ltd</span></li>
-        <li><span class="y mono">2022</span><span data-i18n="t3">Frontend architecture for 1000 &amp; 1 Songs</span></li>
-        <li><span class="y mono">2021</span><span data-i18n="t4">Taught HTML &amp; CSS at Hashtag Academy</span></li>
-      </ul>
+  </section>
+
+  <section id="guide">
+    <div class="prod">
+      <div>
+        <p class="mono" data-i18n="gk">Coming soon · digital guide</p>
+        <h2 data-i18n="gh">Your own website with Claude in a weekend</h2>
+        <p data-i18n="gp">A step-by-step guide for complete beginners: what to install, which platforms you need, every prompt, and what Claude Code, skills, CLAUDE.md and MCP mean. Honest about costs: a Claude subscription and a domain.</p>
+        <div class="ctas"><a class="btn l" href="https://t.me/olha_litkevych" data-i18n="gb">Ask for early access</a></div>
+        <small data-i18n="gs">$10 · in English, Ukrainian and Russian</small>
+      </div>
+      <div class="cover" aria-hidden="true"><span class="mono">Polysheep guide</span><b data-i18n="gc">Your own website with Claude in a weekend</b><span data-i18n="gc2">From zero · every prompt included</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<style>
-.plist{margin:28px 0 0;padding:0;list-style:none}
-.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.plist .n{font:500 17px/1.3 Unbounded,sans-serif}
-.plist .d{grid-column:1;color:var(--muted);font-size:14px}
-.plist .v{grid-row:1/3;grid-column:2;font:500 22px/1 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
-.plist .v.hot{background:var(--lime);color:var(--ink);padding:8px 12px;border-radius:6px}
-.note{color:var(--muted);font-size:14px;margin:16px 0 0}
-</style>
-<section id="pricing" class="side r">
-  <div class="copy sc">
-    <h2 data-split data-i18n="h5">Below market. Above expectations.</h2>
-    <ul class="plist rv" data-stg="right" style="--d:.1s">
-      <li><span class="n" data-i18n="p1n">Landing “Start”</span><span class="d" data-i18n="p1d">Polysheep template, 3–5 days</span><span class="v hot">$100</span></li>
-      <li><span class="n" data-i18n="p2n">Landing “Wow”</span><span class="d" data-i18n="p2d">custom design, motion, 2 languages</span><span class="v" data-i18n="p2v">from $200</span></li>
-      <li><span class="n" data-i18n="p3n">Company website</span><span class="d" data-i18n="p3d">up to 8 pages, blog, multilingual</span><span class="v" data-i18n="p3v">from $350</span></li>
-      <li><span class="n" data-i18n="p4n">Online store</span><span class="d" data-i18n="p4d">catalogue, payments, Google Shopping</span><span class="v" data-i18n="p4v">from $700</span></li>
-      <li><span class="n" data-i18n="p5n">Telegram bot</span><span class="d" data-i18n="p5d">leads, orders, notifications</span><span class="v" data-i18n="p5v">from $120</span></li>
-      <li><span class="n" data-i18n="p6n">Web app</span><span class="d" data-i18n="p6d">dashboards, accounts, payments</span><span class="v" data-i18n="p6v">from $1500</span></li>
-    </ul>
-    <p class="note rv" data-i18n="pnote">A 3D scene for any package: +$100. Fixed price and timeline after a short brief — no surprises.</p>
-  </div>
-</section>
-
-<style>
-.faq{margin:24px 0 0;display:grid}
-.faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;font:500 16px/1.35 Unbounded,sans-serif}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;font:400 22px/1 "JetBrains Mono",monospace;color:var(--violet);transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{margin:0 0 16px;color:#D8D4E4;font-size:15px;max-width:34em}
-.faq summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-</style>
-<section id="faq" class="side l">
-  <div class="copy sc">
-    <h2 data-split data-i18n="h7">Questions before we start.</h2>
-    <div class="faq rv" data-stg="up" style="--d:.12s">
-      <details open><summary data-i18n="q1">Why is it so affordable?</summary><p data-i18n="a1">I work solo with AI tools and a ready-made stack. You don’t pay for an office, managers or agency markup — only for the work.</p></details>
-      <details><summary data-i18n="q2">Is AI-written code any good?</summary><p data-i18n="a2">AI drafts, I engineer. I review every line myself, then tests and Lighthouse run before launch — the same standards I use for payment systems.</p></details>
-      <details><summary data-i18n="q3">What if I don’t like the design?</summary><p data-i18n="a3">You see the concept before development, and two rounds of edits are included. We move to code only when you say yes.</p></details>
-      <details><summary data-i18n="q4">What do you need from me?</summary><p data-i18n="a4">Your logo, texts or a short story about the business, and photos if you have them. No texts? I’ll write them in English, Ukrainian or Russian.</p></details>
-      <details><summary data-i18n="q5">What happens after launch?</summary><p data-i18n="a5">30 days of free fixes, a short editing guide, and hourly or monthly support if you need it.</p></details>
+  <section id="faq">
+    <div class="sh"><p class="mono" data-i18n="c7">FAQ</p><h2 data-i18n="h7">Questions before we start.</h2></div>
+    <div class="faq">
+      <details><summary data-i18n="q1">Why is it so affordable?</summary><p data-i18n="a1">I work solo with AI tools and a ready-made stack.</p></details>
+      <details><summary data-i18n="q2">Is AI-written code any good?</summary><p data-i18n="a2">AI drafts, I engineer.</p></details>
+      <details><summary data-i18n="q3">What if I don’t like the design?</summary><p data-i18n="a3">You see the concept before development.</p></details>
+      <details><summary data-i18n="q4">What do you need from me?</summary><p data-i18n="a4">Your logo, texts and photos.</p></details>
+      <details><summary data-i18n="q5">What happens after launch?</summary><p data-i18n="a5">30 days of free fixes.</p></details>
     </div>
-  </div>
-</section>
+  </section>
 
-<style>
-#contact{align-content:start;justify-items:center;text-align:center;padding-top:clamp(120px,18vh,200px)}
-#contact .copy{max-width:820px;display:grid;justify-items:center;gap:24px;padding:48px clamp(24px,4vw,56px);border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(123,97,255,.08));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 40px 120px -40px rgba(91,63,240,.7)}
-#contact .copy.sc::before{display:none}
-.lf{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
-.lf label{display:grid;gap:8px;font-size:13px;color:var(--muted)}
-.lf .w{grid-column:1/-1}
-.lf input,.lf textarea{font:500 16px/1.5 Manrope,sans-serif;color:var(--wool);background:rgba(10,8,24,.45);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;resize:vertical;transition:border-color .2s,box-shadow .2s,background .2s}
-.lf input:focus,.lf textarea:focus{outline:none;border-color:#9b85ff;background:rgba(10,8,24,.6);box-shadow:0 0 0 4px rgba(123,97,255,.22)}
-.lf .bad{border-color:#ff8a7a}
-.lf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.lf .ts:empty{display:none}
-.lf .fb{display:grid;gap:12px;justify-items:center}
-.lf .fb .btn{width:100%;min-height:56px;font-size:16px}
-.lf .fst{margin:0;font-size:14px;color:var(--muted);text-align:center}
-.lf .fst:empty{display:none}
-.lf .fst.ok{color:#b8f0c4}.lf .fst.err{color:#ffb4a8}
-.lf button[disabled]{opacity:.6;cursor:wait}
-#contact .or{margin:4px 0 -8px;color:var(--muted);font-size:13px}
-@media(max-width:560px){.lf{grid-template-columns:minmax(0,1fr)}}
-.ct{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;color:var(--muted);font-size:15px}
-.ct b{color:var(--wool);font-weight:600}
-.fnav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px}.fnav:empty{display:none}.fnav a{text-decoration:none}.fnav a:hover{color:var(--wool)}
-.legal{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:24px calc(var(--g) + 40px) 88px;color:var(--muted);font-size:13px;background:var(--ink)}
-@media(max-width:700px){.legal{padding:24px 20px 40px}}
-</style>
-<section id="contact">
-  <div class="copy sc">
-    <h2 data-split data-i18n="h6">Tell me about your project. I’ll reply myself.</h2>
-    <p class="lead rv" data-i18n="p6">No managers and no long calls: a short brief, a clear price, a timeline in days.</p>
-    <form class="lf rv" id="lf" method="post" novalidate style="--d:.15s">
-      <label><span data-i18n="fN">Your name</span><input name="name" maxlength="80" autocomplete="name" required></label>
-      <label><span data-i18n="fC">Telegram or email</span><input name="contact" maxlength="120" autocomplete="email" required></label>
-      <label class="w"><span data-i18n="fM">What would you like to build?</span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <div class="w ts" id="ts"></div>
-      <div class="w fb"><button class="btn p" type="submit" data-i18n="fS">Send request</button><p class="fst" role="status" aria-live="polite"></p></div>
-    </form>
-    <p class="mono or rv" style="--d:.2s" data-i18n="fOr">Or write directly</p>
-    <div class="row rv" style="--d:.22s;justify-content:center"><a class="btn g" href="https://t.me/olha_litkevych" data-i18n="cta3">Message me on Telegram</a><a class="btn g" href="#pricing" data-i18n="cta4">See prices</a></div>
-    <div class="ct rv" style="--d:.25s"><span><b>Telegram</b> @olha_litkevych</span><span><b>Email</b> litkevych.olha@gmail.com</span></div>
-  </div>
-</section>
+  <section id="contact">
+    <div class="contact">
+      <div class="sh"><p class="mono" data-i18n="c6">Contact</p><h2 data-i18n="h6">Tell me about your project. I’ll reply myself.</h2><p data-i18n="p6">No managers and no long calls: a short brief, a clear price, a timeline in days.</p>
+        <div class="ct"><span><b>Telegram</b> <a href="https://t.me/olha_litkevych">@olha_litkevych</a></span><span><b>Email</b> <a href="mailto:litkevych.olha@gmail.com">litkevych.olha@gmail.com</a></span></div>
+      </div>
+      <form class="lf" id="lf" method="post" novalidate>
+        <label><span data-i18n="fN">Your name</span><input name="name" maxlength="80" autocomplete="name" required></label>
+        <label><span data-i18n="fC">Telegram or email</span><input name="contact" maxlength="120" autocomplete="email" required></label>
+        <label class="wd"><span data-i18n="fM">What would you like to build?</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="wd ts" id="ts"></div>
+        <div class="wd fb"><button class="btn d" type="submit" data-i18n="fS">Send request</button><p class="fst" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+</div>
 </main>
-<footer class="legal"><nav class="fnav" aria-label="Services" data-i18n="fnav"></nav><span>© 2026 Polysheep · polysheep.studio</span><span data-i18n="foot">Click the sheep — it jumps.</span></footer>
-
+<footer>
+  <div class="w">
+    <span>© 2026 Polysheep · polysheep.studio</span>
+    <nav class="fnav" aria-label="Services" data-i18n="fnav"></nav>
+    <nav class="soc" aria-label="Social"><a href="https://t.me/olha_litkevych">Telegram</a><a href="https://www.upwork.com/freelancers/~015fd6aed07d89f899">Upwork</a><a href="https://www.linkedin.com/in/olha-litkevych">LinkedIn</a><a href="https://github.com/litkevych">GitHub</a></nav>
+  </div>
+</footer>
 <script>
 {
 const D = {
@@ -493,142 +377,23 @@ Object.assign(D.ru,{altMe:"Ольга Литкевич",altPhoto:"Ольга Л�
 Object.assign(D.en,{hin:"Welcome inside.",hinp:"This is where your site gets made: a flock of AI agents does the work, and I check every line.",hint:"Move the cursor, click the sheep",c8:"Inside"});
 Object.assign(D.uk,{hin:"Ласкаво просимо всередину.",hinp:"Тут народжується ваш сайт: отара AI-агентів робить роботу, а я перевіряю кожен рядок.",hint:"Поводьте курсором, клікніть по овечці",c8:"Всередині"});
 Object.assign(D.ru,{hin:"Добро пожаловать внутрь.",hinp:"Здесь рождается ваш сайт: стадо AI-агентов делает работу, а я проверяю каждую строку.",hint:"Поводите курсором, кликните по овечке",c8:"Внутри"});
-const htmlLang = {en:'en', uk:'uk', ru:'ru'}; window.__D = D;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function split(el) {
-  if (el.dataset.sp === el.innerHTML) return;
-  let i = 0;
-  el.innerHTML = el.innerHTML.split(/( +)/).map(p => !p || /^ +$/.test(p) ? p : '<span class="sw">' + (p.match(/&[a-z#0-9]+;|./gi) || []).map(c => '<i style="--i:' + (i++) + '">' + c + '</i>').join('') + '</span>').join('');
-  el.dataset.sp = el.innerHTML; el.classList.add('split');
-}
-function words(el) {
-  if (el.dataset.wd === el.innerHTML) return;
-  let i = 0;
-  el.innerHTML = el.innerHTML.split(/( +)/).map(p => !p || /^ +$/.test(p) ? p : '<span class="wf" style="--i:' + (i++) + '">' + p + '</span>').join('');
-  el.dataset.wd = el.innerHTML; el.classList.add('words');
-}
-document.querySelectorAll('[data-stg]').forEach(c => [...c.children].forEach((ch, k) => ch.style.setProperty('--k', k)));
+Object.assign(D.en,{nS:"Services",nP:"Process",nG:"Guide",hk:"Web &amp; app development studio",H1:"Websites and apps that launch in days, not months.",L1:"Polysheep designs and builds landing pages, websites, online stores, web apps and Telegram bots. Product-team engineering, an AI-assisted workflow and a fixed price.",cS:"See services and prices",f1:"years in product teams",f2v:"3–5 days",f2:"to a live landing page",f3:"Lighthouse score on a 984-product store",pk:"Example: an online store",pk2:"Project status",pr1:"Design approved",pr2:"Catalogue and filters",pr3:"Payments and Google Shopping",pr4:"Telegram bot for orders",pr5:"Launch and 30 days of support",sD:"Done",sR:"In review",sB:"Building",sN:"Next",bw:"Built with",kS:"Services and prices",hS:"What Polysheep builds",pS:"Fixed price and timeline after a short brief. All prices are starting prices in US dollars.",p1v:"from $100",kP:"Process",hP:"A clear process and a fixed price",s1k:"01 · Day 1",s1h:"Brief",s1p:"A short chat or call. You get a fixed price and a timeline.",s2h:"Design",s2p:"You approve the concept before any code. Two rounds of edits are included.",s3h:"Build and review",s3p:"AI agents draft, an engineer reviews every line. Tests and Lighthouse before launch.",s4h:"Launch",s4p:"Deploy, a short editing guide and 30 days of free fixes.",kW:"Selected work",w1t:"Online bike store",w2t:"Payments and dashboards",w3t:"Music platform",kY:"Why Polysheep",hA:"Every project is led by the founder.",pA:"I’m Olha, a full-stack engineer. For 5+ years I’ve built products where a mistake costs money: payments for a US SaaS, banking systems, a 984-product online store. At Polysheep I lead every project myself, and AI agents take the routine work.",gk:"Coming soon · digital guide",gh:"Your own website with Claude in a weekend",gp:"A step-by-step guide for complete beginners: what to install, which platforms you need, every prompt, and what Claude Code, skills, CLAUDE.md and MCP mean. Honest about costs: a Claude subscription and a domain.",gb:"Ask for early access",gs:"$10 · in English, Ukrainian and Russian",gc:"Your own website with Claude in a weekend",gc2:"From zero · every prompt included",c6:"Contact",c7:"FAQ",kw:"Web &amp; app development studio · from $100"});
+Object.assign(D.uk,{nS:"Послуги",nP:"Процес",nG:"Гайд",hk:"Студія розробки сайтів і застосунків",H1:"Сайти й застосунки за дні, а не місяці.",L1:"Polysheep проєктує і розробляє лендінги, сайти, інтернет-магазини, вебзастосунки та Telegram-боти. Інженерія рівня продуктових команд, робота з AI і фіксована ціна.",cS:"Послуги й ціни",f1:"років у продуктових командах",f2v:"3–5 днів",f2:"до готового лендінгу",f3:"Lighthouse на магазині з 984 товарами",pk:"Приклад: інтернет-магазин",pk2:"Статус проєкту",pr1:"Дизайн погоджено",pr2:"Каталог і фільтри",pr3:"Оплата і Google Shopping",pr4:"Telegram-бот для замовлень",pr5:"Запуск і 30 днів підтримки",sD:"Готово",sR:"На перевірці",sB:"У роботі",sN:"Далі",bw:"Технології",kS:"Послуги й ціни",hS:"Що робить Polysheep",pS:"Фіксована ціна й строк після короткого брифу. Усі ціни стартові, у доларах США.",p1v:"від $100",kP:"Процес",hP:"Зрозумілий процес і фіксована ціна",s1k:"01 · День 1",s1h:"Бриф",s1p:"Коротке листування або дзвінок. Ви отримуєте фіксовану ціну і строк.",s2h:"Дизайн",s2p:"Ви погоджуєте концепт до початку коду. Два раунди правок включено.",s3h:"Розробка і перевірка",s3p:"AI-агенти роблять чернетки, інженер перевіряє кожен рядок. Тести й Lighthouse перед запуском.",s4h:"Запуск",s4p:"Деплой, коротка інструкція з редагування і 30 днів безкоштовних виправлень.",kW:"Вибрані роботи",w1t:"Веломагазин",w2t:"Оплати й дашборди",w3t:"Музична платформа",kY:"Чому Polysheep",hA:"Кожен проєкт веде засновниця.",pA:"Я Ольга, full-stack інженерка. 5+ років будую продукти, де помилка коштує грошей: оплати для американського SaaS, банківські системи, магазин на 984 товари. У Polysheep я сама веду кожен проєкт, а рутину беруть AI-агенти.",gk:"Скоро · цифровий гайд",gh:"Свій сайт із Claude за вихідні",gp:"Покроковий гайд для повних новачків: що встановити, які платформи потрібні, усі промпти і що таке Claude Code, скіли, CLAUDE.md і MCP. Чесно про витрати: підписка Claude і домен.",gb:"Попросити ранній доступ",gs:"$10 · англійською, українською та російською",gc:"Свій сайт із Claude за вихідні",gc2:"З нуля · усі промпти всередині",c6:"Контакти",c7:"FAQ",kw:"Студія розробки сайтів і застосунків · від $100"});
+Object.assign(D.ru,{nS:"Услуги",nP:"Процесс",nG:"Гайд",hk:"Студия разработки сайтов и приложений",H1:"Сайты и приложения за дни, а не месяцы.",L1:"Polysheep проектирует и разрабатывает лендинги, сайты, интернет-магазины, веб-приложения и Telegram-боты. Инженерия уровня продуктовых команд, работа с AI и фиксированная цена.",cS:"Услуги и цены",f1:"лет в продуктовых командах",f2v:"3–5 дней",f2:"до готового лендинга",f3:"Lighthouse на магазине с 984 товарами",pk:"Пример: интернет-магазин",pk2:"Статус проекта",pr1:"Дизайн согласован",pr2:"Каталог и фильтры",pr3:"Оплата и Google Shopping",pr4:"Telegram-бот для заказов",pr5:"Запуск и 30 дней поддержки",sD:"Готово",sR:"На проверке",sB:"В работе",sN:"Дальше",bw:"Технологии",kS:"Услуги и цены",hS:"Что делает Polysheep",pS:"Фиксированная цена и срок после короткого брифа. Все цены стартовые, в долларах США.",p1v:"от $100",kP:"Процесс",hP:"Понятный процесс и фиксированная цена",s1k:"01 · День 1",s1h:"Бриф",s1p:"Короткая переписка или звонок. Вы получаете фиксированную цену и срок.",s2h:"Дизайн",s2p:"Вы утверждаете концепт до начала кода. Два раунда правок включены.",s3h:"Разработка и проверка",s3p:"AI-агенты делают черновики, инженер проверяет каждую строку. Тесты и Lighthouse перед запуском.",s4h:"Запуск",s4p:"Деплой, короткая инструкция по редактированию и 30 дней бесплатных исправлений.",kW:"Избранные работы",w1t:"Веломагазин",w2t:"Оплаты и дашборды",w3t:"Музыкальная платформа",kY:"Почему Polysheep",hA:"Каждый проект ведёт основательница.",pA:"Я Ольга, full-stack инженер. 5+ лет строю продукты, где ошибка стоит денег: оплаты для американского SaaS, банковские системы, магазин на 984 товара. В Polysheep я сама веду каждый проект, а рутину берут AI-агенты.",gk:"Скоро · цифровой гайд",gh:"Свой сайт с Claude за выходные",gp:"Пошаговый гайд для полных новичков: что установить, какие платформы нужны, все промпты и что такое Claude Code, скилы, CLAUDE.md и MCP. Честно про расходы: подписка Claude и домен.",gb:"Попросить ранний доступ",gs:"$10 · на английском, украинском и русском",gc:"Свой сайт с Claude за выходные",gc2:"С нуля · все промпты внутри",c6:"Контакты",c7:"FAQ",kw:"Студия разработки сайтов и приложений · от $100"});
 const ROUTES = window.__routes || null; // set on the real site: each language has its own URL
 let lang = (ROUTES && document.documentElement.dataset.page) || 'en';
 if (!ROUTES) try { const s = localStorage.getItem('ps-lang'); if (s && D[s]) lang = s; } catch (e) {}
-function setLang(l, anim) {
-  lang = l; document.documentElement.lang = htmlLang[l];
+window.__D = D;
+function setLang(l) {
+  lang = l; document.documentElement.lang = l;
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = D[l][el.dataset.i18n]; if (v != null) el.innerHTML = v; });
-  document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = D[l][el.dataset.i18nAlt]; if (v != null) el.alt = v; });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = D[l][el.dataset.i18nAlt]; if (v != null) el.alt = v.replace(/<[^>]+>/g, ''); });
   document.querySelectorAll('.lang a').forEach(b => b.dataset.l === l ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   try { localStorage.setItem('ps-lang', l); } catch (e) {}
-  document.querySelectorAll('.lead').forEach(el => { const was = el.classList.contains('on'); words(el); if (anim && was && !reduce) { el.classList.remove('on'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('on')); } });
-  document.querySelectorAll('[data-split]').forEach(el => { const was = el.classList.contains('on'); split(el); if (anim && was && !reduce) { el.classList.remove('on'); void el.offsetWidth; requestAnimationFrame(() => el.classList.add('on')); } });
 }
-document.querySelectorAll('.lang a').forEach(b => b.addEventListener('click', e => { if (ROUTES && b.dataset.l !== lang) { try { localStorage.setItem('ps-lang', b.dataset.l); } catch (x) {} return; } e.preventDefault(); setLang(b.dataset.l, true); }));
-setLang(lang, false);
-
-// reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('on');
-  io.unobserve(e.target);
-}), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
-// anything the visitor already scrolled past (fast scroll) is shown at once, never left half-revealed
-let revealStarted = false, sweepT = 0;
-addEventListener('scroll', () => { if (!revealStarted || sweepT) return; sweepT = setTimeout(() => { sweepT = 0; document.querySelectorAll('.rv:not(.on),.split:not(.on),.words:not(.on)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .9) el.classList.add('on'); }); }, 120); }, { passive: true });
-window.__startReveal = () => { revealStarted = true; document.querySelectorAll('.rv,[data-split]').forEach(el => io.observe(el)); };
-
-// chapters + progress
-const secs = [...document.querySelectorAll('main section')], chapLinks = [...document.querySelectorAll('.chap a')], prog = document.getElementById('prog');
-const onScroll = () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  prog.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
-  let a = 0; secs.forEach((s, i) => { if (s.offsetTop - innerHeight * .5 <= scrollY) a = i; });
-  chapLinks.forEach((l, i) => l.classList.toggle('on', i === a));
-};
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-// preloader
-const bar = document.getElementById('preBar'), pct = document.getElementById('prePct');
-let shown = 0, target = 8;
-window.__preload = v => { target = Math.max(target, v); if (v >= 100) setTimeout(finish, 700); };
-const pre = () => { shown += (target - shown) * .12; bar.style.width = shown + '%'; pct.textContent = Math.round(shown); if (shown < 99.5) requestAnimationFrame(pre); else finish(); };
-let finished = false;
-function finish() { if (finished) return; finished = true; bar.style.width = '100%'; pct.textContent = '100'; setTimeout(() => { document.getElementById('pre').classList.add('done'); window.__startReveal(); window.__intro && window.__intro(); }, 250); }
-requestAnimationFrame(pre);
-document.fonts && document.fonts.ready.then(() => window.__preload(30));
-// custom cursor + glowing wool-dust trail (fine pointers only)
-if (matchMedia('(pointer:fine)').matches && !reduce) {
-  const root = document.documentElement, cur = document.querySelector('.cur'), dot = cur.querySelector('.dot'), ring = cur.querySelector('.ring');
-  const cv = document.getElementById('trail'), cx = cv.getContext('2d');
-  root.classList.add('cur-on');
-  let mx = -100, my = -100, rx = -100, ry = -100, lx = null, ly = null, raf = 0;
-  const dpr = 1, parts = []; // soft glow: 1x resolution is enough and costs 4x less than retina
-  const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
-  size(); addEventListener('resize', size);
-  const sprite = c => { const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, c); gr.addColorStop(.22, c + '99'); gr.addColorStop(1, c + '00'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s; };
-  const cols = [sprite('#F5F2EB'), sprite('#C9BEFF'), sprite('#FFC2A8')];
-  const pick = () => cols[(Math.random() * cols.length) | 0];
-  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-  addEventListener('pointermove', e => {
-    mx = e.clientX; my = e.clientY;
-    if (lx === null) { lx = rx = mx; ly = ry = my; }
-    const dx = mx - lx, dy = my - ly, n = Math.min(6, Math.floor(Math.hypot(dx, dy) / 7));
-    for (let k = 1; k <= n; k++) {
-      if (parts.length > 160) parts.shift();
-      parts.push({ x: lx + dx * k / n, y: ly + dy * k / n, vx: (Math.random() - .5) * .35 + dx * .004, vy: (Math.random() - .5) * .35 - .15, l: 1, dl: .012 + Math.random() * .016, s: 3 + Math.random() * 6, c: pick() });
-    }
-    if (n) { lx = mx; ly = my; }
-    cur.classList.toggle('hov', !!(e.target.closest && e.target.closest('a,button,summary,.lang')));
-    kick();
-  }, { passive: true });
-  addEventListener('pointerdown', () => {
-    cur.classList.add('down');
-    for (let k = 0; k < 18; k++) { const a = Math.random() * Math.PI * 2, v = 1 + Math.random() * 2.6; parts.push({ x: mx, y: my, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, dl: .02 + Math.random() * .02, s: 5 + Math.random() * 8, c: pick() }); }
-    kick();
-  });
-  addEventListener('pointerup', () => cur.classList.remove('down'));
-  document.addEventListener('pointerleave', () => { cur.style.opacity = 0; });
-  document.addEventListener('pointerenter', () => { cur.style.opacity = 1; });
-  function loop() {
-    rx += (mx - rx) * .2; ry += (my - ry) * .2;
-    dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-    ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
-    cx.globalCompositeOperation = 'lighter';
-    for (let k = parts.length - 1; k >= 0; k--) {
-      const p = parts[k]; p.l -= p.dl;
-      if (p.l <= 0) { parts.splice(k, 1); continue; }
-      p.x += p.vx; p.y += p.vy; p.vx *= .96; p.vy = p.vy * .96 - .01;
-      const s = p.s * (.4 + p.l * .6);
-      cx.globalAlpha = p.l * p.l * .7; cx.drawImage(p.c, p.x - s, p.y - s, s * 2, s * 2);
-    }
-    cx.globalAlpha = 1;
-    raf = Math.abs(mx - rx) < .3 && Math.abs(my - ry) < .3 && !parts.length ? 0 : requestAnimationFrame(loop);
-  }
+document.querySelectorAll('.lang a').forEach(b => b.addEventListener('click', e => { if (ROUTES && b.dataset.l !== lang) { try { localStorage.setItem('ps-lang', b.dataset.l); } catch (x) {} return; } e.preventDefault(); setLang(b.dataset.l); }));
+setLang(lang);
 }
-// magnetic buttons, card spotlight, number count-up
-if (matchMedia('(pointer:fine)').matches && !reduce) {
-  document.querySelectorAll('.btn').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .22) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)'; });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-  document.querySelectorAll('.case').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
-}
-{
-  const cio = new IntersectionObserver(es => es.forEach(en => {
-    if (!en.isIntersecting) return; cio.unobserve(en.target);
-    en.target.querySelectorAll('.stat b').forEach(b => {
-      const m = b.textContent.match(/^(\d+)(.*)$/); if (!m || reduce) return;
-      const to = +m[1], rest = m[2], t0 = performance.now(), dur = 1400;
-      const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); b.textContent = Math.round(to * e) + rest; if (p < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    });
-  }), { threshold: .4 });
-  document.querySelectorAll('.stats').forEach(s => cio.observe(s));
-}
-setTimeout(() => { if (!window.__polyOk) { window.__preload(100); document.getElementById('c').style.background = 'radial-gradient(60% 60% at 50% 40%,#2a2160,#0D0D17)'; } }, 16000);
-}
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-/*SCENE*/
 </script>
 <script>
 { // contact form -> Telegram (via the Cloudflare Worker in polysheep-form-worker)
@@ -638,7 +403,7 @@ setTimeout(() => { if (!window.__polyOk) { window.__preload(100); document.getEl
   const say = (k, cls) => { st.className = 'fst ' + (cls || ''); st.textContent = tr(k); };
   let tsToken = '';
   if (FORM.turnstileKey) { window.__tsOk = t => { tsToken = t; }; const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__tsLoad'; sc.async = true;
-    window.__tsLoad = () => window.turnstile.render('#ts', { sitekey: FORM.turnstileKey, theme: 'dark', callback: window.__tsOk, 'expired-callback': () => { tsToken = ''; } }); document.head.appendChild(sc); }
+    window.__tsLoad = () => window.turnstile.render('#ts', { sitekey: FORM.turnstileKey, theme: 'light', callback: window.__tsOk, 'expired-callback': () => { tsToken = ''; } }); document.head.appendChild(sc); }
   f.addEventListener('submit', async e => {
     e.preventDefault(); const d = Object.fromEntries(new FormData(f)); let bad = false;
     ['name', 'contact', 'message'].forEach(n => { const el = f.elements[n], v = (d[n] || '').trim(); el.classList.toggle('bad', !v); if (!v) bad = true; });
