@@ -19,20 +19,20 @@ META = {
     'en': {
         'title': 'Polysheep — web & app development studio, from $100',
         'desc': 'Websites, landing pages, online stores, web apps and Telegram bots from $100. '
-                'Led by engineer Olha Litkevych: product-team quality, fixed price.',
-        'name': 'Olha Litkevych', 'job': 'Full-stack engineer',
+                'Product-team quality, a fixed price and 50/50 payment.',
+        'name': 'Olha Litkevych', 'job': 'Founder & CEO, full-stack engineer',
     },
     'uk': {
         'title': 'Polysheep — розробка сайтів і застосунків під ключ від $100',
-        'desc': 'Сайти, лендінги та інтернет-магазини під ключ від $100. Full-stack інженерка Ольга Літкевич '
-                'і отара AI-агентів: свій дизайн, SEO, фіксована ціна.',
-        'name': 'Ольга Літкевич', 'job': 'Full-stack інженерка',
+        'desc': 'Сайти, лендінги, інтернет-магазини, вебзастосунки й Telegram-боти від $100. '
+                'Якість продуктової команди, фіксована ціна, оплата 50/50.',
+        'name': 'Ольга Літкевич', 'job': 'Засновниця і CEO, full-stack інженерка',
     },
     'ru': {
         'title': 'Polysheep — разработка сайтов и приложений под ключ от $100',
-        'desc': 'Сайты, лендинги и интернет-магазины под ключ от $100. Full-stack инженер Ольга Литкевич '
-                'и стадо AI-агентов: свой дизайн, SEO, фиксированная цена.',
-        'name': 'Ольга Литкевич', 'job': 'Full-stack инженер',
+        'desc': 'Сайты, лендинги, интернет-магазины, веб-приложения и Telegram-боты от $100. '
+                'Качество продуктовой команды, фиксированная цена, оплата 50/50.',
+        'name': 'Ольга Литкевич', 'job': 'Основательница и CEO, full-stack инженер',
     },
 }
 
@@ -266,16 +266,18 @@ def llms_txt(D):
     faq = '\n'.join(f'- **{text(e[f"q{i}"])}** {text(e[f"a{i}"])}' for i in range(1, 9) if f'q{i}' in e)
     return f"""# Polysheep
 
-> Polysheep (polysheep.studio) is the web studio of Olha Litkevych, a full-stack engineer with 5+ years in product teams. She builds fast, custom-designed websites, landing pages, online stores, web apps and Telegram bots for small and growing businesses, from $100, leading a team of specialised AI agents and reviewing every line herself. Sites are multilingual (English, Ukrainian, Russian), SEO- and AI-search-ready, with optional 3D scenes.
+> Polysheep (polysheep.studio) is an AI-native web and app development studio founded by Olha Litkevych (founder & CEO, full-stack engineer with 5+ years in product teams). A team of specialised AI agents led by a senior engineer designs, builds and tests landing pages, company websites, online stores, web apps, Telegram bots and AI integrations for small and growing businesses, from $100. Sites are multilingual (English, Ukrainian, Russian) and SEO- and AI-search-ready.
 
 ## Services and prices
 {offers}
-- A 3D scene for any package: +$100. Fixed price and timeline after a short brief.
+- Final price, scope and deadline are agreed in writing after a short brief. Payment 50/50.
+- After launch: 30 days of free fixes; then $10 per small edit or $25/hour for larger work, estimated upfront.
 
 ## How it works
-- One engineer leads the project personally; AI agents do drafts, Olha reviews every line.
-- Concept before development, two rounds of edits included, 30 days of free fixes after launch.
-- Stack: Angular, TypeScript, Go, Three.js, Cloudflare; Telegram bots and Mini Apps.
+- Specialised AI agents do design, build, content, SEO and QA work; the lead engineer makes the decisions and reviews every line.
+- Concept before development, two rounds of edits included. If the design still doesn't fit, half of the prepayment is returned.
+- The client gets the code, domain and all access, plus a guide to edit the site themselves.
+- Stack: Angular, TypeScript, Go, Cloudflare; Telegram bots and Mini Apps.
 
 ## FAQ
 {faq}
